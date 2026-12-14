@@ -979,6 +979,44 @@
             const chartsHtml = (sohBar || dvBar) ? `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">${sohBar}${dvBar}
                     </div>` : '';
+            // элементы и температуры: только если в записи есть полные массивы; иначе нейтральная строка, без нулей
+            const cellsOk = Array.isArray(data.cells_v) && data.cells_v.length === 96 && data.cells_v.every(Number.isFinite);
+            const tempsOk = Array.isArray(data.temps_c) && data.temps_c.length === 32 && data.temps_c.every(Number.isFinite);
+            let cellsHtml = '';
+            if (cellsOk) {
+                const mean = data.cells_v.reduce((x, y) => x + y, 0) / 96;
+                const minV = Math.min(...data.cells_v);
+                const minIdx = data.cells_v.indexOf(minV);
+                const tiles = data.cells_v.map((v, i) => {
+                    const dmv = (v - mean) * 1000, a = Math.abs(dmv);
+                    const cls = a <= 15 ? 'bg-emerald-500/70' : (a <= 30 ? 'bg-amber-500/80' : 'bg-rose-500/90');
+                    return `<div class="h-6 rounded-sm ${cls}${i === minIdx ? ' ring-2 ring-white' : ''}" title="#${i + 1}: ${v.toFixed(3)} V (${dmv >= 0 ? '+' : ''}${dmv.toFixed(0)} mV)"></div>`;
+                }).join('');
+                cellsHtml += `
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 mb-6 min-w-0">
+                        <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Elemendid 1–96 · kõrvalekalle keskmisest</div>
+                        <div class="grid grid-cols-12 gap-1">${tiles}</div>
+                        <div class="text-[11px] text-slate-400 mt-2">Nõrgim: #${minIdx + 1} · ${minV.toFixed(3)} V · keskmine ${mean.toFixed(3)} V</div>
+                    </div>`;
+            }
+            if (tempsOk) {
+                const tMin = Math.min(...data.temps_c), tMax = Math.max(...data.temps_c);
+                const tAvg = data.temps_c.reduce((x, y) => x + y, 0) / 32;
+                const tTiles = data.temps_c.map((t, i) => `
+                                <div class="rounded bg-slate-800 px-1 py-1 text-center min-w-0">
+                                    <div class="text-[9px] text-slate-500">T${i + 1}</div>
+                                    <div class="text-[11px] font-mono text-white">${t.toFixed(1)}</div>
+                                </div>`).join('');
+                cellsHtml += `
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 mb-6 min-w-0">
+                        <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Temperatuurid (32 andurit) · °C</div>
+                        <div class="grid grid-cols-4 sm:grid-cols-8 gap-1">${tTiles}</div>
+                        <div class="text-[11px] text-slate-400 mt-2">Min ${tMin.toFixed(1)} · max ${tMax.toFixed(1)} · keskmine ${tAvg.toFixed(1)} · vahe ${(tMax - tMin).toFixed(1)} °C</div>
+                    </div>`;
+            }
+            if (!cellsOk && !tempsOk) {
+                cellsHtml = `<div class="p-3 mb-6 text-[11px] text-slate-500 rounded-xl border border-dashed border-slate-800">Elementide ja temperatuuride näitajad selles protokollis puuduvad.</div>`;
+            }
             const borderGlow = isHealthy ? "border-emerald-500/80 glow-emerald" : "border-amber-500/80";
             const statusBadgeBg = isDemo ? "bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-500/50" : (isHealthy ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" : "bg-amber-500/20 text-amber-400 border-amber-500/40");
             const iconTone = isDemo ? "bg-fuchsia-500/20 text-fuchsia-300" : (isHealthy ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400");
@@ -1062,6 +1100,7 @@
                     </div>
 
                     ${chartsHtml}
+                    ${cellsHtml}
                     <div class="p-4 rounded-xl ${isHealthy ? 'bg-emerald-950/30 border border-emerald-800/40 text-emerald-200' : 'bg-amber-950/30 border border-amber-800/40 text-amber-200'} text-xs leading-relaxed">
                         <strong class="block text-white mb-1 uppercase tracking-wide text-[11px]">Labori eksperthinnang:</strong>
                         ${data.verdict}
