@@ -551,6 +551,22 @@
       new IntersectionObserver((es) => launcher.classList.toggle("is-away", es[es.length - 1].isIntersecting),
         { rootMargin: "0px 0px -100px 0px", threshold: 0 }).observe(footerEl);
     }
+    // карточка сертификата на телефоне: когда пользователь прокрутил её вниз, дроид плавно прячется (класс is-cert);
+    // вверху карточки или при закрытии она возвращается. Не зависит от is-away (подвал): классы складываются.
+    const certBox = document.getElementById("verifyResult");
+    if (certBox) {
+      const updateCertAway = () => {
+        const narrow = window.matchMedia("(max-width: 640px)").matches;
+        const shown = !certBox.classList.contains("hidden") && certBox.childElementCount > 0;
+        const away = narrow && shown && certBox.getBoundingClientRect().top < 40;
+        launcher.classList.toggle("is-cert", away);
+      };
+      let certRaf = 0;
+      const scheduleCert = () => { if (!certRaf) certRaf = requestAnimationFrame(() => { certRaf = 0; updateCertAway(); }); };
+      window.addEventListener("scroll", scheduleCert, { passive: true });
+      window.addEventListener("resize", scheduleCert);
+      new MutationObserver(scheduleCert).observe(certBox, { childList: true, attributes: true, attributeFilter: ["class"] });
+    }
     launcher.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       stopFly();
