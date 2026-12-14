@@ -932,7 +932,9 @@
                         },
                         health: row.health,
                         verdict: row.verdict,
-                        hash: row.hash
+                        hash: row.hash,
+                        cells_v: row.cells_v,
+                        temps_c: row.temps_c
                     };
                     renderVerifiedCard(dbData);
                 } else {
@@ -979,42 +981,48 @@
             const chartsHtml = (sohBar || dvBar) ? `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">${sohBar}${dvBar}
                     </div>` : '';
-            // элементы и температуры: только если в записи есть полные массивы; иначе нейтральная строка, без нулей
-            const cellsOk = Array.isArray(data.cells_v) && data.cells_v.length === 96 && data.cells_v.every(Number.isFinite);
-            const tempsOk = Array.isArray(data.temps_c) && data.temps_c.length === 32 && data.temps_c.every(Number.isFinite);
+            // элементы и температуры: любой непустой массив; сетка адаптивная; пустой массив -> заглушка
+            const numArr = (a) => Array.isArray(a) && a.length > 0 && a.every(v => Number.isFinite(Number(v))) ? a.map(Number) : null;
+            const cells = numArr(data.cells_v);
+            const temps = numArr(data.temps_c);
             let cellsHtml = '';
-            if (cellsOk) {
-                const mean = data.cells_v.reduce((x, y) => x + y, 0) / 96;
-                const minV = Math.min(...data.cells_v);
-                const minIdx = data.cells_v.indexOf(minV);
-                const tiles = data.cells_v.map((v, i) => {
+            if (cells) {
+                const n = cells.length;
+                const mean = cells.reduce((x, y) => x + y, 0) / n;
+                const minV = Math.min(...cells);
+                const minIdx = cells.indexOf(minV);
+                const cols = Math.min(n, 12);                                  // на телефоне не больше 12 колонок
+                const h = n <= 24 ? 36 : (n <= 96 ? 24 : 18);                  // мало элементов — крупнее
+                const tiles = cells.map((v, i) => {
                     const dmv = (v - mean) * 1000, a = Math.abs(dmv);
                     const cls = a <= 15 ? 'bg-emerald-500/70' : (a <= 30 ? 'bg-amber-500/80' : 'bg-rose-500/90');
-                    return `<div class="h-6 rounded-sm ${cls}${i === minIdx ? ' ring-2 ring-white' : ''}" title="#${i + 1}: ${v.toFixed(3)} V (${dmv >= 0 ? '+' : ''}${dmv.toFixed(0)} mV)"></div>`;
+                    return `<div class="rounded-sm ${cls}${i === minIdx ? ' ring-2 ring-white' : ''}" style="height:${h}px" title="#${i + 1}: ${v.toFixed(3)} V (${dmv >= 0 ? '+' : ''}${dmv.toFixed(0)} mV)"></div>`;
                 }).join('');
                 cellsHtml += `
                     <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 mb-6 min-w-0">
-                        <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Elemendid 1–96 · kõrvalekalle keskmisest</div>
-                        <div class="grid grid-cols-12 gap-1">${tiles}</div>
+                        <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Elemendid 1–${n} · kõrvalekalle keskmisest</div>
+                        <div class="grid gap-1" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${tiles}</div>
                         <div class="text-[11px] text-slate-400 mt-2">Nõrgim: #${minIdx + 1} · ${minV.toFixed(3)} V · keskmine ${mean.toFixed(3)} V</div>
                     </div>`;
             }
-            if (tempsOk) {
-                const tMin = Math.min(...data.temps_c), tMax = Math.max(...data.temps_c);
-                const tAvg = data.temps_c.reduce((x, y) => x + y, 0) / 32;
-                const tTiles = data.temps_c.map((t, i) => `
+            if (temps) {
+                const m = temps.length;
+                const tMin = Math.min(...temps), tMax = Math.max(...temps);
+                const tAvg = temps.reduce((x, y) => x + y, 0) / m;
+                const tCols = Math.min(m, 8);
+                const tTiles = temps.map((t, i) => `
                                 <div class="rounded bg-slate-800 px-1 py-1 text-center min-w-0">
                                     <div class="text-[9px] text-slate-500">T${i + 1}</div>
                                     <div class="text-[11px] font-mono text-white">${t.toFixed(1)}</div>
                                 </div>`).join('');
                 cellsHtml += `
                     <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 mb-6 min-w-0">
-                        <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Temperatuurid (32 andurit) · °C</div>
-                        <div class="grid grid-cols-4 sm:grid-cols-8 gap-1">${tTiles}</div>
+                        <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Temperatuurid (${m} andurit) · °C</div>
+                        <div class="grid gap-1" style="grid-template-columns:repeat(${tCols},minmax(0,1fr))">${tTiles}</div>
                         <div class="text-[11px] text-slate-400 mt-2">Min ${tMin.toFixed(1)} · max ${tMax.toFixed(1)} · keskmine ${tAvg.toFixed(1)} · vahe ${(tMax - tMin).toFixed(1)} °C</div>
                     </div>`;
             }
-            if (!cellsOk && !tempsOk) {
+            if (!cells && !temps) {
                 cellsHtml = `<div class="p-3 mb-6 text-[11px] text-slate-500 rounded-xl border border-dashed border-slate-800">Elementide ja temperatuuride näitajad selles protokollis puuduvad.</div>`;
             }
             const borderGlow = isHealthy ? "border-emerald-500/80 glow-emerald" : "border-amber-500/80";
