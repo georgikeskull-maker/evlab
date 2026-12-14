@@ -950,6 +950,35 @@
             const isWarn = data.health === "WARNING";   // тест на месте, без движения: жёлтый статус
             const dMv = Number(data.kpi.delta_mv);
             const deltaTone = !isFinite(dMv) || dMv <= 15 ? 'text-emerald-400' : (dMv <= 30 ? 'text-amber-400' : 'text-rose-400');   // 0-15 норма, 16-30 допустимо, >30 критично
+            // индикаторы в стиле PDF: только числа из записи; нет числа — блок не выводится (нулей не рисуем)
+            const sohNum = Number(data.kpi.soh);
+            const dvNum = Number(data.kpi.delta_mv);
+            const pctOf = (v, max) => Math.max(0, Math.min(100, v / max * 100));
+            const sohBar = Number.isFinite(sohNum) ? `
+                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 min-w-0">
+                            <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Aku tervis (SoH) · skaala 0–100 %</div>
+                            <div class="relative h-3 rounded-full bg-slate-800 overflow-hidden">
+                                <div class="absolute inset-y-0 left-0 rounded-full ${sohNum >= 80 ? 'bg-emerald-500' : (sohNum >= 70 ? 'bg-amber-500' : 'bg-rose-500')}" style="width:${pctOf(sohNum, 100).toFixed(1)}%"></div>
+                            </div>
+                            <div class="relative h-4 mt-1 text-[10px] text-slate-500">
+                                <span class="absolute" style="left:70%;transform:translateX(-50%)">70</span>
+                                <span class="absolute" style="left:80%;transform:translateX(-50%)">80</span>
+                            </div>
+                        </div>` : '';
+            const dvBar = Number.isFinite(dvNum) ? `
+                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 min-w-0">
+                            <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Pingelang (ΔV) · skaala 0–60 mV</div>
+                            <div class="relative h-3 rounded-full bg-slate-800 overflow-hidden">
+                                <div class="absolute inset-y-0 left-0 rounded-full ${dvNum <= 15 ? 'bg-emerald-500' : (dvNum <= 30 ? 'bg-amber-500' : 'bg-rose-500')}" style="width:${pctOf(dvNum, 60).toFixed(1)}%"></div>
+                            </div>
+                            <div class="relative h-4 mt-1 text-[10px] text-slate-500">
+                                <span class="absolute" style="left:25%;transform:translateX(-50%)">15</span>
+                                <span class="absolute" style="left:50%;transform:translateX(-50%)">30</span>
+                            </div>
+                        </div>` : '';
+            const chartsHtml = (sohBar || dvBar) ? `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">${sohBar}${dvBar}
+                    </div>` : '';
             const borderGlow = isHealthy ? "border-emerald-500/80 glow-emerald" : "border-amber-500/80";
             const statusBadgeBg = isDemo ? "bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-500/50" : (isHealthy ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" : "bg-amber-500/20 text-amber-400 border-amber-500/40");
             const iconTone = isDemo ? "bg-fuchsia-500/20 text-fuchsia-300" : (isHealthy ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400");
@@ -1032,6 +1061,7 @@
 
                     </div>
 
+                    ${chartsHtml}
                     <div class="p-4 rounded-xl ${isHealthy ? 'bg-emerald-950/30 border border-emerald-800/40 text-emerald-200' : 'bg-amber-950/30 border border-amber-800/40 text-amber-200'} text-xs leading-relaxed">
                         <strong class="block text-white mb-1 uppercase tracking-wide text-[11px]">Labori eksperthinnang:</strong>
                         ${data.verdict}
