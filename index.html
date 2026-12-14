@@ -952,83 +952,122 @@
             const isWarn = data.health === "WARNING";   // тест на месте, без движения: жёлтый статус
             const dMv = Number(data.kpi.delta_mv);
             const deltaTone = !isFinite(dMv) || dMv <= 15 ? 'text-emerald-400' : (dMv <= 30 ? 'text-amber-400' : 'text-rose-400');   // 0-15 норма, 16-30 допустимо, >30 критично
-            // индикаторы в стиле PDF: только числа из записи; нет числа — блок не выводится (нулей не рисуем)
-            const sohNum = Number(data.kpi.soh);
-            const dvNum = Number(data.kpi.delta_mv);
+            // цвет как в PDF: исправна = HEALTHY из записи либо SOH ≥ 80 % и ΔV ≤ 30 мВ (без DEFECT)
+            const _sohV = Number(data.kpi.soh), _dvV = Number(data.kpi.delta_mv);
+            const viewHealthy = isHealthy || (Number.isFinite(_sohV) && _sohV >= 80 && Number.isFinite(_dvV) && _dvV <= 30 && data.health !== "DEFECT");
             const pctOf = (v, max) => Math.max(0, Math.min(100, v / max * 100));
-            const sohBar = Number.isFinite(sohNum) ? `
-                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 min-w-0">
-                            <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Aku tervis (SoH) · skaala 0–100 %</div>
-                            <div class="relative h-3 rounded-full bg-slate-800 overflow-hidden">
-                                <div class="absolute inset-y-0 left-0 rounded-full ${sohNum >= 80 ? 'bg-emerald-500' : (sohNum >= 70 ? 'bg-amber-500' : 'bg-rose-500')}" style="width:${pctOf(sohNum, 100).toFixed(1)}%"></div>
-                            </div>
-                            <div class="relative h-4 mt-1 text-[10px] text-slate-500">
-                                <span class="absolute" style="left:70%;transform:translateX(-50%)">70</span>
-                                <span class="absolute" style="left:80%;transform:translateX(-50%)">80</span>
-                            </div>
-                        </div>` : '';
-            const dvBar = Number.isFinite(dvNum) ? `
-                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 min-w-0">
-                            <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Pingelang (ΔV) · skaala 0–60 mV</div>
-                            <div class="relative h-3 rounded-full bg-slate-800 overflow-hidden">
-                                <div class="absolute inset-y-0 left-0 rounded-full ${dvNum <= 15 ? 'bg-emerald-500' : (dvNum <= 30 ? 'bg-amber-500' : 'bg-rose-500')}" style="width:${pctOf(dvNum, 60).toFixed(1)}%"></div>
-                            </div>
-                            <div class="relative h-4 mt-1 text-[10px] text-slate-500">
-                                <span class="absolute" style="left:25%;transform:translateX(-50%)">15</span>
-                                <span class="absolute" style="left:50%;transform:translateX(-50%)">30</span>
-                            </div>
-                        </div>` : '';
-            const chartsHtml = (sohBar || dvBar) ? `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">${sohBar}${dvBar}
-                    </div>` : '';
-            // элементы и температуры: любой непустой массив; сетка адаптивная; пустой массив -> заглушка
+            // массивы из записи: любой непустой список; нет данных — пусто
             const numArr = (a) => Array.isArray(a) && a.length > 0 && a.every(v => Number.isFinite(Number(v))) ? a.map(Number) : null;
             const cells = numArr(data.cells_v);
             const temps = numArr(data.temps_c);
+            // ключевые показатели: SOH крупно + 4 карточки; нет значения — «—»
+            const sohNum = Number(data.kpi.soh), dvNum = Number(data.kpi.delta_mv);
+            const sohOk = Number.isFinite(sohNum), dvOk = Number.isFinite(dvNum);
+            const sohTone = !sohOk ? 'text-slate-500' : (sohNum >= 80 ? 'text-emerald-400' : (sohNum >= 70 ? 'text-amber-400' : 'text-rose-400'));
+            const sohFill = !sohOk ? 'bg-slate-700' : (sohNum >= 80 ? 'bg-emerald-500' : (sohNum >= 70 ? 'bg-amber-500' : 'bg-rose-500'));
+            const dvTone = !dvOk ? 'text-slate-500' : (dvNum <= 15 ? 'text-emerald-400' : (dvNum <= 30 ? 'text-amber-400' : 'text-rose-400'));
+            const weak = data.kpi.weakest_cell ? String(data.kpi.weakest_cell) : '';
+            const tRange = temps ? `${Math.min(...temps).toFixed(1)} – ${Math.max(...temps).toFixed(1)} °C` : '—';
+            const scoreLine = (data.kpi.score != null) ? `<div class="text-[11px] text-slate-400 mt-1">Battery Score ${data.kpi.score} / 100 · ${data.kpi.score_status}</div>` : '';
+            const kpiCard = (label, value, tone, sub) => `
+                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 min-w-0">
+                            <div class="text-[10px] uppercase font-bold tracking-wide text-slate-400">${label}</div>
+                            <div class="text-lg sm:text-xl font-extrabold ${tone} mt-1 leading-tight break-words">${value}</div>
+                            <div class="text-[11px] text-slate-400 mt-1 min-h-[1rem]">${sub || ''}</div>
+                        </div>`;
+            const kpiHtml = `
+                    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5 mt-6 mb-4 min-w-0">
+                        <div class="flex items-end justify-between gap-3 flex-wrap">
+                            <div class="min-w-0">
+                                <div class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Aku tervis (SoH)</div>
+                                <div class="text-4xl sm:text-5xl font-extrabold ${sohTone} leading-none mt-1">${sohOk ? sohNum.toFixed(1) + ' %' : '—'}</div>
+                            </div>
+                            <div class="text-right min-w-0">
+                                <div class="text-[11px] text-emerald-400 font-semibold">${data.kpi.soh_benchmark || ''}</div>
+                                ${scoreLine}
+                            </div>
+                        </div>
+                        <div class="relative h-3 rounded-full bg-slate-800 mt-4 overflow-hidden">
+                            ${sohOk ? `<div class="absolute inset-y-0 left-0 rounded-full ${sohFill}" style="width:${pctOf(sohNum, 100).toFixed(1)}%"></div>` : ''}
+                        </div>
+                        <div class="relative h-4 mt-1 text-[10px] text-slate-500">
+                            <span class="absolute" style="left:70%;transform:translateX(-50%)">70</span>
+                            <span class="absolute" style="left:80%;transform:translateX(-50%)">80</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                        ${kpiCard('Pingelang (ΔV)', dvOk ? dvNum + ' mV' : '—', dvTone, dvOk && weak ? 'Nõrgim: ' + weak : '')}
+                        ${kpiCard('Mahtuvus', '—', 'text-slate-500', '')}
+                        ${kpiCard('Pakk', '—', 'text-slate-500', '')}
+                        ${kpiCard('Temperatuur', tRange, temps ? 'text-white' : 'text-slate-500', temps ? temps.length + ' andurit' : '')}
+                    </div>`;
+            const cellsChart = (arr) => {
+                const n = arr.length, W = 340, H = 180, pL = 38, pR = 10, pT = 16, pB = 24;
+                const minV = Math.min(...arr), maxV = Math.max(...arr);
+                const mean = arr.reduce((x, y) => x + y, 0) / n;
+                const lo = minV - 0.003, hi = maxV + 0.003;
+                const X = (i) => n === 1 ? (pL + W - pR) / 2 : pL + i / (n - 1) * (W - pL - pR);
+                const Y = (v) => pT + (hi - v) / (hi - lo) * (H - pT - pB);
+                const pts = arr.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`);
+                const base = (H - pB).toFixed(1);
+                const area = `M${X(0).toFixed(1)},${base} L${pts.join(' L')} L${X(n - 1).toFixed(1)},${base} Z`;
+                const mi = arr.indexOf(minV);
+                const lx = Math.min(Math.max(X(mi), pL + 44), W - 44);
+                const ly = Math.max(Y(minV) - 10, pT + 10);
+                const gl = (v, lab) => `<line x1="${pL}" x2="${W - pR}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#1e293b" stroke-width="1"/>
+                        <text x="${pL - 5}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${lab}</text>`;
+                return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-w-[560px] mx-auto block" role="img" aria-label="Elementide pinged, ${n} elementi">
+                        ${gl(maxV, maxV.toFixed(3))}${gl(minV, minV.toFixed(3))}
+                        <line x1="${pL}" x2="${W - pR}" y1="${Y(mean).toFixed(1)}" y2="${Y(mean).toFixed(1)}" stroke="#475569" stroke-width="1" stroke-dasharray="3 3"/>
+                        <path d="${area}" fill="rgba(45,212,191,.14)"/>
+                        <polyline points="${pts.join(' ')}" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+                        <circle cx="${X(mi).toFixed(1)}" cy="${Y(minV).toFixed(1)}" r="4" fill="#f43f5e" stroke="#fff" stroke-width="1.2"/>
+                        <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#fecdd3">#${mi + 1} · ${minV.toFixed(3)} V</text>
+                        <text x="${X(0).toFixed(1)}" y="${H - 6}" text-anchor="start" font-size="10" fill="#64748b">1</text>
+                        <text x="${X(Math.floor((n - 1) / 2)).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#64748b">${Math.floor((n - 1) / 2) + 1}</text>
+                        <text x="${X(n - 1).toFixed(1)}" y="${H - 6}" text-anchor="end" font-size="10" fill="#64748b">${n}</text>
+                    </svg>`;
+            };
+            const tStat = (label, value, sub) => `
+                        <div class="p-2.5 rounded-lg bg-slate-800/60 min-w-0">
+                            <div class="text-[10px] uppercase font-bold tracking-wide text-slate-400">${label}</div>
+                            <div class="text-sm font-extrabold text-white mt-0.5">${value}</div>
+                            <div class="text-[10px] text-slate-500">${sub || ''}</div>
+                        </div>`;
             let cellsHtml = '';
             if (cells) {
-                const n = cells.length;
-                const mean = cells.reduce((x, y) => x + y, 0) / n;
-                const minV = Math.min(...cells);
-                const minIdx = cells.indexOf(minV);
-                const cols = Math.min(n, 12);                                  // на телефоне не больше 12 колонок
-                const h = n <= 24 ? 36 : (n <= 96 ? 24 : 18);                  // мало элементов — крупнее
-                const tiles = cells.map((v, i) => {
-                    const dmv = (v - mean) * 1000, a = Math.abs(dmv);
-                    const cls = a <= 15 ? 'bg-emerald-500/70' : (a <= 30 ? 'bg-amber-500/80' : 'bg-rose-500/90');
-                    return `<div class="rounded-sm ${cls}${i === minIdx ? ' ring-2 ring-white' : ''}" style="height:${h}px" title="#${i + 1}: ${v.toFixed(3)} V (${dmv >= 0 ? '+' : ''}${dmv.toFixed(0)} mV)"></div>`;
-                }).join('');
+                const n = cells.length, mean = cells.reduce((x, y) => x + y, 0) / n;
+                const minV = Math.min(...cells), maxV = Math.max(...cells);
                 cellsHtml += `
                     <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 mb-6 min-w-0">
-                        <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Elemendid 1–${n} · kõrvalekalle keskmisest</div>
-                        <div class="grid gap-1" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${tiles}</div>
-                        <div class="text-[11px] text-slate-400 mt-2">Nõrgim: #${minIdx + 1} · ${minV.toFixed(3)} V · keskmine ${mean.toFixed(3)} V</div>
+                        <div class="text-[10px] uppercase font-bold tracking-wide text-slate-400 mb-2">Elemendid 1–${n} · pinge</div>
+                        ${cellsChart(cells)}
+                        <div class="text-[11px] text-slate-400 mt-2">Keskmine ${mean.toFixed(3)} V · vahe max − min ${((maxV - minV) * 1000).toFixed(0)} mV</div>
                     </div>`;
             }
             if (temps) {
                 const m = temps.length;
                 const tMin = Math.min(...temps), tMax = Math.max(...temps);
                 const tAvg = temps.reduce((x, y) => x + y, 0) / m;
-                const tCols = Math.min(m, 8);
-                const tTiles = temps.map((t, i) => `
-                                <div class="rounded bg-slate-800 px-1 py-1 text-center min-w-0">
-                                    <div class="text-[9px] text-slate-500">T${i + 1}</div>
-                                    <div class="text-[11px] font-mono text-white">${t.toFixed(1)}</div>
-                                </div>`).join('');
+                const iMin = temps.indexOf(tMin), iMax = temps.indexOf(tMax);
                 cellsHtml += `
                     <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 mb-6 min-w-0">
-                        <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">Temperatuurid (${m} andurit) · °C</div>
-                        <div class="grid gap-1" style="grid-template-columns:repeat(${tCols},minmax(0,1fr))">${tTiles}</div>
-                        <div class="text-[11px] text-slate-400 mt-2">Min ${tMin.toFixed(1)} · max ${tMax.toFixed(1)} · keskmine ${tAvg.toFixed(1)} · vahe ${(tMax - tMin).toFixed(1)} °C</div>
+                        <div class="text-[10px] uppercase font-bold tracking-wide text-slate-400 mb-2">Temperatuurid · ${m} andurit</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            ${tStat('Min', tMin.toFixed(1) + ' °C', 'T' + (iMin + 1))}
+                            ${tStat('Max', tMax.toFixed(1) + ' °C', 'T' + (iMax + 1))}
+                            ${tStat('Keskmine', tAvg.toFixed(1) + ' °C', '')}
+                            ${tStat('Vahe', (tMax - tMin).toFixed(1) + ' °C', '')}
+                        </div>
                     </div>`;
             }
             if (!cells && !temps) {
                 cellsHtml = `<div class="p-3 mb-6 text-[11px] text-slate-500 rounded-xl border border-dashed border-slate-800">Elementide ja temperatuuride näitajad selles protokollis puuduvad.</div>`;
             }
-            const borderGlow = isHealthy ? "border-emerald-500/80 glow-emerald" : "border-amber-500/80";
-            const statusBadgeBg = isDemo ? "bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-500/50" : (isHealthy ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" : "bg-amber-500/20 text-amber-400 border-amber-500/40");
-            const iconTone = isDemo ? "bg-fuchsia-500/20 text-fuchsia-300" : (isHealthy ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400");
-            const statusText = isDemo ? "NÄIDIS / DEMO · TESTANDMED" : (isHealthy ? "AMETLIKULT VERIFITSEERITUD · HEAS SEISUKORRAS" : (isWarn ? "VERIFITSEERITUD · HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA" : "VERIFITSEERITUD · HOIATUS: DEFEKT TUVASTATUD"));
+            const borderGlow = viewHealthy ? "border-emerald-500/80 glow-emerald" : "border-amber-500/80";
+            const statusBadgeBg = isDemo ? "bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-500/50" : (viewHealthy ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" : "bg-amber-500/20 text-amber-400 border-amber-500/40");
+            const iconTone = isDemo ? "bg-fuchsia-500/20 text-fuchsia-300" : (viewHealthy ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400");
+            const statusText = isDemo ? "NÄIDIS / DEMO · TESTANDMED" : (viewHealthy ? "AMETLIKULT VERIFITSEERITUD · HEAS SEISUKORRAS" : (isWarn ? "VERIFITSEERITUD · HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA" : "VERIFITSEERITUD · HOIATUS: DEFEKT TUVASTATUD"));
             const demoBanner = isDemo ? `
                     <div role="note" class="mb-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 px-4 py-3 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/50 text-fuchsia-200 text-xs">
                         <span class="inline-flex w-fit items-center px-2.5 py-1 rounded-md bg-fuchsia-500/25 border border-fuchsia-400/60 text-fuchsia-100 text-[11px] font-extrabold uppercase tracking-widest">NÄIDIS / DEMO</span>
@@ -1054,13 +1093,13 @@
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${statusBadgeBg}">
                                     ${statusText}
                                 </span>
-                                <h3 class="text-lg font-bold text-white mt-1">Sertifikaat: <span class="font-mono text-sky-400">${data.cert_id}</span></h3>
+                                <h3 class="text-base sm:text-lg font-bold text-white mt-1 whitespace-nowrap">Sertifikaat: <span class="font-mono text-sky-400">${data.cert_id}</span></h3>
                             </div>
                         </div>
 
                         <div class="text-left sm:text-right">
                             <div class="text-xs text-slate-400">Testi kuupäev ja protokoll:</div>
-                            <div class="text-sm font-semibold text-slate-200">${data.timestamp} · <span class="text-sky-400">${data.mode}</span></div>
+                            <div class="text-[13px] sm:text-sm font-semibold text-slate-200 whitespace-nowrap">${data.timestamp} · <span class="text-sky-400">${data.mode}</span></div>
                         </div>
                     </div>
 
@@ -1083,33 +1122,9 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
-                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <span class="text-[10px] uppercase font-bold text-slate-400">Aku tervis (SoH)</span>
-                            <div class="text-xl font-extrabold text-white mt-0.5">${data.kpi.soh}%</div>
-                            <span class="text-[11px] text-emerald-400 font-semibold">${data.kpi.soh_benchmark}</span>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <span class="text-[10px] uppercase font-bold text-slate-400">Pingelang (ΔV)</span>
-                            <div class="text-xl font-extrabold ${deltaTone} mt-0.5">${data.kpi.delta_mv} mV</div>
-                            <span class="text-[11px] text-slate-400">Nõrgim: ${data.kpi.weakest_cell}</span>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <span class="text-[10px] uppercase font-bold text-slate-400">Battery Score</span>
-                            <div class="text-xl font-extrabold text-white mt-0.5">${data.kpi.score == null ? '—' : data.kpi.score + ' <span class="text-xs text-slate-500 font-normal">/ 100</span>'}</div>
-                            <span class="text-[11px] text-sky-400 font-semibold">${data.kpi.score_status}</span>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <span class="text-[10px] uppercase font-bold text-slate-400">Reaalne sõiduulatus</span>
-                            <div class="text-xl font-extrabold text-sky-400 mt-0.5">${Number(data.kpi.range_summer) > 0 ? data.kpi.range_summer + ' km' : '—'}</div>
-                            <span class="text-[11px] text-slate-400">${Number(data.kpi.range_winter) > 0 ? 'Talvel (-10°C, hinnang): ~' + data.kpi.range_winter + ' km' : 'Talvel: andmed puuduvad'}</span>
-                        </div>
-
-                    </div>
-
-                    ${chartsHtml}
+                    ${kpiHtml}
                     ${cellsHtml}
-                    <div class="p-4 rounded-xl ${isHealthy ? 'bg-emerald-950/30 border border-emerald-800/40 text-emerald-200' : 'bg-amber-950/30 border border-amber-800/40 text-amber-200'} text-xs leading-relaxed">
+                    <div class="p-4 rounded-xl ${viewHealthy ? 'bg-emerald-950/30 border border-emerald-800/40 text-emerald-200' : 'bg-amber-950/30 border border-amber-800/40 text-amber-200'} text-xs leading-relaxed">
                         <strong class="block text-white mb-1 uppercase tracking-wide text-[11px]">Labori eksperthinnang:</strong>
                         ${data.verdict}
                     </div>
