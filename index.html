@@ -1011,7 +1011,7 @@
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
                         <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
                             <span class="text-[10px] uppercase font-bold text-slate-400">Battery Score</span>
-                            <div class="text-xl font-extrabold text-white mt-0.5">${data.kpi.score} <span class="text-xs text-slate-500 font-normal">/ 100</span></div>
+                            <div class="text-xl font-extrabold text-white mt-0.5">${data.kpi.score == null ? '—' : data.kpi.score + ' <span class="text-xs text-slate-500 font-normal">/ 100</span>'}</div>
                             <span class="text-[11px] text-sky-400 font-semibold">${data.kpi.score_status}</span>
                         </div>
                         <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
