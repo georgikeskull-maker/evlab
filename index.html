@@ -352,7 +352,7 @@
                 </div>
             </div>
 
-            <div id="verifyResult" class="mt-6 hidden transition-all duration-300"></div>
+            <div id="verifyResult" class="mt-6 pb-56 sm:pb-0 hidden transition-all duration-300"></div>
         </div>
     </section>
 
@@ -1010,11 +1010,6 @@
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
                         <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <span class="text-[10px] uppercase font-bold text-slate-400">Battery Score</span>
-                            <div class="text-xl font-extrabold text-white mt-0.5">${data.kpi.score == null ? '—' : data.kpi.score + ' <span class="text-xs text-slate-500 font-normal">/ 100</span>'}</div>
-                            <span class="text-[11px] text-sky-400 font-semibold">${data.kpi.score_status}</span>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
                             <span class="text-[10px] uppercase font-bold text-slate-400">Aku tervis (SoH)</span>
                             <div class="text-xl font-extrabold text-white mt-0.5">${data.kpi.soh}%</div>
                             <span class="text-[11px] text-emerald-400 font-semibold">${data.kpi.soh_benchmark}</span>
@@ -1025,10 +1020,16 @@
                             <span class="text-[11px] text-slate-400">Nõrgim: ${data.kpi.weakest_cell}</span>
                         </div>
                         <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <span class="text-[10px] uppercase font-bold text-slate-400">Battery Score</span>
+                            <div class="text-xl font-extrabold text-white mt-0.5">${data.kpi.score == null ? '—' : data.kpi.score + ' <span class="text-xs text-slate-500 font-normal">/ 100</span>'}</div>
+                            <span class="text-[11px] text-sky-400 font-semibold">${data.kpi.score_status}</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
                             <span class="text-[10px] uppercase font-bold text-slate-400">Reaalne sõiduulatus</span>
                             <div class="text-xl font-extrabold text-sky-400 mt-0.5">${Number(data.kpi.range_summer) > 0 ? data.kpi.range_summer + ' km' : '—'}</div>
                             <span class="text-[11px] text-slate-400">${Number(data.kpi.range_winter) > 0 ? 'Talvel (-10°C, hinnang): ~' + data.kpi.range_winter + ' km' : 'Talvel: andmed puuduvad'}</span>
                         </div>
+
                     </div>
 
                     <div class="p-4 rounded-xl ${isHealthy ? 'bg-emerald-950/30 border border-emerald-800/40 text-emerald-200' : 'bg-amber-950/30 border border-amber-800/40 text-amber-200'} text-xs leading-relaxed">
