@@ -1074,7 +1074,7 @@
                         <span class="${lab}" style="left:50%;top:100%;margin-top:0.4rem;transform:translateX(-50%)">${Math.floor((n - 1) / 2) + 1}</span>
                         <span class="${lab}" style="left:100%;top:100%;margin-top:0.4rem;transform:translateX(-100%)">${n}</span>
                         <span class="absolute w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(-50%,-50%)"></span>
-                        <span class="absolute font-bold text-amber-400 whitespace-nowrap text-sm sm:text-2xl" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(calc(-100% - 10px), 14px)">#${mi + 1} · ${minV.toFixed(3)} V</span>
+                        <span class="absolute font-semibold text-amber-400 whitespace-nowrap text-lg sm:text-xl" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(calc(-100% - 10px), 20px)"><svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" style="width:1.15em;height:.65em;display:inline-block;vertical-align:-0.1em;margin-right:.3em" aria-hidden="true"><rect x="1" y="2" width="19" height="10" rx="2"/><rect x="21" y="5" width="2" height="4" fill="currentColor" stroke="none"/></svg>${mi + 1} · ${minV.toFixed(3)} V</span>
                     </div>
                 </div>`;
             };
@@ -1140,7 +1140,7 @@
                                 </svg>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <span class="inline-flex flex-col sm:flex-row sm:items-center sm:whitespace-nowrap items-start max-w-full px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wide leading-snug border ${statusBadgeBg}">${statusText.split(' · ').map((t, i) => `${i > 0 ? '<span class="hidden sm:inline mx-2 opacity-70">·</span>' : ''}<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-current shrink-0 sm:hidden"></span>${t}</span>`).join('')}</span>
+                                <span class="flex w-fit flex-col sm:flex-row sm:items-center sm:whitespace-nowrap items-start max-w-full px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wide leading-snug border ${statusBadgeBg}">${statusText.split(' · ').map((t, i) => `${i > 0 ? '<span class="hidden sm:inline mx-2 text-base font-black leading-none">·</span>' : ''}<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-current shrink-0 sm:hidden"></span>${t}</span>`).join('')}</span>
                                 <h3 class="text-sm sm:text-lg font-bold text-white mt-2 sm:mt-1">Sertifikaat: <span class="font-mono text-sky-400 whitespace-nowrap">${data.cert_id}</span></h3>
                             </div>
                         </div>
@@ -1180,12 +1180,11 @@
 
                     <div class="mt-8 pt-5 pb-1 border-t border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-xs">
                         <div class="min-w-0 flex flex-col items-start gap-2">
-                            <div class="text-slate-500 text-[11px]">Standard: ${data.standard}</div>
-                            ${validBadge}
                             <div class="text-left min-w-0">
                                 <div class="text-slate-500 font-mono text-[10px]">KRÜPTOGRAAFILINE DIGIALLKIRI (HMAC-SHA256):</div>
                                 <div class="font-mono text-slate-400 text-[11px] break-all">${data.hash}</div>
                             </div>
+                            ${validBadge}
                         </div>
                         <div id="certPdfSlot" class="empty:hidden sm:shrink-0"></div>
                     </div>
