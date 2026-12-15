@@ -983,7 +983,7 @@
                             ${fill != null ? `<div class="absolute inset-y-0 rounded-full ${fill}" style="left:${from.toFixed(1)}%;width:${Math.max(to - from, 1).toFixed(1)}%"></div>` : ''}
                             ${ticks.map(t => `<span class="absolute -top-0.5 -bottom-0.5 w-px bg-slate-500" style="left:${t.p}%"></span>`).join('')}
                         </div>
-                        <div class="relative h-3 mt-1 text-[10px] text-slate-400 leading-none">
+                        <div class="relative h-3 mt-1 text-[11px] font-semibold text-slate-300 leading-none">
                             ${ticks.map(t => `<span class="absolute whitespace-nowrap" style="left:${t.p}%;transform:translateX(${t.e || '-50%'})">${t.l}</span>`).join('')}
                         </div>`;
             const dvScale = dvOk ? miniScale(0, clampP(dvNum / 60 * 100), dvNum <= 15 ? 'bg-emerald-500' : (dvNum <= 30 ? 'bg-amber-400' : 'bg-rose-500'),
@@ -1041,9 +1041,9 @@
                 const lo = minV - 0.003, hi = maxV + 0.003;
                 const X = (i) => n === 1 ? (pL + W - pR) / 2 : pL + i / (n - 1) * (W - pL - pR);
                 const Y = (v) => pT + (hi - v) / (hi - lo) * (H - pT - pB);
-                // линия мягче: взвешенное среднее по 5 соседним точкам (веса 1-2-3-2-1); маркер на линии, значение подписи точное
-                const wts = [1, 2, 3, 2, 1];
-                const sm = arr.map((_, i) => { let sw = 0, ww = 0; for (let k = -2; k <= 2; k++) { const j = i + k; if (j >= 0 && j < n) { const w = wts[k + 2]; sw += arr[j] * w; ww += w; } } return sw / ww; });
+                // линия мягче: взвешенное среднее по 5 соседним точкам (веса 1-2-3-4-3-2-1 по 7 точкам); маркер на линии, значение подписи точное
+                const wts = [1, 2, 3, 4, 3, 2, 1];
+                const sm = arr.map((_, i) => { let sw = 0, ww = 0; for (let k = -3; k <= 3; k++) { const j = i + k; if (j >= 0 && j < n) { const w = wts[k + 3]; sw += arr[j] * w; ww += w; } } return sw / ww; });
                 const P = sm.map((v, i) => [X(i), Y(v)]);
                 // гладкая кривая Catmull-Rom через каждую точку (значения сохраняются, скачки сглаживаются)
                 let line = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
@@ -1064,7 +1064,7 @@
                         <path d="${area}" fill="rgba(45,212,191,.14)"/>
                         <path d="${line}" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round"/>
                         <circle cx="${X(mi).toFixed(1)}" cy="${Y(sm[mi]).toFixed(1)}" r="4.5" fill="#fbbf24" stroke="#fff" stroke-width="1.2"/>
-                        <text x="${(X(mi) - 9).toFixed(1)}" y="${(Y(sm[mi]) + 4).toFixed(1)}" text-anchor="end" font-size="13" font-weight="700" fill="#fbbf24">#${mi + 1} · ${minV.toFixed(3)} V</text>
+                        <text x="${(X(mi) - 4).toFixed(1)}" y="${(Y(sm[mi]) + 19).toFixed(1)}" text-anchor="end" font-size="13" font-weight="700" fill="#fbbf24">#${mi + 1} · ${minV.toFixed(3)} V</text>
                         <text x="${X(0).toFixed(1)}" y="${H - 4}" text-anchor="start" font-size="13" fill="#64748b">1</text>
                         <text x="${X(Math.floor((n - 1) / 2)).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="13" fill="#64748b">${Math.floor((n - 1) / 2) + 1}</text>
                         <text x="${X(n - 1).toFixed(1)}" y="${H - 4}" text-anchor="end" font-size="13" fill="#64748b">${n}</text>
