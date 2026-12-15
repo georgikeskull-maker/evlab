@@ -106,8 +106,7 @@
       #evl-consent button:hover{border-color:#2dd4bf}
       #evl-consent button:focus-visible{outline:2px solid #2dd4bf;outline-offset:2px}
       @media (max-width:640px){#evl-consent{left:0;right:0;bottom:0;max-width:none;border-radius:14px 14px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
-      .cert-yaxis{position:absolute;left:-3rem;transform:translateY(-50%);font-size:12px;line-height:1;color:#94a3b8;white-space:nowrap}
-      @media (max-width:640px){.cert-yaxis{left:-1.1rem;font-size:11px;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg)}}
+      .cert-yaxis{position:absolute;left:-1.1rem;font-size:12px;line-height:1;color:#94a3b8;white-space:nowrap;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg)}
     </style>
     <script>
       (function () {
@@ -1008,7 +1007,8 @@
                             <div class="mt-auto">${chart || ''}</div>
                         </div>`;
             const kpiHtml = `
-                    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5 mt-6 mb-4 min-w-0">
+                    <div class="relative rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5 mt-6 mb-4 min-w-0">
+                        ${sohOk ? `<div class="hidden sm:block absolute top-4 right-5 text-right"><div class="text-[10px] uppercase font-bold tracking-widest text-slate-400">SOH</div><div class="text-xl font-extrabold ${sohTone} leading-tight">${sohNum.toFixed(1)} %</div></div>` : ''}
                         <div class="flex flex-col items-start gap-1.5">
                             <div class="min-w-0">
                                 <div class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Aku tervis (SoH)</div>
@@ -1025,7 +1025,7 @@
                             <div class="absolute inset-y-0 bg-amber-400" style="left:10%;width:30%"></div>
                             <div class="absolute inset-y-0 right-0 w-[60%] rounded-r-full bg-emerald-500"></div>
                             ${[10,40,70].map(t => `<div class="absolute top-0 bottom-0 w-px bg-slate-950/70" style="left:${t}%"></div>`).join('')}
-                            ${sohOk ? `<div class="absolute -top-1.5 -bottom-1.5 w-1 rounded bg-white shadow" style="left:${sohPos(sohNum).toFixed(1)}%;transform:translateX(-50%)"></div>` : ''}
+                            ${sohOk ? `<div class="absolute -top-1.5 -bottom-1.5 w-1 rounded bg-white shadow" style="left:${sohPos(sohNum).toFixed(1)}%;transform:translateX(-50%)"></div><div class="hidden sm:block absolute" style="left:${sohPos(sohNum).toFixed(1)}%;bottom:100%;margin-bottom:2px;transform:translateX(-50%);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #fff"></div><div class="hidden sm:block absolute text-xs font-bold text-white whitespace-nowrap" style="left:${sohPos(sohNum).toFixed(1)}%;bottom:calc(100% + 12px);transform:translateX(-50%)">${sohNum.toFixed(1)} %</div>` : ''}
                         </div>
                         <div class="relative h-5 mt-1 text-xs text-slate-300 font-semibold">
                             ${[[10,'70','0'],[40,'80','-50%'],[70,'90','-50%'],[100,'100','-100%']].map(([p,l,tx]) => `<span class="absolute" style="left:${p}%;transform:translateX(${tx})">${l}</span>`).join('')}
@@ -1061,7 +1061,7 @@
                 const gl = (v, dash) => `<line x1="0" x2="1000" y1="${yP(v).toFixed(2)}" y2="${yP(v).toFixed(2)}" vector-effect="non-scaling-stroke" stroke="${dash ? '#475569' : '#1e293b'}" stroke-width="1"${dash ? ' stroke-dasharray="4 4"' : ''}/>`;
                 const lab = 'absolute text-xs text-slate-400 whitespace-nowrap';
                 const fmtAx = (v) => String(Number(v.toFixed(3)));   // 3.750 -> 3.75
-                return `<div class="relative w-full h-[190px] sm:h-[300px] pl-5 sm:pl-12 pt-3 pb-7 pr-2">
+                return `<div class="relative w-full h-[190px] sm:h-[300px] pl-5 pt-3 pb-7 pr-2">
                     <div class="relative w-full h-full">
                         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-label="Elementide pinged, ${n} elementi" role="img">
                             ${gl(maxV, false)}${gl(minV, false)}${gl(mean, true)}
@@ -1074,7 +1074,7 @@
                         <span class="${lab}" style="left:50%;top:100%;margin-top:0.4rem;transform:translateX(-50%)">${Math.floor((n - 1) / 2) + 1}</span>
                         <span class="${lab}" style="left:100%;top:100%;margin-top:0.4rem;transform:translateX(-100%)">${n}</span>
                         <span class="absolute w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(-50%,-50%)"></span>
-                        <span class="absolute font-bold text-amber-400 whitespace-nowrap text-xs sm:text-[13px]" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(calc(-100% - 8px), 6px)">#${mi + 1} · ${minV.toFixed(3)} V</span>
+                        <span class="absolute font-bold text-amber-400 whitespace-nowrap text-sm sm:text-2xl" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(calc(-100% - 10px), 14px)">#${mi + 1} · ${minV.toFixed(3)} V</span>
                     </div>
                 </div>`;
             };
@@ -1130,7 +1130,7 @@
                         </div>`;
 
             resultBox.innerHTML = `
-                <div class="rounded-2xl bg-slate-950 p-6 sm:p-8 border-2 ${isDemo ? 'border-fuchsia-500/70' : borderGlow} shadow-2xl transition-all">
+                <div class="rounded-2xl bg-slate-950 p-6 sm:px-8 sm:pt-5 sm:pb-8 border-2 ${isDemo ? 'border-fuchsia-500/70' : borderGlow} shadow-2xl transition-all">
                     ${demoBanner}
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
                         <div class="flex items-start gap-3 min-w-0 w-full sm:w-auto">
@@ -1140,8 +1140,8 @@
                                 </svg>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <span class="inline-flex flex-col items-start max-w-full px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wide leading-snug border ${statusBadgeBg}">${statusText.split(' · ').map(t => `<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-current shrink-0"></span>${t}</span>`).join('')}</span>
-                                <h3 class="text-sm sm:text-lg font-bold text-white mt-2">Sertifikaat: <span class="font-mono text-sky-400 whitespace-nowrap">${data.cert_id}</span></h3>
+                                <span class="inline-flex flex-col sm:flex-row sm:items-center sm:whitespace-nowrap items-start max-w-full px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wide leading-snug border ${statusBadgeBg}">${statusText.split(' · ').map((t, i) => `${i > 0 ? '<span class="hidden sm:inline mx-2 opacity-70">·</span>' : ''}<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-current shrink-0 sm:hidden"></span>${t}</span>`).join('')}</span>
+                                <h3 class="text-sm sm:text-lg font-bold text-white mt-2 sm:mt-1">Sertifikaat: <span class="font-mono text-sky-400 whitespace-nowrap">${data.cert_id}</span></h3>
                             </div>
                         </div>
 
@@ -1179,15 +1179,15 @@
                     </div>
 
                     <div class="mt-8 pt-5 pb-1 border-t border-slate-800 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-xs">
-                        <div class="order-2 sm:order-1 flex flex-col sm:flex-row sm:items-end gap-3 min-w-0">
+                        <div class="min-w-0 flex flex-col items-start gap-2">
+                            <div class="text-slate-500 text-[11px]">Standard: ${data.standard}</div>
                             ${validBadge}
-                            <div id="certPdfSlot" class="empty:hidden"></div>
+                            <div class="text-left min-w-0">
+                                <div class="text-slate-500 font-mono text-[10px]">KRÜPTOGRAAFILINE DIGIALLKIRI (HMAC-SHA256):</div>
+                                <div class="font-mono text-slate-400 text-[11px] break-all">${data.hash}</div>
+                            </div>
                         </div>
-                        <div class="order-1 sm:order-2 min-w-0 sm:text-right">
-                            <div class="text-slate-500 font-mono text-[10px]">KRÜPTOGRAAFILINE DIGIALLKIRI (HMAC-SHA256):</div>
-                            <div class="font-mono text-slate-400 text-[11px] break-all">${data.hash}</div>
-                            <div class="text-slate-500 text-[11px] mt-0.5">Standard: ${data.standard}</div>
-                        </div>
+                        <div id="certPdfSlot" class="empty:hidden sm:shrink-0"></div>
                     </div>
                 </div>
                 <div id="certHistory" class="hidden mt-5"></div>
