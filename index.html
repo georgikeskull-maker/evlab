@@ -225,9 +225,17 @@
     </div>
 
     <header class="sticky top-0 z-40 w-full glass-panel border-b border-slate-800/80 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-28 flex items-center justify-between gap-3">
             <a href="/" class="flex items-center gap-3 group">
-                <img src="evlab-logo-header.png" width="1100" height="322" alt="EVLAB — Battery Health" class="block h-11 sm:h-20 w-auto select-none" draggable="false">
+                <div class="flex items-center gap-3 select-none" aria-label="EVLAB — Battery Health">
+                <img src="evlab-emblem-header.png" width="480" height="487" alt="" class="block h-11 sm:h-24 w-auto flex-shrink-0">
+                <div class="flex flex-col items-stretch">
+                    <img src="evlab-wordmark-header.png" width="1000" height="206" alt="EVLAB" class="block h-6 sm:h-10 w-auto">
+                    <svg class="hidden sm:block w-full h-auto mt-1" viewBox="0 0 1000 80" aria-hidden="true">
+                        <text x="0" y="66" textLength="1000" lengthAdjust="spacing" font-size="64" font-weight="800" fill="#ffffff" font-family="inherit">BATTERY HEALTH</text>
+                    </svg>
+                </div>
+            </div>
             </a>
 
             <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold tracking-wide text-slate-300">
