@@ -928,7 +928,9 @@
                             delta_status: row.delta_status,
                             weakest_cell: row.weakest_cell,
                             range_summer: row.range_summer,
-                            range_winter: row.range_winter
+                            range_winter: row.range_winter,
+                            pack_voltage: row.pack_voltage,
+                            capacity_kwh: row.capacity_kwh
                         },
                         health: row.health,
                         verdict: row.verdict,
@@ -969,11 +971,37 @@
             const weak = data.kpi.weakest_cell ? String(data.kpi.weakest_cell) : '';
             const tRange = temps ? `${Math.min(...temps).toFixed(1)} – ${Math.max(...temps).toFixed(1)} °C` : '—';
             const scoreLine = (data.kpi.score != null) ? `<div class="text-[11px] text-slate-400 mt-1">Battery Score ${data.kpi.score} / 100 · ${data.kpi.score_status}</div>` : '';
-            const kpiCard = (label, value, tone, sub) => `
+            const capNum = Number(data.kpi.capacity_kwh), packNum = Number(data.kpi.pack_voltage);
+            const capOk = Number.isFinite(capNum) && capNum > 0, packOk = Number.isFinite(packNum) && packNum > 0;
+            const nomKwh = capOk && sohOk && sohNum > 0 ? capNum / (sohNum / 100) : null;   // номинал = ёмкость / SOH
+            const clampP = (v) => Math.max(0, Math.min(100, v));
+            // лёгкая шкала: тонкий трек, заливка от from до to (в %), засечки с подписями; без данных — только трек
+            const miniScale = (from, to, fill, ticks) => `
+                        <div class="relative h-1.5 rounded-full bg-slate-800 mt-2.5">
+                            ${fill != null ? `<div class="absolute inset-y-0 rounded-full ${fill}" style="left:${from.toFixed(1)}%;width:${Math.max(to - from, 1).toFixed(1)}%"></div>` : ''}
+                            ${ticks.map(t => `<span class="absolute -top-0.5 -bottom-0.5 w-px bg-slate-500" style="left:${t.p}%"></span>`).join('')}
+                        </div>
+                        <div class="relative h-3 mt-1 text-[9px] text-slate-500 leading-none">
+                            ${ticks.map(t => `<span class="absolute whitespace-nowrap" style="left:${t.p}%;transform:translateX(${t.e || '-50%'})">${t.l}</span>`).join('')}
+                        </div>`;
+            const dvScale = dvOk ? miniScale(0, clampP(dvNum / 60 * 100), dvNum <= 15 ? 'bg-emerald-500' : (dvNum <= 30 ? 'bg-amber-400' : 'bg-rose-500'),
+                [{p: 25, l: '15'}, {p: 50, l: '30'}, {p: 100, l: '60', e: '-100%'}])
+                : miniScale(0, 0, null, [{p: 25, l: '15'}, {p: 50, l: '30'}, {p: 100, l: '60', e: '-100%'}]);
+            const capScale = capOk && nomKwh ? miniScale(0, clampP(capNum / nomKwh * 100), 'bg-sky-400',
+                [{p: 0, l: '0', e: '0%'}, {p: 100, l: nomKwh.toFixed(0) + ' kWh', e: '-100%'}])
+                : miniScale(0, 0, null, [{p: 0, l: '0', e: '0%'}]);
+            const packScale = packOk ? miniScale(0, clampP((packNum - 250) / 200 * 100), 'bg-sky-400',
+                [{p: 0, l: '250', e: '0%'}, {p: 50, l: '350'}, {p: 100, l: '450', e: '-100%'}])
+                : miniScale(0, 0, null, [{p: 0, l: '250', e: '0%'}, {p: 50, l: '350'}, {p: 100, l: '450', e: '-100%'}]);
+            const tempScale = temps ? miniScale(clampP(Math.min(...temps) / 60 * 100), clampP(Math.max(...temps) / 60 * 100), 'bg-sky-400',
+                [{p: 0, l: '0', e: '0%'}, {p: 33.3, l: '20'}, {p: 66.7, l: '40'}, {p: 100, l: '60', e: '-100%'}])
+                : miniScale(0, 0, null, [{p: 0, l: '0', e: '0%'}, {p: 33.3, l: '20'}, {p: 66.7, l: '40'}, {p: 100, l: '60', e: '-100%'}]);
+            const kpiCard = (label, value, tone, sub, chart) => `
                         <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 min-w-0">
                             <div class="text-[10px] uppercase font-bold tracking-wide text-slate-400">${label}</div>
                             <div class="text-lg sm:text-xl font-extrabold ${tone} mt-1 leading-tight break-words">${value}</div>
                             <div class="text-[11px] text-slate-400 mt-1 min-h-[1rem]">${sub || ''}</div>
+                            ${chart || ''}
                         </div>`;
             const kpiHtml = `
                     <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5 mt-6 mb-4 min-w-0">
@@ -999,10 +1027,10 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-                        ${kpiCard('Pingelang (ΔV)', dvOk ? dvNum + ' mV' : '—', dvTone, dvOk && weak ? 'Nõrgim: ' + weak : '')}
-                        ${kpiCard('Mahtuvus', '—', 'text-slate-500', '')}
-                        ${kpiCard('Pakk', '—', 'text-slate-500', '')}
-                        ${kpiCard('Temperatuur', tRange, temps ? 'text-white' : 'text-slate-500', temps ? temps.length + ' andurit' : '')}
+                        ${kpiCard('Elementide ΔV', dvOk ? dvNum + ' mV' : '—', dvTone, dvOk && weak ? 'Nõrgim: ' + weak : '', dvScale)}
+                        ${kpiCard('Mahtuvus', capOk ? capNum.toFixed(1) + ' kWh' : '—', capOk ? 'text-white' : 'text-slate-500', nomKwh ? 'SOH × ' + nomKwh.toFixed(0) + ' kWh nominaal' : '', capScale)}
+                        ${kpiCard('Pakk', packOk ? packNum.toFixed(1) + ' V' : '—', packOk ? 'text-white' : 'text-slate-500', packOk ? 'Paki pinge' : '', packScale)}
+                        ${kpiCard('Temperatuur', tRange, temps ? 'text-white' : 'text-slate-500', temps ? temps.length + ' andurit' : '', tempScale)}
                     </div>`;
             const cellsChart = (arr) => {
                 const n = arr.length, W = 340, H = 180, pL = 38, pR = 10, pT = 14, pB = 24;

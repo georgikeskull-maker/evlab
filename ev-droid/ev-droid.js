@@ -558,7 +558,7 @@
       const updateCertAway = () => {
         const narrow = window.matchMedia("(max-width: 640px)").matches;
         const shown = !certBox.classList.contains("hidden") && certBox.childElementCount > 0;
-        const away = narrow && shown && certBox.getBoundingClientRect().top < 40;
+        const away = narrow && shown;   // открыта карточка сертификата на телефоне: EVA скрыта сразу
         launcher.classList.toggle("is-cert", away);
       };
       let certRaf = 0;
