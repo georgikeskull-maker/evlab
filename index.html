@@ -106,6 +106,8 @@
       #evl-consent button:hover{border-color:#2dd4bf}
       #evl-consent button:focus-visible{outline:2px solid #2dd4bf;outline-offset:2px}
       @media (max-width:640px){#evl-consent{left:0;right:0;bottom:0;max-width:none;border-radius:14px 14px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+      .cert-yaxis{position:absolute;left:-3rem;transform:translateY(-50%);font-size:12px;line-height:1;color:#94a3b8;white-space:nowrap}
+      @media (max-width:640px){.cert-yaxis{left:-1.1rem;font-size:11px;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg)}}
     </style>
     <script>
       (function () {
@@ -1023,10 +1025,10 @@
                             <div class="absolute inset-y-0 bg-amber-400" style="left:10%;width:30%"></div>
                             <div class="absolute inset-y-0 right-0 w-[60%] rounded-r-full bg-emerald-500"></div>
                             ${[10,40,70].map(t => `<div class="absolute top-0 bottom-0 w-px bg-slate-950/70" style="left:${t}%"></div>`).join('')}
-                            ${sohOk ? `<div class="absolute -top-1.5 -bottom-1.5 w-1 rounded bg-white shadow" style="left:${sohPos(sohNum).toFixed(1)}%;transform:translateX(-50%)"></div><div class="absolute" style="left:${sohPos(sohNum).toFixed(1)}%;top:calc(100% + 3px);transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:6px solid #fff"></div>` : ''}
+                            ${sohOk ? `<div class="absolute -top-1.5 -bottom-1.5 w-1 rounded bg-white shadow" style="left:${sohPos(sohNum).toFixed(1)}%;transform:translateX(-50%)"></div>` : ''}
                         </div>
                         <div class="relative h-5 mt-1 text-xs text-slate-300 font-semibold">
-                            ${[[10,'70','0'],[40,'80','-50%'],[70,'90','-50%'],[100,'100','-100%']].map(([p,l,tx]) => `<span class="absolute" style="left:${p}%;transform:translateX(${tx})">${l}</span>`).join('')}${sohOk ? `<span class="absolute font-bold text-white whitespace-nowrap" style="left:${sohPos(sohNum).toFixed(1)}%;top:0;transform:translateX(-50%)">${sohNum.toFixed(1)} %</span>` : ''}
+                            ${[[10,'70','0'],[40,'80','-50%'],[70,'90','-50%'],[100,'100','-100%']].map(([p,l,tx]) => `<span class="absolute" style="left:${p}%;transform:translateX(${tx})">${l}</span>`).join('')}
                         </div>
                         </div>
                     </div>
@@ -1058,15 +1060,16 @@
                 const mi = arr.indexOf(minV);
                 const gl = (v, dash) => `<line x1="0" x2="1000" y1="${yP(v).toFixed(2)}" y2="${yP(v).toFixed(2)}" vector-effect="non-scaling-stroke" stroke="${dash ? '#475569' : '#1e293b'}" stroke-width="1"${dash ? ' stroke-dasharray="4 4"' : ''}/>`;
                 const lab = 'absolute text-xs text-slate-400 whitespace-nowrap';
-                return `<div class="relative w-full h-[190px] sm:h-[300px] pl-9 sm:pl-12 pt-3 pb-7 pr-2">
+                const fmtAx = (v) => String(Number(v.toFixed(3)));   // 3.750 -> 3.75
+                return `<div class="relative w-full h-[190px] sm:h-[300px] pl-5 sm:pl-12 pt-3 pb-7 pr-2">
                     <div class="relative w-full h-full">
                         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-label="Elementide pinged, ${n} elementi" role="img">
                             ${gl(maxV, false)}${gl(minV, false)}${gl(mean, true)}
                             <path d="${area}" fill="rgba(45,212,191,.14)"/>
                             <path d="${line}" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
                         </svg>
-                        <span class="${lab} -left-9 sm:-left-12" style="top:${yP(maxV).toFixed(2)}%;transform:translateY(-50%)">${maxV.toFixed(3)}</span>
-                        <span class="${lab} -left-9 sm:-left-12" style="top:${yP(minV).toFixed(2)}%;transform:translateY(-50%)">${minV.toFixed(3)}</span>
+                        <span class="cert-yaxis" style="top:${yP(maxV).toFixed(2)}%">${fmtAx(maxV)}</span>
+                        <span class="cert-yaxis" style="top:${yP(minV).toFixed(2)}%">${fmtAx(minV)}</span>
                         <span class="${lab}" style="left:0;top:100%;margin-top:0.4rem">1</span>
                         <span class="${lab}" style="left:50%;top:100%;margin-top:0.4rem;transform:translateX(-50%)">${Math.floor((n - 1) / 2) + 1}</span>
                         <span class="${lab}" style="left:100%;top:100%;margin-top:0.4rem;transform:translateX(-100%)">${n}</span>
