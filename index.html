@@ -1074,7 +1074,7 @@
                         <span class="${lab}" style="left:50%;top:100%;margin-top:0.4rem;transform:translateX(-50%)">${Math.floor((n - 1) / 2) + 1}</span>
                         <span class="${lab}" style="left:100%;top:100%;margin-top:0.4rem;transform:translateX(-100%)">${n}</span>
                         <span class="absolute w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(-50%,-50%)"></span>
-                        <span class="absolute font-semibold text-amber-400 whitespace-nowrap text-lg sm:text-xl" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(calc(-100% - 10px), 20px)"><svg viewBox="0 0 14 24" fill="none" stroke="#34d399" stroke-width="2" style="width:.65em;height:1.15em;display:inline-block;vertical-align:-0.15em;margin-right:.3em" aria-hidden="true"><rect x="1" y="3" width="12" height="19" rx="2"/><rect x="4" y="0" width="6" height="2" fill="#34d399" stroke="none"/></svg>${mi + 1} = ${minV.toFixed(3)} V</span>
+                        <span class="absolute font-semibold text-white whitespace-nowrap text-lg sm:text-xl" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(calc(-100% - 10px), 20px)"><span class="text-amber-400 inline-flex items-center gap-[.3em]"><svg viewBox="0 0 14 24" fill="none" stroke="#fbbf24" stroke-width="2.4" style="width:.42em;height:.72em;display:inline-block;flex:none" aria-hidden="true"><rect x="1.2" y="3" width="11.6" height="20" rx="2"/><rect x="4" y="0.6" width="6" height="2" fill="#fbbf24" stroke="none"/></svg>${mi + 1} =</span> ${minV.toFixed(3)} V</span>
                     </div>
                 </div>`;
             };
@@ -1130,7 +1130,7 @@
                         </div>`;
 
             resultBox.innerHTML = `
-                <div class="rounded-2xl bg-slate-950 p-6 sm:px-8 sm:pt-5 sm:pb-8 border-2 ${isDemo ? 'border-fuchsia-500/70' : borderGlow} shadow-2xl transition-all">
+                <div class="rounded-2xl bg-slate-950 p-6 sm:px-8 sm:pt-5 sm:pb-6 border-2 ${isDemo ? 'border-fuchsia-500/70' : borderGlow} shadow-2xl transition-all">
                     ${demoBanner}
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
                         <div class="flex items-start gap-3 min-w-0 w-full sm:w-auto">
@@ -1140,7 +1140,7 @@
                                 </svg>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <span class="flex w-fit flex-col sm:flex-row sm:items-center sm:whitespace-nowrap items-start max-w-full px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wide leading-snug border ${statusBadgeBg}">${statusText.split(' · ').map((t, i) => `${i > 0 ? '<span class="hidden sm:inline mx-2 text-base font-black leading-none">·</span>' : ''}<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-current shrink-0 sm:hidden"></span>${t}</span>`).join('')}</span>
+                                <span class="flex w-fit flex-col sm:flex-row sm:items-center sm:whitespace-nowrap items-start max-w-full px-3 py-1.5 sm:h-11 sm:py-0 rounded-xl text-xs font-bold uppercase tracking-wide leading-snug border ${statusBadgeBg}">${statusText.split(' · ').map((t, i) => `${i > 0 ? '<span class="hidden sm:inline mx-2 text-base font-black leading-none">·</span>' : ''}<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-current shrink-0 sm:hidden"></span>${t}</span>`).join('')}</span>
                                 <h3 class="text-sm sm:text-lg font-bold text-white mt-2 sm:mt-1">Sertifikaat: <span class="font-mono text-sky-400 whitespace-nowrap">${data.cert_id}</span></h3>
                             </div>
                         </div>
@@ -1178,17 +1178,15 @@
                         ${data.verdict}
                     </div>
 
-                    <div class="mt-8 pt-5 pb-1 border-t border-slate-800 flex flex-col sm:flex-row sm:items-start justify-between gap-4 text-xs">
-                        <div class="min-w-0 flex flex-col items-start">
+                    <div class="mt-8 pt-5 pb-0 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+                        <div class="min-w-0 flex flex-col sm:flex-row sm:items-center gap-4">
                             ${validBadge}
-                        </div>
-                        <div class="min-w-0 flex flex-col sm:flex-row sm:items-center gap-4 sm:ml-auto">
-                            <div class="text-left sm:text-right min-w-0">
+                            <div class="text-left min-w-0">
                                 <div class="text-slate-500 font-mono text-[10px]">KRÜPTOGRAAFILINE DIGIALLKIRI (HMAC-SHA256):</div>
                                 <div class="font-mono text-slate-400 text-[11px] break-all">${data.hash}</div>
                             </div>
-                            <div id="certPdfSlot" class="empty:hidden sm:shrink-0"></div>
                         </div>
+                        <div id="certPdfSlot" class="empty:hidden sm:shrink-0"></div>
                     </div>
                 </div>
                 <div id="certHistory" class="hidden mt-5"></div>
@@ -1211,7 +1209,7 @@
                 if (!slot || !url || !/^https:\/\/iemzkpzzbvamjajrmegn\.supabase\.co\/storage\//.test(url)) return;
                 const a = document.createElement('a');
                 a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('download', '');
-                a.className = 'flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
+                a.className = 'flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 sm:h-11 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
                 a.textContent = certText().pdf;
                 slot.appendChild(a);
             } catch (e) { console.warn('pdf link:', e); }
