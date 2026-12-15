@@ -1164,13 +1164,13 @@
     msgs.scrollTop = msgs.scrollHeight;
   }
 
-  // Проверка сертификата: госномер (123 ABC, 12 ABC, ABC123 …) или номер EV-ГГГГММДД-ЧЧММСС в тексте -> RPC get_certificate_pdf.
+  // Проверка сертификата ТОЛЬКО по номеру EV-ГГГГММДД-ЧЧММСС в тексте -> RPC get_certificate_pdf. Госномер не ищется (публичный поиск по номеру сертификата).
   // Не найден / сеть недоступна -> null, и сообщение идёт ассистенту как обычно.
-  const PLATE_RE = /(?:^|[^A-Za-z0-9])((?:\d{3}\s?[A-Z]{3})|(?:[A-Z]{3}\s?\d{3})|(?:EV-\d{8}-\d{6}))(?![A-Za-z0-9])/i;
+  const CERT_RE = /(?:^|[^A-Za-z0-9])(EV-\d{8}-\d{6})(?![A-Za-z0-9])/i;
   const CY = { "А": "A", "В": "B", "Е": "E", "К": "K", "М": "M", "Н": "H", "О": "O", "Р": "P", "С": "C", "Т": "T", "Х": "X" };
   async function lookupCert(text) {
     const lat = String(text).toUpperCase().replace(/[АВЕКМНОРСТХ]/g, (c) => CY[c]);   // кириллица-двойники -> латиница
-    const m = lat.match(PLATE_RE);
+    const m = lat.match(CERT_RE);
     if (!m) return null;
     const q = m[1].replace(/\s+/g, "");
     try {
