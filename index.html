@@ -1025,7 +1025,7 @@
                             <div class="absolute inset-y-0 bg-amber-400" style="left:10%;width:30%"></div>
                             <div class="absolute inset-y-0 right-0 w-[60%] rounded-r-full bg-emerald-500"></div>
                             ${[10,40,70].map(t => `<div class="absolute top-0 bottom-0 w-px bg-slate-950/70" style="left:${t}%"></div>`).join('')}
-                            ${sohOk ? `<div class="absolute -top-1.5 -bottom-1.5 w-1 rounded bg-white shadow" style="left:${sohPos(sohNum).toFixed(1)}%;transform:translateX(-50%)"></div><div class="hidden sm:block absolute" style="left:${sohPos(sohNum).toFixed(1)}%;bottom:100%;margin-bottom:2px;transform:translateX(-50%);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #fff"></div><div class="hidden sm:block absolute text-xs font-bold text-white whitespace-nowrap" style="left:${sohPos(sohNum).toFixed(1)}%;bottom:calc(100% + 12px);transform:translateX(-50%)">${sohNum.toFixed(1)} %</div>` : ''}
+                            ${sohOk ? `<div class="absolute -top-1.5 -bottom-1.5 w-1 rounded-full bg-white shadow" style="left:${sohPos(sohNum).toFixed(1)}%;transform:translateX(-50%)"></div><div class="hidden sm:block absolute text-xs font-bold text-white whitespace-nowrap tabular-nums" style="left:${sohPos(sohNum).toFixed(1)}%;bottom:calc(100% + 12px);transform:translateX(calc(-1.5em + 0.08em))">${sohNum.toFixed(1)} %</div>` : ''}
                         </div>
                         <div class="relative h-5 mt-1 text-xs text-slate-300 font-semibold">
                             ${[[10,'70','0'],[40,'80','-50%'],[70,'90','-50%'],[100,'100','-100%']].map(([p,l,tx]) => `<span class="absolute" style="left:${p}%;transform:translateX(${tx})">${l}</span>`).join('')}
@@ -1146,9 +1146,9 @@
                         </div>
 
                         <div class="text-left sm:text-right pl-[4.25rem] sm:pl-0 sm:shrink-0 min-w-0">
-                            <div class="text-xs text-slate-400">Testi kuupäev ja protokoll:</div>
-                            <div class="text-[13px] sm:text-sm font-semibold text-slate-200 whitespace-nowrap">${data.timestamp}</div>
                             <div class="text-[13px] sm:text-sm font-semibold text-sky-400 whitespace-nowrap">${data.mode}</div>
+                            <div class="mt-2 text-xs text-slate-400">Testi kuupäev:</div>
+                            <div class="text-[13px] sm:text-sm font-semibold text-slate-200 whitespace-nowrap">${data.timestamp}</div>
                         </div>
                     </div>
 
