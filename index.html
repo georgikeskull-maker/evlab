@@ -1007,16 +1007,17 @@
                         </div>`;
             const kpiHtml = `
                     <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5 mt-6 mb-4 min-w-0">
-                        <div class="flex items-end justify-between gap-3 flex-wrap">
+                        <div class="flex flex-col items-start gap-1.5">
                             <div class="min-w-0">
                                 <div class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Aku tervis (SoH)</div>
                                 <div class="text-4xl sm:text-5xl font-extrabold ${sohTone} leading-none mt-1">${sohOk ? sohNum.toFixed(1) + ' %' : '—'}</div>
                             </div>
-                            <div class="text-right min-w-0">
+                            <div class="text-left min-w-0">
                                 <div class="text-[11px] text-emerald-400 font-semibold">${data.kpi.soh_benchmark || ''}</div>
                                 ${scoreLine}
                             </div>
                         </div>
+                        <div class="sm:max-w-2xl">
                         <div class="relative h-4 rounded-full overflow-visible mt-5">
                             <div class="absolute inset-y-0 left-0 w-[10%] rounded-l-full bg-rose-500/80"></div>
                             <div class="absolute inset-y-0 bg-amber-400" style="left:10%;width:30%"></div>
@@ -1026,6 +1027,7 @@
                         </div>
                         <div class="relative h-5 mt-1 text-xs text-slate-300 font-semibold">
                             ${[[10,'70','0'],[40,'80','-50%'],[70,'90','-50%'],[100,'100','-100%']].map(([p,l,tx]) => `<span class="absolute" style="left:${p}%;transform:translateX(${tx})">${l}</span>`).join('')}
+                        </div>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
@@ -1124,7 +1126,7 @@
             resultBox.innerHTML = `
                 <div class="rounded-2xl bg-slate-950 p-6 sm:p-8 border-2 ${isDemo ? 'border-fuchsia-500/70' : borderGlow} shadow-2xl transition-all">
                     ${demoBanner}
-                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
                         <div class="flex items-start gap-3 min-w-0 w-full sm:w-auto">
                             <div class="w-14 h-14 rounded-xl ${iconTone} flex items-center justify-center shrink-0">
                                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1170,7 +1172,7 @@
                         ${data.verdict}
                     </div>
 
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+                    <div class="mt-8 pt-5 pb-1 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 text-xs">
                         <div>
                             <div class="text-slate-500 font-mono text-[10px]">KRÜPTOGRAAFILINE DIGIALLKIRI (HMAC-SHA256):</div>
                             <div class="font-mono text-slate-400 text-[11px] break-all">${data.hash}</div>
