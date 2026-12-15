@@ -958,6 +958,8 @@
             const _sohV = Number(data.kpi.soh), _dvV = Number(data.kpi.delta_mv);
             const viewHealthy = isHealthy || (Number.isFinite(_sohV) && _sohV >= 80 && Number.isFinite(_dvV) && _dvV <= 30 && data.health !== "DEFECT");
             const pctOf = (v, max) => Math.max(0, Math.min(100, v / max * 100));
+            // позиция SOH на шкале с зонами 0–10 / 10–40 / 40–100 %: 0–70, 70–80, 80–100 %
+            const sohPos = (v) => Math.max(0, Math.min(100, v < 70 ? v / 70 * 10 : (v < 80 ? 10 + (v - 70) / 10 * 30 : 40 + (v - 80) / 20 * 60)));
             // массивы из записи: любой непустой список; нет данных — пусто
             const numArr = (a) => Array.isArray(a) && a.length > 0 && a.every(v => Number.isFinite(Number(v))) ? a.map(Number) : null;
             const cells = numArr(data.cells_v);
@@ -981,7 +983,7 @@
                             ${fill != null ? `<div class="absolute inset-y-0 rounded-full ${fill}" style="left:${from.toFixed(1)}%;width:${Math.max(to - from, 1).toFixed(1)}%"></div>` : ''}
                             ${ticks.map(t => `<span class="absolute -top-0.5 -bottom-0.5 w-px bg-slate-500" style="left:${t.p}%"></span>`).join('')}
                         </div>
-                        <div class="relative h-3 mt-1 text-[9px] text-slate-500 leading-none">
+                        <div class="relative h-3 mt-1 text-[10px] text-slate-400 leading-none">
                             ${ticks.map(t => `<span class="absolute whitespace-nowrap" style="left:${t.p}%;transform:translateX(${t.e || '-50%'})">${t.l}</span>`).join('')}
                         </div>`;
             const dvScale = dvOk ? miniScale(0, clampP(dvNum / 60 * 100), dvNum <= 15 ? 'bg-emerald-500' : (dvNum <= 30 ? 'bg-amber-400' : 'bg-rose-500'),
@@ -997,11 +999,11 @@
                 [{p: 0, l: '0', e: '0%'}, {p: 33.3, l: '20'}, {p: 66.7, l: '40'}, {p: 100, l: '60', e: '-100%'}])
                 : miniScale(0, 0, null, [{p: 0, l: '0', e: '0%'}, {p: 33.3, l: '20'}, {p: 66.7, l: '40'}, {p: 100, l: '60', e: '-100%'}]);
             const kpiCard = (label, value, tone, sub, chart) => `
-                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 min-w-0">
-                            <div class="text-[10px] uppercase font-bold tracking-wide text-slate-400">${label}</div>
+                        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 min-w-0 flex flex-col">
+                            <div class="text-[11px] uppercase font-bold tracking-wide text-slate-400">${label}</div>
                             <div class="text-lg sm:text-xl font-extrabold ${tone} mt-1 leading-tight break-words">${value}</div>
-                            <div class="text-[11px] text-slate-400 mt-1 min-h-[1rem]">${sub || ''}</div>
-                            ${chart || ''}
+                            <div class="text-xs text-slate-400 mt-1 min-h-[2.5rem]">${sub || ''}</div>
+                            <div class="mt-auto">${chart || ''}</div>
                         </div>`;
             const kpiHtml = `
                     <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5 mt-6 mb-4 min-w-0">
@@ -1016,14 +1018,14 @@
                             </div>
                         </div>
                         <div class="relative h-4 rounded-full overflow-visible mt-5">
-                            <div class="absolute inset-y-0 left-0 w-[70%] rounded-l-full bg-rose-500/80"></div>
-                            <div class="absolute inset-y-0 w-[10%] bg-amber-400" style="left:70%"></div>
-                            <div class="absolute inset-y-0 right-0 w-[20%] rounded-r-full bg-emerald-500"></div>
-                            ${[10,20,30,40,50,60,70,80,90].map(t => `<div class="absolute top-0 bottom-0 w-px bg-slate-950/60" style="left:${t}%"></div>`).join('')}
-                            ${sohOk ? `<div class="absolute -top-1.5 -bottom-1.5 w-1 rounded bg-white shadow" style="left:${pctOf(sohNum, 100).toFixed(1)}%;transform:translateX(-50%)"></div>` : ''}
+                            <div class="absolute inset-y-0 left-0 w-[10%] rounded-l-full bg-rose-500/80"></div>
+                            <div class="absolute inset-y-0 bg-amber-400" style="left:10%;width:30%"></div>
+                            <div class="absolute inset-y-0 right-0 w-[60%] rounded-r-full bg-emerald-500"></div>
+                            ${[10,40,70].map(t => `<div class="absolute top-0 bottom-0 w-px bg-slate-950/70" style="left:${t}%"></div>`).join('')}
+                            ${sohOk ? `<div class="absolute -top-1.5 -bottom-1.5 w-1 rounded bg-white shadow" style="left:${sohPos(sohNum).toFixed(1)}%;transform:translateX(-50%)"></div>` : ''}
                         </div>
-                        <div class="relative h-5 mt-1 text-[10px] text-slate-400 font-semibold">
-                            ${[70,80,90,100].map(t => `<span class="absolute" style="left:${t}%;transform:translateX(${t === 100 ? '-100%' : '-50%'})">${t}</span>`).join('')}
+                        <div class="relative h-5 mt-1 text-xs text-slate-300 font-semibold">
+                            ${[[10,'70','0'],[40,'80','-50%'],[70,'90','-50%'],[100,'100','-100%']].map(([p,l,tx]) => `<span class="absolute" style="left:${p}%;transform:translateX(${tx})">${l}</span>`).join('')}
                         </div>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
@@ -1033,42 +1035,44 @@
                         ${kpiCard('Temperatuur', tRange, temps ? 'text-white' : 'text-slate-500', temps ? temps.length + ' andurit' : '', tempScale)}
                     </div>`;
             const cellsChart = (arr) => {
-                const n = arr.length, W = 340, H = 180, pL = 38, pR = 10, pT = 14, pB = 24;
+                const n = arr.length, W = 340, H = 180, pL = 46, pR = 12, pT = 16, pB = 26;
                 const minV = Math.min(...arr), maxV = Math.max(...arr);
                 const mean = arr.reduce((x, y) => x + y, 0) / n;
                 const lo = minV - 0.003, hi = maxV + 0.003;
                 const X = (i) => n === 1 ? (pL + W - pR) / 2 : pL + i / (n - 1) * (W - pL - pR);
                 const Y = (v) => pT + (hi - v) / (hi - lo) * (H - pT - pB);
-                const P = arr.map((v, i) => [X(i), Y(v)]);
+                // линия мягче: каждая точка смешана с соседями (1/4, 1/2, 1/4); маркер слабого элемента — на линии, значение подписи точное
+                const sm = arr.map((v, i) => i === 0 || i === n - 1 ? v : (arr[i - 1] + 2 * v + arr[i + 1]) / 4);
+                const P = sm.map((v, i) => [X(i), Y(v)]);
                 // гладкая кривая Catmull-Rom через каждую точку (значения сохраняются, скачки сглаживаются)
                 let line = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
                 for (let i = 0; i < n - 1; i++) {
                     const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || P[i + 1];
-                    const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
-                    const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+                    const c1x = p1[0] + (p2[0] - p0[0]) / 8, c1y = p1[1] + (p2[1] - p0[1]) / 8;
+                    const c2x = p2[0] - (p3[0] - p1[0]) / 8, c2y = p2[1] - (p3[1] - p1[1]) / 8;
                     line += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
                 }
                 const base = (H - pB).toFixed(1);
                 const area = `${line} L${X(n - 1).toFixed(1)},${base} L${X(0).toFixed(1)},${base} Z`;
                 const mi = arr.indexOf(minV);
                 const gl = (v, lab) => `<line x1="${pL}" x2="${W - pR}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#1e293b" stroke-width="1"/>
-                        <text x="${pL - 5}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${lab}</text>`;
+                        <text x="${pL - 5}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end" font-size="13" fill="#64748b">${lab}</text>`;
                 return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-w-[560px] mx-auto block" role="img" aria-label="Elementide pinged, ${n} elementi">
                         ${gl(maxV, maxV.toFixed(3))}${gl(minV, minV.toFixed(3))}
                         <line x1="${pL}" x2="${W - pR}" y1="${Y(mean).toFixed(1)}" y2="${Y(mean).toFixed(1)}" stroke="#475569" stroke-width="1" stroke-dasharray="3 3"/>
                         <path d="${area}" fill="rgba(45,212,191,.14)"/>
                         <path d="${line}" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round"/>
-                        <circle cx="${X(mi).toFixed(1)}" cy="${Y(minV).toFixed(1)}" r="4.5" fill="#f43f5e" stroke="#fff" stroke-width="1.2"/>
-                        <text x="${X(0).toFixed(1)}" y="${H - 6}" text-anchor="start" font-size="10" fill="#64748b">1</text>
-                        <text x="${X(Math.floor((n - 1) / 2)).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#64748b">${Math.floor((n - 1) / 2) + 1}</text>
-                        <text x="${X(n - 1).toFixed(1)}" y="${H - 6}" text-anchor="end" font-size="10" fill="#64748b">${n}</text>
+                        <circle cx="${X(mi).toFixed(1)}" cy="${Y(sm[mi]).toFixed(1)}" r="4.5" fill="#f43f5e" stroke="#fff" stroke-width="1.2"/>
+                        <text x="${X(0).toFixed(1)}" y="${H - 4}" text-anchor="start" font-size="13" fill="#64748b">1</text>
+                        <text x="${X(Math.floor((n - 1) / 2)).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="13" fill="#64748b">${Math.floor((n - 1) / 2) + 1}</text>
+                        <text x="${X(n - 1).toFixed(1)}" y="${H - 4}" text-anchor="end" font-size="13" fill="#64748b">${n}</text>
                     </svg>`;
             };
             const tStat = (label, value, sub) => `
                         <div class="p-2.5 rounded-lg bg-slate-800/60 min-w-0">
-                            <div class="text-[10px] uppercase font-bold tracking-wide text-slate-400">${label}</div>
-                            <div class="text-sm font-extrabold text-white mt-0.5">${value}</div>
-                            <div class="text-[10px] text-slate-500">${sub || ''}</div>
+                            <div class="text-[11px] uppercase font-bold tracking-wide text-slate-400">${label}</div>
+                            <div class="text-base font-extrabold text-white mt-0.5">${value}</div>
+                            <div class="text-xs text-slate-400">${sub || ''}</div>
                         </div>`;
             let cellsHtml = '';
             if (cells) {
@@ -1076,10 +1080,10 @@
                 const minV = Math.min(...cells), maxV = Math.max(...cells), mi0 = cells.indexOf(minV);
                 cellsHtml += `
                     <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 mb-6 min-w-0">
-                        <div class="text-[10px] uppercase font-bold tracking-wide text-slate-400 mb-2">Elemendid 1–${n} · pinge</div>
-                        <div class="flex items-center gap-2 text-[12px] mb-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span><span class="text-rose-200 font-semibold">Nõrgim: #${mi0 + 1} · ${minV.toFixed(3)} V</span></div>
+                        <div class="text-xs uppercase font-bold tracking-wide text-slate-400 mb-2">Elemendid 1–${n} · pinge</div>
+                        <div class="flex items-center gap-2 text-sm mb-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span><span class="text-rose-200 font-semibold">Nõrgim: #${mi0 + 1} · ${minV.toFixed(3)} V</span></div>
                         ${cellsChart(cells)}
-                        <div class="text-[11px] text-slate-400 mt-2">Keskmine ${mean.toFixed(3)} V · vahe max − min ${((maxV - minV) * 1000).toFixed(0)} mV</div>
+                        <div class="text-xs text-slate-400 mt-2">Keskmine ${mean.toFixed(3)} V · vahe max − min ${((maxV - minV) * 1000).toFixed(0)} mV</div>
                     </div>`;
             }
             if (temps) {
@@ -1089,7 +1093,7 @@
                 const iMin = temps.indexOf(tMin), iMax = temps.indexOf(tMax);
                 cellsHtml += `
                     <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 mb-6 min-w-0">
-                        <div class="text-[10px] uppercase font-bold tracking-wide text-slate-400 mb-2">Temperatuurid · ${m} andurit</div>
+                        <div class="text-xs uppercase font-bold tracking-wide text-slate-400 mb-2">Temperatuurid · ${m} andurit</div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                             ${tStat('Min', tMin.toFixed(1) + ' °C', 'T' + (iMin + 1))}
                             ${tStat('Max', tMax.toFixed(1) + ' °C', 'T' + (iMax + 1))}
@@ -1119,24 +1123,22 @@
             resultBox.innerHTML = `
                 <div class="rounded-2xl bg-slate-950 p-6 sm:p-8 border-2 ${isDemo ? 'border-fuchsia-500/70' : borderGlow} shadow-2xl transition-all">
                     ${demoBanner}
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
-                        <div class="flex items-center gap-3">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-slate-800">
+                        <div class="flex items-start gap-3 min-w-0 w-full sm:w-auto">
                             <div class="w-14 h-14 rounded-xl ${iconTone} flex items-center justify-center shrink-0">
                                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                                 </svg>
                             </div>
-                            <div>
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${statusBadgeBg}">
-                                    ${statusText}
-                                </span>
-                                <h3 class="text-base sm:text-lg font-bold text-white mt-1 whitespace-nowrap">Sertifikaat: <span class="font-mono text-sky-400">${data.cert_id}</span></h3>
+                            <div class="min-w-0 flex-1">
+                                <span class="inline-flex flex-col items-start max-w-full px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wide leading-snug border ${statusBadgeBg}">${statusText.replace(' · ', '<span class="block h-1"></span>')}</span>
+                                <h3 class="text-sm sm:text-lg font-bold text-white mt-2">Sertifikaat: <span class="font-mono text-sky-400 whitespace-nowrap">${data.cert_id}</span></h3>
                             </div>
                         </div>
 
-                        <div class="text-right sm:text-right self-end sm:self-auto min-w-0">
+                        <div class="text-left sm:text-right pl-[3.5rem] sm:pl-0 sm:shrink-0 min-w-0">
                             <div class="text-xs text-slate-400">Testi kuupäev ja protokoll:</div>
-                            <div class="text-[13px] sm:text-sm font-semibold text-slate-200 whitespace-nowrap">${data.timestamp} · <span class="text-sky-400">${data.mode}</span></div>
+                            <div class="text-[13px] sm:text-sm font-semibold text-slate-200">${data.timestamp} · <span class="text-sky-400">${data.mode}</span></div>
                         </div>
                     </div>
 
