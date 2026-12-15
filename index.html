@@ -7,7 +7,7 @@
 <script>(function(){if(self===top){var s=document.getElementById("fb-guard");if(s)s.remove();}else{try{top.location.replace(self.location.href);}catch(e){}}})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>EVLAB | Elektriautode veojõuakude sertifitseeritud audit kohalesõiduga</title>
+    <title>EVLAB | Elektriautode veojõuakude sõltumatu audit kohalesõiduga</title>
     <meta name="description" content="Sõltumatu elektriautode kõrgepingeaku diagnostika ja ostueelne audit kohalesõiduga Tallinnas ja Harjumaal. Aku hinnang normiviidete UN GTR No. 22 / Euro 7 kontekstis kohapeal ligikaudu 15 minutiga.">
     <link rel="canonical" href="https://evlab.ee/">
     <meta name="theme-color" content="#020617">
@@ -270,7 +270,7 @@
             
             <div class="text-center max-w-5xl mx-auto w-full mt-auto mb-4 sm:mb-6 pt-4 pb-2">
                 <h1 class="text-[2.25rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[4.75rem] font-black tracking-tight text-white leading-[1.12] sm:leading-[1.08]">
-                    Elektriautode veojõuakude <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">sertifitseeritud audit</span> kohalesõiduga
+                    Elektriautode veojõuakude <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">sõltumatu audit</span> kohalesõiduga
                 </h1>
 
                 <p class="mt-4 sm:mt-8 text-[13px] sm:text-lg md:text-xl lg:text-2xl text-slate-300 font-normal leading-relaxed max-w-3xl mx-auto px-2">
@@ -636,7 +636,7 @@
                             </svg>
                         </div>
                         <div class="min-w-0">
-                            <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">Ametlikud päringud</span>
+                            <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">Päringud</span>
                             <span class="text-sm font-bold text-white group-hover:text-teal-300 transition-colors block">info@evlab.ee</span>
                         </div>
                     </a>
@@ -817,8 +817,8 @@
                     if (section) section.scrollIntoView({ behavior: 'smooth' });
                 }, 150);
             } else {
-                // Без параметра в URL показываем сертификат по умолчанию; сбой сети не должен оставить пустую карточку
-                const DEFAULT_CERT_ID = 'EV-20261215-101902';
+                // Без параметра в URL показываем демо-пример (не реальный клиентский сертификат); реальный открывается по номеру или прямой ссылке
+                const DEFAULT_CERT_ID = 'EV-20261029-153221';
                 const input = document.getElementById('certInput');
                 if (input) input.value = DEFAULT_CERT_ID;
                 try {
@@ -1115,7 +1115,7 @@
             const borderGlow = viewHealthy ? "border-emerald-500/80 glow-emerald" : "border-amber-500/80";
             const statusBadgeBg = isDemo ? "bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-500/50" : (viewHealthy ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" : "bg-amber-500/20 text-amber-400 border-amber-500/40");
             const iconTone = isDemo ? "bg-fuchsia-500/20 text-fuchsia-300" : (viewHealthy ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400");
-            const statusText = isDemo ? "NÄIDIS / DEMO · TESTANDMED" : (viewHealthy ? "AMETLIKULT VERIFITSEERITUD · HEAS SEISUKORRAS" : (isWarn ? "VERIFITSEERITUD · HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA" : "VERIFITSEERITUD · HOIATUS: DEFEKT TUVASTATUD"));
+            const statusText = isDemo ? "NÄIDIS / DEMO · TESTANDMED" : (viewHealthy ? "REGISTRIS KONTROLLITUD · HEAS SEISUKORRAS" : (isWarn ? "REGISTRIS KONTROLLITUD · HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA" : "REGISTRIS KONTROLLITUD · HOIATUS: DEFEKT TUVASTATUD"));
             const demoBanner = isDemo ? `
                     <div role="note" class="mb-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 px-4 py-3 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/50 text-fuchsia-200 text-xs">
                         <span class="inline-flex w-fit items-center px-2.5 py-1 rounded-md bg-fuchsia-500/25 border border-fuchsia-400/60 text-fuchsia-100 text-[11px] font-extrabold uppercase tracking-widest">NÄIDIS / DEMO</span>
@@ -1319,7 +1319,7 @@
                     </div>
                     <h3 class="text-lg font-bold text-white">Sertifikaati ei leitud</h3>
                     <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">
-                        Päringule <span class="font-mono text-white">"${query}"</span> ei leitud GVKFORGE OÜ ametlikus registris vastet. Kontrolli sertifikaadi numbrit või võta meiega ühendust.
+                        Päringule <span class="font-mono text-white">"${query}"</span> ei leitud EVLAB sertifikaatide registrist vastet. Kontrolli sertifikaadi numbrit või võta meiega ühendust.
                     </p>
                 </div>
             `;
