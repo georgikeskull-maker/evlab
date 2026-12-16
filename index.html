@@ -1063,13 +1063,19 @@
                 }
                 const area = `${line} L1000,100 L0,100 Z`;
                 const mi = arr.indexOf(minV);
+                // бейдж минимума: под точкой и под линией; внутри поля по обеим осям
+                const bxP = xP(mi), byP = yP(sm[mi]);
+                // по горизонтали: у левого/правого края прижат внутрь поля (отступ 4px), в середине центрирован
+                const badgeX = bxP < 27 ? 'translateX(4px)' : (bxP > 73 ? 'translateX(calc(-100% - 4px))' : 'translateX(-50%)');
+                // по вертикали: 26px ниже точки и ниже линии минимума, но не ниже нижнего края поля (34px — высота бейджа)
+                const badgeTop = `min(max(calc(${byP.toFixed(2)}% + 26px), calc(${yP(minV).toFixed(2)}% + 8px)), calc(100% - 34px))`;
                 const gl = (v, dash) => `<line x1="0" x2="1000" y1="${yP(v).toFixed(2)}" y2="${yP(v).toFixed(2)}" vector-effect="non-scaling-stroke" stroke="${dash ? '#475569' : '#1e293b'}" stroke-width="1"${dash ? ' stroke-dasharray="4 4"' : ''}/>`;
                 const lab = 'absolute text-xs text-slate-400 whitespace-nowrap';
                 const fmtAx = (v) => String(Number(v.toFixed(3)));   // 3.750 -> 3.75
                 return `<div class="relative w-full h-[190px] sm:h-[300px] pl-5 pt-3 pb-7 pr-2">
                     <div class="relative w-full h-full">
                         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-label="Elementide pinged, ${n} elementi" role="img">
-                            ${gl(maxV, false)}${gl(minV, false)}${gl(mean, true)}
+                            ${gl(maxV, false)}${gl(mean, true)}   <!-- линия минимума убрана: подпись минимума уже на шкале, иначе она резала бейдж внизу -->
                             <path d="${area}" fill="rgba(45,212,191,.14)"/>
                             <path d="${line}" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
                         </svg>
@@ -1079,7 +1085,7 @@
                         <span class="${lab}" style="left:50%;top:100%;margin-top:0.4rem;transform:translateX(-50%)">${Math.floor((n - 1) / 2) + 1}</span>
                         <span class="${lab}" style="left:100%;top:100%;margin-top:0.4rem;transform:translateX(-100%)">${n}</span>
                         <span class="absolute w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(-50%,-50%)"></span>
-                        <span class="absolute font-semibold text-amber-400 whitespace-nowrap text-lg sm:text-xl" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(calc(-100% - 10px), 20px)"><span class="text-amber-400"><svg viewBox="0 0 14 24" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linejoin="round" style="width:.46em;height:.72em;display:inline-block;vertical-align:baseline;margin-right:.3em" aria-hidden="true"><rect x="1.6" y="4.2" width="10.8" height="19" rx="2.2"/><path d="M4.4 1.2h5.2" stroke-width="3.6" stroke-linecap="round"/></svg>${mi + 1} =</span> ${minV.toFixed(3)} V</span>
+                        <span class="absolute font-semibold text-amber-400 whitespace-nowrap text-lg sm:text-xl bg-slate-950/95 rounded-md px-1.5 py-0.5 ring-1 ring-amber-400/30" style="left:${bxP.toFixed(2)}%;top:${badgeTop};transform:${badgeX}"><span class="text-amber-400"><svg viewBox="0 0 14 24" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linejoin="round" style="width:.46em;height:.72em;display:inline-block;vertical-align:baseline;margin-right:.3em" aria-hidden="true"><rect x="1.6" y="4.2" width="10.8" height="19" rx="2.2"/><path d="M4.4 1.2h5.2" stroke-width="3.6" stroke-linecap="round"/></svg>${mi + 1} =</span> ${minV.toFixed(3)} V</span>
                     </div>
                 </div>`;
             };
