@@ -470,7 +470,7 @@
     document.body.appendChild(root);
     const stage = $(".evd-stage", launcher);
     stage.style.cssText = "position:absolute;inset:0";
-    launchScene = new Scene(stage, { density: 1, size: 208 });
+    launchScene = new Scene(stage, { density: 1, size: 166 });
     Loop.set(launchScene, true);
 
     // Same "power-up" for mouse hover (desktop) and finger hold (touch); press/click adds a burst.
@@ -496,7 +496,7 @@
     let pos = null, drag = null, flyRaf = 0, suppressClick = 0;
     const clampN = (v, a, b) => Math.min(b, Math.max(a, v));
     const bounds = () => {
-      const sz = launcher.offsetWidth || 208;
+      const sz = launcher.offsetWidth || 166;
       return { minX: -sz * 0.12, maxX: document.documentElement.clientWidth - sz * 0.88, minY: -sz * 0.12, maxY: document.documentElement.clientHeight - sz * 0.88 };
     };
     const place = (x, y) => {
@@ -537,10 +537,10 @@
       let lift = 0;
       const b = pos ? null : document.getElementById("evl-consent");
       if (b) {
-        const r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, sz = launcher.offsetWidth || 208;
+        const r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, sz = launcher.offsetWidth || 166;
         if (r.width > 0 && r.right > vw - 24 - sz) lift = Math.max(0, document.documentElement.clientHeight - r.top);   // зазор над плашкой = базовый отступ (2–10px)
       }
-      lift = Math.min(lift, Math.max(0, document.documentElement.clientHeight - (launcher.offsetWidth || 208) - 28));   // не выше экрана
+      lift = Math.min(lift, Math.max(0, document.documentElement.clientHeight - (launcher.offsetWidth || 166) - 28));   // не выше экрана
       launcher.style.setProperty("--evd-lift", lift.toFixed(0) + "px");
       updateBubble();
     };
@@ -550,22 +550,6 @@
     if (footerEl && "IntersectionObserver" in window) {
       new IntersectionObserver((es) => launcher.classList.toggle("is-away", es[es.length - 1].isIntersecting),
         { rootMargin: "0px 0px -100px 0px", threshold: 0 }).observe(footerEl);
-    }
-    // карточка сертификата на телефоне: когда пользователь прокрутил её вниз, дроид плавно прячется (класс is-cert);
-    // вверху карточки или при закрытии она возвращается. Не зависит от is-away (подвал): классы складываются.
-    const certBox = document.getElementById("verifyResult");
-    if (certBox) {
-      const updateCertAway = () => {
-        const narrow = window.matchMedia("(max-width: 640px)").matches;
-        const shown = !certBox.classList.contains("hidden") && certBox.childElementCount > 0;
-        const away = narrow && shown;   // открыта карточка сертификата на телефоне: EVA скрыта сразу
-        launcher.classList.toggle("is-cert", away);
-      };
-      let certRaf = 0;
-      const scheduleCert = () => { if (!certRaf) certRaf = requestAnimationFrame(() => { certRaf = 0; updateCertAway(); }); };
-      window.addEventListener("scroll", scheduleCert, { passive: true });
-      window.addEventListener("resize", scheduleCert);
-      new MutationObserver(scheduleCert).observe(certBox, { childList: true, attributes: true, attributeFilter: ["class"] });
     }
     launcher.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
