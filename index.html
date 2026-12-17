@@ -1201,6 +1201,21 @@
             }
         }
 
+        // бейдж минимума: постоянный зазор 20 px от точки минимума; под точкой, если помещается в поле, иначе над ней; всегда внутри поля
+        function placeMinBadges(root) {
+            if (!root) return;
+            root.querySelectorAll('[data-minbadge]').forEach((b) => {
+                const f = b.parentElement, d = f && f.querySelector('[data-mindot]');
+                if (!d) return;
+                const fb = f.getBoundingClientRect(), db = d.getBoundingClientRect(), bh = b.getBoundingClientRect().height;
+                const H = fb.height, gap = 20, dotY = db.top + db.height / 2 - fb.top;
+                const below = dotY + gap + bh <= H - 4;
+                const top = below ? dotY + gap : dotY - gap - bh;
+                b.style.top = Math.max(4, Math.min(top, H - bh - 4)) + 'px';
+            });
+        }
+        window.addEventListener('resize', () => placeMinBadges(document.getElementById('verifyResult')));
+
         function renderVerifiedCard(data, isDemo) {
             const resultBox = document.getElementById('verifyResult');
             const isHealthy = data.health === "HEALTHY";
@@ -1336,8 +1351,8 @@
                         <span class="${lab}" style="left:0;top:100%;margin-top:0.4rem">1</span>
                         <span class="${lab}" style="left:50%;top:100%;margin-top:0.4rem;transform:translateX(-50%)">${Math.floor((n - 1) / 2) + 1}</span>
                         <span class="${lab}" style="left:100%;top:100%;margin-top:0.4rem;transform:translateX(-100%)">${n}</span>
-                        <span class="absolute w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(-50%,-50%)"></span>
-                        <span class="absolute font-semibold text-amber-400 whitespace-nowrap text-lg sm:text-xl bg-slate-950/95 rounded-md px-1.5 py-0.5 ring-1 ring-amber-400/30" style="${badgeX};top:${badgeTop}"><span class="text-amber-400"><svg viewBox="0 0 14 24" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linejoin="round" style="width:.46em;height:.72em;display:inline-block;vertical-align:baseline;margin-right:.3em" aria-hidden="true"><rect x="1.6" y="4.2" width="10.8" height="19" rx="2.2"/><path d="M4.4 1.2h5.2" stroke-width="3.6" stroke-linecap="round"/></svg>${mi + 1} =</span> ${minV.toFixed(3)} V</span>
+                        <span data-mindot class="absolute w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(-50%,-50%)"></span>
+                        <span data-minbadge class="absolute font-semibold text-amber-400 whitespace-nowrap text-lg sm:text-xl bg-slate-950/95 rounded-md px-1.5 py-0.5 ring-1 ring-amber-400/30" style="${badgeX};top:${badgeTop}"><span class="text-amber-400"><svg viewBox="0 0 14 24" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linejoin="round" style="width:.46em;height:.72em;display:inline-block;vertical-align:baseline;margin-right:.3em" aria-hidden="true"><rect x="1.6" y="4.2" width="10.8" height="19" rx="2.2"/><path d="M4.4 1.2h5.2" stroke-width="3.6" stroke-linecap="round"/></svg>${mi + 1} =</span> ${minV.toFixed(3)} V</span>
                     </div>
                 </div>`;
             };
@@ -1448,6 +1463,7 @@
                 </div>
                 <div id="certHistory" class="hidden mt-5"></div>
             `;
+            placeMinBadges(resultBox);
             if (!isDemo) loadCertPdf(data.cert_id);   // у демо-примеров PDF нет
             if (isDemo) {   // демо: обезличенный PDF-пример с пометкой DEMO (синтетические данные), тот же стиль кнопки
                 const slot = document.getElementById('certPdfSlot');
