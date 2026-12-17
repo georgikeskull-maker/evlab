@@ -39,7 +39,7 @@
     et: {
       bubble: "EVA · EVLAB insener",
       open: "Ava EVLAB AI-insener", close: "Sulge",
-      role: "EVA-insener",
+      role: 'EVA-<em class="evd-role-em">Insener</em>',
       placeholder: "Nt: Hyundai Kona 2020, 110 000 km...",
       welcome: "Tere! Mina olen EVA, sinu digitaalne insener. Räägin hea meelega, kuidas me elektriautode akusid kontrollime ja mis kuulub aruandesse, või aitan valida sobiva kontrolli. Küsi häälega või kirjuta!",
       chips: [
@@ -75,7 +75,7 @@
     ru: {
       bubble: "ЕВА · EVLAB Инженер",
       open: "Открыть AI-инженера EVLAB", close: "Закрыть",
-      role: "Ева-инженер",
+      role: 'Ева-<em class="evd-role-em">Инженер</em>',
       placeholder: "Напр.: Tesla Model 3 2020, 130 000 км...",
       welcome: "Привет! Я Ева, ваш цифровой инженер. Могу рассказать, как мы проверяем батареи электромобилей, что входит в отчёт, или помочь выбрать подходящую проверку. Спрашивайте голосом или текстом!",
       chips: [
@@ -111,7 +111,7 @@
     en: {
       bubble: "EVA · EVLAB Engineer",
       open: "Open EVLAB AI engineer", close: "Close",
-      role: "EVA-engineer",
+      role: 'EVA-<em class="evd-role-em">Engineer</em>',
       placeholder: "E.g.: VW ID.4 2021, 95 000 km...",
       welcome: "Hi! I’m EVA, your digital engineer. I’ll gladly explain how we test EV batteries, what’s included in the report, or help you pick the right inspection. Ask by voice or text!",
       chips: [
@@ -722,7 +722,7 @@
 
   function renderTexts() {
     const t = T[lang];
-    panel.querySelectorAll("[data-t]").forEach((n) => { n.textContent = t[n.dataset.t]; });
+    panel.querySelectorAll("[data-t]").forEach((n) => { if (n.dataset.t === "role") n.innerHTML = t.role; else n.textContent = t[n.dataset.t]; });   // role: строка с выделенным «Инженер»/«Insener»/«Engineer» (своя разметка)
     panel.querySelectorAll("[data-tt]").forEach((n) => { n.title = t[n.dataset.tt]; n.setAttribute("aria-label", t[n.dataset.tt]); });
     panel.querySelectorAll(".evd-lang").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     $(".evd-langcur", panel).textContent = { ru: "РУ", et: "ET", en: "EN" }[lang] || lang.toUpperCase();

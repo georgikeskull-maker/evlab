@@ -233,7 +233,10 @@
 .evd-input { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--evd-cyan-faint); background: rgba(7, 13, 28, .55); }
 .evd-input input {
   flex: 1; min-width: 0; height: 42px; border-radius: 999px; padding: 0 16px;
-  background: rgba(30, 41, 59, .6); border: 1px solid rgba(148, 163, 184, .22);
+  /* тёмное матовое стекло внутри, тонкий градиентный контур в стиле круглых кнопок */
+  background: linear-gradient(rgba(15, 23, 42, .55), rgba(15, 23, 42, .55)) padding-box, linear-gradient(135deg, rgba(56, 189, 248, .75), rgba(52, 211, 153, .75)) border-box;
+  -webkit-backdrop-filter: blur(12px) saturate(130%); backdrop-filter: blur(12px) saturate(130%);
+  border: 1.5px solid transparent;
   color: var(--evd-text); font-size: 15px; outline: none;
 }
 .evd-input input:focus { border-color: var(--evd-teal); box-shadow: 0 0 0 3px rgba(45, 212, 191, .16); }
@@ -360,7 +363,18 @@
 .evd-micbig:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .evd-micbig.rec { animation: evd-micrec 1.6s ease-in-out infinite; filter: saturate(1.15) brightness(1.05); }
 .evd-micbig.rec svg { animation: evd-micbeat 1.6s ease-in-out infinite; }
-.evd-ctahint { font-size: 24px; font-weight: 800; line-height: 1.2; background: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.evd-ctahint {
+  margin-left: 14px; padding: 7px 16px; border-radius: 999px; font-size: 18px; font-weight: 800; line-height: 1.2;
+  /* отдельная капсула из тёмного матового стекла с тонким градиентным контуром */
+  background: linear-gradient(rgba(15, 23, 42, .55), rgba(15, 23, 42, .55)) padding-box, linear-gradient(135deg, rgba(56, 189, 248, .75), rgba(52, 211, 153, .75)) border-box;
+  border: 1.5px solid transparent; -webkit-backdrop-filter: blur(12px) saturate(130%); backdrop-filter: blur(12px) saturate(130%);
+  background-clip: padding-box, border-box;
+  -webkit-background-clip: padding-box, border-box;
+  background-clip: padding-box, border-box; color: #d8fff3;
+}
+.evd-role-em { font-size: 26px; font-weight: 900; letter-spacing: .02em; }
+/* телефон: капсула переносится под кнопку и не прижимается к левому краю */
+@media (max-width: 640px) { .evd-ctahint { margin-left: 44px; } }
 @keyframes evd-micpulse { 0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, .4), 0 8px 26px -4px rgba(45, 212, 191, .45); } 70%, 100% { box-shadow: 0 0 0 18px rgba(45, 212, 191, 0), 0 8px 26px -4px rgba(45, 212, 191, .45); } }
 @keyframes evd-micrec { 0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, .55), 0 0 0 0 rgba(56, 189, 248, .35), 0 8px 26px -4px rgba(45, 212, 191, .5); } 50% { box-shadow: 0 0 0 14px rgba(45, 212, 191, 0), 0 0 0 26px rgba(56, 189, 248, 0), 0 8px 30px -2px rgba(45, 212, 191, .7); } }
 @keyframes evd-micbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
