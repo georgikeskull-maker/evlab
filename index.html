@@ -450,7 +450,7 @@
                         </div>
                         <input type="text" id="certInput" name="cert_id" placeholder="nt EV-20261029-153221" class="w-full pl-11 pr-4 py-3.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors text-sm">
                     </div>
-                    <button type="submit" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-all whitespace-nowrap shadow-lg shadow-emerald-500/20 cursor-pointer">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 hover:from-sky-300 hover:to-emerald-300 text-slate-950 font-bold text-sm transition-all whitespace-nowrap shadow-lg shadow-sky-500/20 cursor-pointer">
                         <span>Kontrolli sertifikaati</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -808,7 +808,7 @@
 
                 <div class="pt-2 flex flex-col gap-2">
                     <input type="text" name="user_website_check" id="orderTrap" style="display:none !important;" tabindex="-1" autocomplete="off">
-                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-xs uppercase tracking-wider transition cursor-pointer">
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 hover:from-sky-300 hover:to-emerald-300 text-slate-950 font-bold text-xs uppercase tracking-wider transition cursor-pointer">
                         Kinnita ja saada päring
                     </button>
                     <p class="text-[11px] text-slate-400 text-center mt-2 leading-tight">
@@ -853,7 +853,7 @@
 
                     <div class="mt-6 sm:mt-8 w-full sm:w-auto">
                         <button type="button" onclick="openBookingModal('Mobiilne labor kohapeal')" 
-                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-sky-500 to-teal-400 hover:from-sky-400 hover:to-teal-300 text-slate-950 font-bold text-sm tracking-wide shadow-[0_0_20px_rgba(20,184,166,0.35)] transition-all cursor-pointer active:scale-95">
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 hover:from-sky-300 hover:to-emerald-300 text-slate-950 font-bold text-sm tracking-wide shadow-[0_0_20px_rgba(20,184,166,0.35)] transition-all cursor-pointer active:scale-95">
                             <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                             </svg>
@@ -1451,7 +1451,7 @@
                 if (slot) {
                     const a = document.createElement('a');
                     a.href = 'demo/evlab-demo-certificate.pdf'; a.target = '_blank'; a.rel = 'noopener';
-                    a.className = 'flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 sm:h-11 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
+                    a.className = 'flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 sm:h-11 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
                     a.textContent = certText().demo;
                     slot.appendChild(a);
                 }
@@ -1473,7 +1473,7 @@
                 if (!slot || !url || !/^https:\/\/iemzkpzzbvamjajrmegn\.supabase\.co\/storage\//.test(url)) return;
                 const a = document.createElement('a');
                 a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('download', '');
-                a.className = 'flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 sm:h-11 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
+                a.className = 'flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 sm:h-11 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
                 a.textContent = certText().pdf;
                 slot.appendChild(a);
             } catch (e) { console.warn('pdf link:', e); }
@@ -1703,6 +1703,7 @@
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnText;
                 submitBtn.classList.remove('bg-emerald-500', 'text-white');
+                submitBtn.classList.add('from-sky-400', 'to-emerald-400', 'hover:from-sky-300', 'hover:to-emerald-300', 'text-slate-950');
             };
 
             const res = await EvlConsent.send({
@@ -1714,7 +1715,7 @@
             if (res.ok && res.data && res.data.ok) {
                 lsSet(TERMS_OK_KEY, String(Date.now()));                      // условия приняты: форма предвыберет их в следующий раз
                 if (window.evlBanner) window.evlBanner.dismissIfUnset();      // баннер повторно не всплывёт
-                submitBtn.classList.remove('from-sky-500', 'to-blue-600', 'hover:from-sky-400');
+                submitBtn.classList.remove('from-sky-400', 'to-emerald-400', 'hover:from-sky-300', 'hover:to-emerald-300', 'text-slate-950');
                 submitBtn.classList.add('bg-emerald-500', 'text-white');
                 const ref = String(res.data.record_id || '').slice(0, 8).toUpperCase();
                 submitBtn.innerHTML = evlT('✓ Tellimus ja nõusolek kinnitatud') + (ref ? ' · ' + ref : '');
@@ -1762,7 +1763,7 @@
             }
         });
     </script>
-<link rel="stylesheet" href="ev-droid/ev-droid.css?v=38">
+<link rel="stylesheet" href="ev-droid/ev-droid.css?v=39">
 <script src="evlab-consent.js?v=3" defer></script>
 <script>
         // шапка уезжает вверх при прокрутке вниз и возвращается при прокрутке вверх; EVA на телефоне скрывается при прокрутке вниз
