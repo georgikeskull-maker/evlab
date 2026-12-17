@@ -494,7 +494,8 @@
     const clampN = (v, a, b) => Math.min(b, Math.max(a, v));
     const bounds = () => {
       const sz = launcher.offsetWidth || 166;
-      return { minX: -sz * 0.12, maxX: document.documentElement.clientWidth - sz * 0.88, minY: -sz * 0.12, maxY: document.documentElement.clientHeight - sz * 0.88 };
+      const hh = (document.getElementById("siteHeader") || { offsetHeight: 0 }).offsetHeight;   // перетаскивание не уводит EVA под шапку
+      return { minX: -sz * 0.12, maxX: document.documentElement.clientWidth - sz * 0.88, minY: hh + 6, maxY: document.documentElement.clientHeight - sz * 0.88 };
     };
     const place = (x, y) => {
       pos = { x, y };
@@ -531,6 +532,11 @@
     };
     // над баннером cookies: пока дроид «в доке», поднимаем его выше плашки (на телефоне баннер на всю ширину)
     const updateLift = () => {
+      const hh = document.getElementById("siteHeader");
+      if (hh) {   // нижний край шапки в документе: над ней — информационная полоса (только ≥640 px), она не «прилипает»
+        const sib = hh.previousElementSibling, strip = sib && getComputedStyle(sib).display !== "none" ? sib.offsetHeight : 0;
+        document.documentElement.style.setProperty("--evl-hdr", (strip + hh.offsetHeight) + "px");
+      }
       let lift = 0;
       const b = pos ? null : document.getElementById("evl-consent");
       if (b) {
@@ -588,7 +594,6 @@
     };
     launcher.addEventListener("pointerup", endDrag);
     launcher.addEventListener("pointercancel", endDrag);
-    try { const p = JSON.parse(store.sget("evd_pos") || "null"); if (p && isFinite(p.fx) && isFinite(p.fy)) { const b = bounds(); place(Math.max(6, b.minX + clampN(p.fx, 0, 1) * (b.maxX - b.minX)), Math.max(6, b.minY + clampN(p.fy, 0, 1) * (b.maxY - b.minY))); } } catch (_) { /* ignore */ }
     updateLift();
 
     let opening = 0;

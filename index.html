@@ -287,6 +287,9 @@
       #siteHeader .cert-check:hover{filter:drop-shadow(0 0 8px rgba(56,189,248,.55)) drop-shadow(0 0 14px rgba(52,211,153,.4))}
       #siteHeader .cert-check:hover .cert-check-icon{transform:scale(1.08)}
       #siteHeader .cert-check:focus-visible{outline:2px solid #38bdf8;outline-offset:6px;border-radius:8px}
+      /* hero: отступ сверху, чтобы заголовок начинался ниже плавающей EVA в правом верхнем углу (планшет и ландшафт телефона) */
+      @media (min-width:641px) and (max-width:1279px){ .hero-sec{padding-top:8.5rem!important} }
+      @media (max-height:520px) and (orientation:landscape){ .hero-sec{padding-top:8rem!important} }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white antialiased min-h-screen flex flex-col justify-between">
@@ -356,7 +359,7 @@
         </div>
     </header>
 
-<section class="relative min-h-[calc(100svh-4.25rem)] sm:min-h-[calc(100svh-5rem)] flex flex-col justify-between pt-6 pb-6 sm:py-16 overflow-hidden">
+<section class="relative min-h-[calc(100svh-4.25rem)] sm:min-h-[calc(100svh-5rem)] hero-sec flex flex-col justify-between pt-[4.75rem] pb-6 sm:py-16 overflow-hidden">
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-sky-500/15 blur-[140px] rounded-full pointer-events-none"></div>
         <div class="absolute top-1/3 right-10 w-[450px] h-[350px] bg-emerald-500/12 blur-[110px] rounded-full pointer-events-none"></div>
 
@@ -1747,7 +1750,7 @@
             }
         });
     </script>
-<link rel="stylesheet" href="ev-droid/ev-droid.css?v=22">
+<link rel="stylesheet" href="ev-droid/ev-droid.css?v=24">
 <script src="evlab-consent.js?v=3" defer></script>
 <script>
         // шапка уезжает вверх при прокрутке вниз и возвращается при прокрутке вверх; EVA на телефоне скрывается при прокрутке вниз
@@ -1790,6 +1793,6 @@
         })();
     </script>
     <script src="evlab-i18n.js?v=8" defer></script>
-<script src="ev-droid/ev-droid.js?v=24" defer></script>
+<script src="ev-droid/ev-droid.js?v=26" defer></script>
 </body>
 </html>

@@ -74,7 +74,7 @@
 .evd-launcher {
   position: fixed;
   right: calc(20px + env(safe-area-inset-right, 0px));
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px) + var(--evd-lift, 0px));   /* --evd-lift: выше баннера cookies */
+  top: calc(var(--evl-hdr, 113px) + 12px);   /* правый верхний угол под шапкой; --evl-hdr = высота шапки (ставит JS) */
   z-index: 9996;                                                                   /* баннер cookies: 9995 */
   width: 166px; height: 166px;
   padding: 0; border: 0; background: none;
@@ -93,9 +93,13 @@
 @media (max-width: 640px), (max-height: 520px) and (orientation: landscape) {
   html.evl-scroll-down .evd-launcher { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; transform: translateY(30px) scale(.7); }
 }
+/* планшет и средние окна: EVA меньше, чтобы не закрывать заголовок */
+@media (min-width: 641px) and (max-width: 1279px) {
+  .evd-launcher { width: 116px; height: 116px; }
+}
 /* узкий ландшафт (телефон лёжа): иконка меньше, подпись скрыта, не закрывает текст */
 @media (max-height: 520px) and (orientation: landscape) {
-  .evd-launcher { width: 64px; height: 64px; right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .evd-launcher { width: 64px; height: 64px; right: calc(10px + env(safe-area-inset-right, 0px)); top: calc(var(--evl-hdr, 56px) + 6px); }
   .evd-bubble { display: none; }
 }
 /* модалка заказа открыта: лаунчер и подпись EVA скрыты сразу (visibility не зависит от перехода opacity) */
@@ -281,7 +285,7 @@
 
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 640px) {
-  .evd-launcher { width: 83px; height: 83px; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px) + var(--evd-lift, 0px)); }   /* компактнее на телефоне */
+  .evd-launcher { width: 83px; height: 83px; right: calc(12px + env(safe-area-inset-right, 0px)); top: calc(var(--evl-hdr, 81px) + 8px); }   /* компактнее на телефоне */
   .evd-panel { right: 0; bottom: 0; width: 100%; height: 100vh; height: 100dvh; border-radius: 0; border-left: 0; border-right: 0; background: radial-gradient(110% 30% at 50% 0%, rgba(45, 212, 191, .13), transparent 70%), linear-gradient(165deg, rgba(15, 23, 42, .95), rgba(7, 13, 28, .97)); }
   /* JS (visualViewport) sets --evd-vh / --evd-vt while the panel is open, so the keyboard never covers the input */
   .evd-root.evd-vv .evd-panel { top: var(--evd-vt, 0px); bottom: auto; height: var(--evd-vh); }
