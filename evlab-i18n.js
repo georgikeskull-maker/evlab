@@ -457,11 +457,17 @@
 "ogdesc": "Проверьте тяговую батарею подержанного электромобиля или гибрида перед покупкой. Точный отчёт SoH и PDF-сертификат с QR-подтверждением на месте."
 }
 };
-  var SKIP = 'script,style,noscript,template,[class*="evd"]';
+  var SKIP = 'script,style,noscript,template,[class*="evd"],#evl-consent';
   var ATTRS = ['placeholder', 'alt', 'aria-label', 'title'];
   var saved = null;
   try { saved = localStorage.getItem(STORE); } catch (e) {}
-  var cur = LANGS.indexOf(saved) >= 0 ? saved : 'et';
+  // без сохранённого выбора — язык браузера (et / ru / en), иначе английский; выбор не сохраняется, пока пользователь сам не переключит
+  function detectLang() {
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) { var c = String(list[i] || '').slice(0, 2).toLowerCase(); if (LANGS.indexOf(c) >= 0) return c; }
+    return 'en';
+  }
+  var cur = LANGS.indexOf(saved) >= 0 ? saved : detectLang();
   var origText = new WeakMap(), lastText = new WeakMap(), origAttr = new WeakMap();
 
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
@@ -548,9 +554,16 @@
     setMeta('meta[name="twitter:title"]', m.og);
     setMeta('meta[name="twitter:description"]', m.ogdesc);
   }
+  // заголовок героя: RU — отдельная формулировка (порядок слов иной, чем в ET); ET/EN — переводятся по узлам
+  var H1_RU = '<span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">Независимый аудит</span> тяговых батарей электромобилей с выездом';
   function apply(lang) {
     cur = lang;
     document.documentElement.setAttribute('lang', lang);
+    var h1 = document.getElementById('heroTitle');
+    if (h1) {
+      if (h1.getAttribute('data-et-html') === null) h1.setAttribute('data-et-html', h1.innerHTML);
+      h1.innerHTML = lang === 'ru' ? H1_RU : h1.getAttribute('data-et-html');
+    }
     walk(document.body, lang);
     applyMeta(lang);
     document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
