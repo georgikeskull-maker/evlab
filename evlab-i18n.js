@@ -216,8 +216,7 @@
 "Ekspresstest kohapeal": "On-site express test",
 "Telli dünaamiline koormustest": "Book dynamic load test",
 "Dynamic load test": "Dynamic load test",
-"Kiire kontroll seisval autol BMS-i andmete põhjal — hea esmaseks hinnanguks. Koormuse all hindamiseks vali 135 € dünaamiline test.": "A quick check of a parked car from BMS data — a good first assessment. For a load-based assessment, choose the 135 € dynamic test.",
-"Ei tea, kumb valida?": "Not sure which to choose?",
+"Kiire kontroll kohapeal BMS-i andmete põhjal — hea esmane hinnang.": "Quick on-site check from BMS data — a good first estimate.",
 "Helista +372 5551 6666": "Call +372 5551 6666"
 },
 "ru": {
@@ -429,8 +428,7 @@
 "Elementide ja temperatuuride näitajad selles protokollis puuduvad.": "В этом протоколе нет данных по элементам и температуре.",
 "Ekspresstest kohapeal": "Экспресс-тест на месте",
 "Telli dünaamiline koormustest": "Заказать динамический тест",
-"Kiire kontroll seisval autol BMS-i andmete põhjal — hea esmaseks hinnanguks. Koormuse all hindamiseks vali 135 € dünaamiline test.": "Быстрая проверка стоящего автомобиля по данным BMS — хороший первичный ориентир. Для оценки под нагрузкой выберите динамический тест за 135 €.",
-"Ei tea, kumb valida?": "Не знаете, что выбрать?",
+"Kiire kontroll kohapeal BMS-i andmete põhjal — hea esmane hinnang.": "Быстрая проверка на месте по данным BMS — хороший первичный ориентир.",
 "Helista +372 5551 6666": "Позвоните: +372 5551 6666"
 }
 };

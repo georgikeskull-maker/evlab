@@ -301,6 +301,10 @@
       #siteHeader .cert-check:focus-visible{outline:2px solid #38bdf8;outline-offset:6px;border-radius:8px}
       /* hero: отступ сверху, чтобы заголовок начинался ниже плавающей EVA в правом верхнем углу (планшет и ландшафт телефона) */
       /* первый кадр = видовой экран минус шапка: следующая секция не подтягивается в первый экран */
+      /* тарифы: обе карточки делят общие строки (заголовок / цена / список / кнопка) — цены и кнопки на одной линии */
+      #teenused{column-gap:2rem;row-gap:0}
+      #teenused>.tarif{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}
+      #teenused>.tarif>.contents{display:contents}
       .hero-sec{min-height:calc(100svh - 81px)}
       @media (min-width:640px){ .hero-sec{min-height:calc(100svh - 146px)} }
       @media (min-width:641px) and (max-width:1279px){ .hero-sec{padding-top:8.5rem!important} }
@@ -473,12 +477,12 @@
         </div>
 
         <div id="teenused" class="scroll-mt-24 grid md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
-            <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-sky-500/80 flex flex-col justify-between shadow-2xl shadow-sky-500/10 transition">
-                <div>
+            <div class="tarif p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-sky-500/80 shadow-2xl shadow-sky-500/10 transition mb-8 md:mb-0">
+                <div class="contents">
                     <div class="flex justify-between items-start">
                         <div>
                             <h3 class="text-3xl sm:text-4xl font-black leading-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-emerald-300 mt-3">Ekspresstest kohapeal</h3>
-                            <p class="text-[13px] sm:text-sm text-slate-400 leading-relaxed mt-2">Kiire kontroll seisval autol BMS-i andmete põhjal — hea esmaseks hinnanguks. Koormuse all hindamiseks vali 135 € dünaamiline test.</p>
+                            <p class="text-[13px] sm:text-sm text-slate-200 leading-relaxed mt-2">Kiire kontroll kohapeal BMS-i andmete põhjal — hea esmane hinnang.</p>
                         </div>
                     </div>
                     <div class="mt-6">
@@ -520,14 +524,14 @@
                 </button>
             </div>
 
-            <div style="padding-bottom:30.67px" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-sky-500/80 flex flex-col justify-between relative shadow-2xl shadow-sky-500/10">
+            <div class="tarif p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-sky-500/80 relative shadow-2xl shadow-sky-500/10">
                 <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-sky-500 to-blue-600 text-white text-[11px] font-bold uppercase tracking-wider py-1 px-3 rounded-full shadow-md">
                     Ostja lemmik / Soovitatud
                 </div>
-                <div>
+                <div class="contents">
                     <div>
                         <h3 class="text-3xl sm:text-4xl font-black leading-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-emerald-300 mt-3">Dünaamiline koormustest</h3>
-                        <p class="text-[13px] sm:text-sm text-slate-400 leading-relaxed mt-2">Laiem sõidutest kiirendusel ja rekuperatsioonil (kuni −200 A) koos koormusanalüüsiga.</p>
+                        <p class="text-[13px] sm:text-sm text-slate-200 leading-relaxed mt-2">Laiem sõidutest kiirendusel ja rekuperatsioonil (kuni −200 A) koos koormusanalüüsiga.</p>
                     </div>
 
                     <div class="mt-6">
@@ -569,7 +573,6 @@
                 </button>
             </div>
         </div>
-        <p class="mt-6 text-center text-sm text-slate-400">Ei tea, kumb valida? <a href="tel:+37255516666" class="text-teal-300 font-semibold underline underline-offset-2">Helista +372 5551 6666</a></p>
 
         <div class="mt-8 text-center text-xs text-slate-400 max-w-xl mx-auto">
             * Kohalesõit Tallinna piires sisaldub hinnas. Harjumaal väljaspool Tallinna linna piiri lisandub kokkuleppel kütusetasu (0,50 € / km).
