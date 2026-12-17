@@ -1398,7 +1398,7 @@
             const borderGlow = viewHealthy ? "border-emerald-500/80 glow-emerald" : "border-amber-500/80";
             const statusBadgeBg = isDemo ? "bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-500/50" : (viewHealthy ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" : "bg-amber-500/20 text-amber-400 border-amber-500/40");
             const iconTone = isDemo ? "bg-fuchsia-500/20 text-fuchsia-300" : (viewHealthy ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400");
-            const statusText = isDemo ? "NÄIDIS / DEMO · TESTANDMED" : (viewHealthy ? "REGISTRIS KONTROLLITUD · HEAS SEISUKORRAS" : (isWarn ? "REGISTRIS KONTROLLITUD · HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA" : "REGISTRIS KONTROLLITUD · HOIATUS: DEFEKT TUVASTATUD"));
+            const statusText = isDemo ? "NÄIDIS / DEMO" : (viewHealthy ? "REGISTRIS KONTROLLITUD · HEAS SEISUKORRAS" : (isWarn ? "REGISTRIS KONTROLLITUD · HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA" : "REGISTRIS KONTROLLITUD · HOIATUS: DEFEKT TUVASTATUD"));
             const validBadge = isDemo
                 ? ''
                 : `<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
