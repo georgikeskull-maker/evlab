@@ -116,8 +116,8 @@
 }
 .evd-bubble::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(135deg, #38bdf8, #34d399); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .evd-b-txt { background: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-.evd-b-ev::after { content: "·"; margin: 0 .22em; }
-.evd-b-lab { margin-left: .02em; }
+/* деликатный зазор между EV и LAB (без точки; текст остаётся EVLAB) */
+.evd-b-lab { margin-left: .14em; }
 .evd-bubble.is-right { right: auto; left: calc(100% + 14px); border-radius: 16px 16px 16px 4px; }
 @keyframes evd-bubble {
   0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 14px -4px rgba(45, 212, 191, .3), 0 6px 18px rgba(0, 0, 0, .35); }
