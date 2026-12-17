@@ -552,8 +552,8 @@
     setMeta('meta[name="twitter:description"]', m.ogdesc);
   }
   // заголовок героя: RU — отдельная формулировка (порядок слов иной, чем в ET); ET/EN — переводятся по узлам
-  var H1_RU = '<span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">Независимый аудит</span> и диагностика тяговых батарей электромобилей и гибридов с выездом на место';
-  var H1_EN = '<span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">Independent HV battery audit</span> and diagnostics for EVs and hybrids on site';
+  var H1_RU = '<span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">Независимый аудит</span> и диагностика тяговых батарей электромобилей и гибридов <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">с&nbsp;выездом на&nbsp;место</span>';
+  var H1_EN = '<span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">Independent HV battery audit</span> and diagnostics for EVs and hybrids&nbsp;<span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">on&nbsp;site</span>';
   function apply(lang) {
     cur = lang;
     document.documentElement.setAttribute('lang', lang);

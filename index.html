@@ -213,14 +213,24 @@
     <link rel="shortcut icon" href="/favicon.ico?v=2">
     <link rel="apple-touch-icon" href="/favicon.png?v=2">
     <style id="hero-lang-css">
+      @media (min-width:1024px){
+        #heroTitle{line-height:1.08!important;margin-left:auto;margin-right:auto}
+        html[lang="ru"] #heroTitle{max-width:68rem;font-size:4rem!important}
+        html[lang="et"] #heroTitle{max-width:60rem;font-size:4.5rem!important}
+        html[lang="en"] #heroTitle{max-width:48rem;font-size:4.75rem!important}
+      }
+      @media (min-width:1280px){ html[lang="ru"] #heroTitle{max-width:72rem;font-size:4.25rem!important} }
+      #heroTitle{overflow-wrap:anywhere}
+      @media (max-width:639px){ html[lang="ru"] #heroTitle{font-size:1.6rem!important;line-height:1.14!important} html[lang="et"] #heroTitle{font-size:1.65rem!important;line-height:1.14!important} }
+      @media (min-width:640px) and (max-width:1023px){ html[lang="ru"] #heroTitle{font-size:3.25rem!important;line-height:1.1!important} }
       html[lang="et"] [data-lang-only]:not([data-lang-only="et"]),html[lang="ru"] [data-lang-only]:not([data-lang-only="ru"]),html[lang="en"] [data-lang-only]:not([data-lang-only="en"]){display:none}
     </style>
     <style id="lang-switch-css">
       body{overflow-x:clip}   /* декоративные размытые пятна не дают горизонтального скролла на узких экранах; sticky-шапка сохраняется */
-      .lang-switch{display:inline-flex;align-items:center;flex-shrink:0;padding:2px;border:1px solid rgba(51,65,85,.9);border-radius:10px;background:rgba(2,6,23,.7);white-space:nowrap}
+      .lang-switch{display:inline-flex;align-items:center;flex-shrink:0;padding:2px;border:1px solid rgba(56,189,248,.45);border-radius:10px;background:rgba(2,6,23,.7);white-space:nowrap}
       .lang-switch button{appearance:none;border:0;background:transparent;color:#94a3b8;font-weight:700;font-size:11px;line-height:1;letter-spacing:.04em;padding:7px 8px;border-radius:7px;cursor:pointer;transition:background .2s,color .2s}
       .lang-switch button:hover{color:#e2e8f0}
-      .lang-switch button[aria-pressed="true"]{background:linear-gradient(to right,#0ea5e9,#2563eb);color:#fff}
+      .lang-switch button[aria-pressed="true"]{background:linear-gradient(to right,#38bdf8,#34d399);color:#020617}
       .lang-switch button:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
       @media (max-width:640px) and (orientation:portrait){.evlab-cta{display:none!important}.lang-switch button{padding:6px 6px;font-size:10.5px}}
       /* телефон лёжа: заголовок и подзаголовок компактнее, чтобы первый экран помещался по высоте */
@@ -247,6 +257,22 @@
       .lang-switch.is-compact button[aria-pressed="true"]::after{content:"";position:absolute;right:7px;top:50%;width:5px;height:5px;margin-top:-4px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
       .lang-switch.is-compact.is-open button[aria-pressed="true"]::after{transform:rotate(225deg);margin-top:-1px}
       .lang-switch.is-compact.is-open{position:absolute;top:calc(100% + 6px);right:0;flex-direction:column;align-items:stretch;background:#020617;border-color:#1e293b;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:60}
+    </style>
+    <style id="lang-round-css">
+      /* круглый медальон языка: градиентное кольцо, ровный круг; раскрытый список — столбик кружков */
+      #siteHeader .lang-switch.is-compact{width:2.75rem;height:2.75rem;padding:2px;border:0;border-radius:9999px;background:linear-gradient(135deg,#38bdf8,#34d399);display:inline-flex;align-items:center;justify-content:center;transition:box-shadow .3s}
+      #siteHeader .lang-switch.is-compact:hover{box-shadow:0 0 18px -2px rgba(52,211,153,.55)}
+      #siteHeader .lang-switch.is-compact button{width:100%;height:100%;border-radius:9999px;padding:0;display:flex;align-items:center;justify-content:center;background:#0b1222;color:#e0f2fe;font-size:11px;font-weight:800;letter-spacing:.03em}
+      #siteHeader .lang-switch.is-compact button[aria-pressed="true"]{background:#0b1222;color:#e0f2fe}
+      #siteHeader .lang-switch.is-compact button[aria-pressed="true"]::after{display:none}
+      #siteHeader .lang-switch.is-compact button:not([aria-pressed="true"]){display:none}
+      #siteHeader .lang-switch.is-compact.is-open button{display:flex}
+      #siteHeader .lang-switch.is-compact.is-open{width:auto;height:auto;border-radius:1.4rem;flex-direction:column;align-items:stretch;gap:3px;padding:3px}
+      #siteHeader .lang-switch.is-compact.is-open button{width:2.75rem;height:2.75rem;flex:none}
+      #siteHeader .lang-switch.is-compact.is-open button[aria-pressed="true"]{background:linear-gradient(135deg,#38bdf8,#34d399);color:#020617}
+      /* кнопка заказа: тонкая градиентная рамка, яркий hover */
+      #siteHeader .evlab-cta{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 4px 14px -4px rgba(56,189,248,.45)}
+      #siteHeader .evlab-cta:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 0 24px -2px rgba(52,211,153,.65)}
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white antialiased min-h-screen flex flex-col justify-between">
@@ -303,7 +329,7 @@
                         <button type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
                     </div>
                 </div>
-                <button type="button" onclick="openBookingModal('Dünaamiline koormustest (135 €)')" class="evlab-cta whitespace-nowrap inline-flex items-center gap-2 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-sky-500/20 active:scale-95 transition cursor-pointer">
+                <button type="button" onclick="openBookingModal('Dünaamiline koormustest (135 €)')" class="evlab-cta whitespace-nowrap inline-flex items-center gap-2 bg-gradient-to-r from-sky-400 to-emerald-400 hover:from-sky-300 hover:to-emerald-300 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-sky-500/25 hover:shadow-xl hover:shadow-emerald-400/30 hover:-translate-y-0.5 active:scale-95 transition cursor-pointer">
                     <span>Telli diagnostika</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -320,8 +346,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex-1 flex flex-col justify-between">
             
             <div class="text-center max-w-5xl mx-auto w-full mt-4 sm:mt-auto mb-4 sm:mb-6 pt-2 sm:pt-4 pb-2">
-                <h1 id="heroTitle" class="text-[1.9rem] min-[381px]:text-[2.25rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[4.75rem] font-black tracking-tight text-white leading-[1.12] sm:leading-[1.08]">
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">Sõltumatu veojõuakude audit</span> ja diagnostika elektri- ja hübriidsõidukitele kohapeal
+                <h1 id="heroTitle" style="text-wrap:balance" class="text-[1.9rem] min-[381px]:text-[2.25rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[4.75rem] font-black tracking-tight text-white leading-[1.12] sm:leading-[1.08]">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">Sõltumatu veojõuakude audit</span> ja diagnostika elektri- ja hübriidsõidukitele <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">kohapeal</span>
                 </h1>
 
                 <p class="mt-4 sm:mt-8 text-[13px] sm:text-lg md:text-xl lg:text-2xl text-slate-300 font-normal leading-relaxed max-w-3xl mx-auto px-2">
@@ -332,29 +358,37 @@
             </div>
 
             <div class="w-full max-w-5xl lg:max-w-7xl mx-auto mt-4 sm:mt-8 mb-auto pb-6 sm:pb-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-left">
-                <button type="button" onclick="openInfo('method')" aria-haspopup="dialog" class="info-card group relative text-left p-3.5 sm:p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 shadow-sm cursor-pointer transition duration-200 hover:border-sky-500/50 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">
-                    <span class="absolute top-2.5 right-3 text-slate-500 group-hover:text-sky-400 text-sm font-bold transition" aria-hidden="true">↗</span>
-                    <span data-lang-only="et" class="block pr-4"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">METOODIKA</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">UN GTR 22 / Euro 7</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">EL orientiir SoH hindamiseks</span></span>
-                    <span data-lang-only="ru" class="block pr-4"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">МЕТОДИКА</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">UN GTR 22 / Euro 7</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Ориентир ЕС для оценки SoH</span></span>
-                    <span data-lang-only="en" class="block pr-4"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">METHODOLOGY</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">UN GTR 22 / Euro 7</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">EU reference for SoH</span></span>
+                <button type="button" onclick="openInfo('method')" aria-haspopup="dialog" class="info-card group relative text-left p-px rounded-2xl bg-gradient-to-br from-sky-400/60 to-emerald-400/60 hover:from-sky-300 hover:to-emerald-300 cursor-pointer transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_28px_-4px_rgba(45,212,191,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">
+                    <span class="block h-full p-3.5 sm:p-4 rounded-[15px] bg-slate-950/95">
+                        <svg class="absolute top-3 right-3 w-5 h-5 transition duration-200 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="url(#evlTapGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="evlTapGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+                        <span data-lang-only="et" class="block pr-7"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">METOODIKA</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">UN GTR 22 / Euro 7</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">EL orientiir SoH hindamiseks</span></span>
+                        <span data-lang-only="ru" class="block pr-7"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">МЕТОДИКА</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">UN GTR 22 / Euro 7</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Ориентир ЕС для оценки SoH</span></span>
+                        <span data-lang-only="en" class="block pr-7"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">METHODOLOGY</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">UN GTR 22 / Euro 7</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">EU reference for SoH</span></span>
+                    </span>
                 </button>
-                <button type="button" onclick="openInfo('telemetry')" aria-haspopup="dialog" class="info-card group relative text-left p-3.5 sm:p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 shadow-sm cursor-pointer transition duration-200 hover:border-sky-500/50 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">
-                    <span class="absolute top-2.5 right-3 text-slate-500 group-hover:text-sky-400 text-sm font-bold transition" aria-hidden="true">↗</span>
-                    <span data-lang-only="et" class="block pr-4"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">BMS TELEMEETRIA</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Iga element eraldi</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Tasakaal, pingelang ja temperatuurid</span></span>
-                    <span data-lang-only="ru" class="block pr-4"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">ТЕЛЕМЕТРИЯ BMS</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Каждая ячейка отдельно</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Баланс, просадка и температуры</span></span>
-                    <span data-lang-only="en" class="block pr-4"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">BMS TELEMETRY</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Every cell individually</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Balance, sag and temperatures</span></span>
+                <button type="button" onclick="openInfo('telemetry')" aria-haspopup="dialog" class="info-card group relative text-left p-px rounded-2xl bg-gradient-to-br from-sky-400/60 to-emerald-400/60 hover:from-sky-300 hover:to-emerald-300 cursor-pointer transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_28px_-4px_rgba(45,212,191,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">
+                    <span class="block h-full p-3.5 sm:p-4 rounded-[15px] bg-slate-950/95">
+                        <svg class="absolute top-3 right-3 w-5 h-5 transition duration-200 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="url(#evlTapGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.950 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+                        <span data-lang-only="et" class="block pr-7"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">BMS TELEMEETRIA</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Iga element eraldi</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Tasakaal, pingelang ja temperatuurid</span></span>
+                        <span data-lang-only="ru" class="block pr-7"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">ТЕЛЕМЕТРИЯ BMS</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Каждая ячейка отдельно</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Баланс, просадка и температуры</span></span>
+                        <span data-lang-only="en" class="block pr-7"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">BMS TELEMETRY</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Every cell individually</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Balance, sag and temperatures</span></span>
+                    </span>
                 </button>
-                <button type="button" onclick="openInfo('result')" aria-haspopup="dialog" class="info-card group relative text-left p-3.5 sm:p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 shadow-sm cursor-pointer transition duration-200 hover:border-sky-500/50 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">
-                    <span class="absolute top-2.5 right-3 text-slate-500 group-hover:text-sky-400 text-sm font-bold transition" aria-hidden="true">↗</span>
-                    <span data-lang-only="et" class="block pr-4"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">TULEMUS KOHE</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Aruanne ~15 minutiga</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">PDF QR-koodi ja kontrolliga</span></span>
-                    <span data-lang-only="ru" class="block pr-4"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">РЕЗУЛЬТАТ СРАЗУ</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Отчёт за ~15 минут</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">PDF с QR-кодом и проверкой</span></span>
-                    <span data-lang-only="en" class="block pr-4"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">INSTANT RESULT</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Report in ~15 minutes</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">PDF with QR verification</span></span>
+                <button type="button" onclick="openInfo('result')" aria-haspopup="dialog" class="info-card group relative text-left p-px rounded-2xl bg-gradient-to-br from-sky-400/60 to-emerald-400/60 hover:from-sky-300 hover:to-emerald-300 cursor-pointer transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_28px_-4px_rgba(45,212,191,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">
+                    <span class="block h-full p-3.5 sm:p-4 rounded-[15px] bg-slate-950/95">
+                        <svg class="absolute top-3 right-3 w-5 h-5 transition duration-200 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="url(#evlTapGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.950 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+                        <span data-lang-only="et" class="block pr-7"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">TULEMUS KOHE</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Aruanne ~15 minutiga</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">PDF QR-koodi ja kontrolliga</span></span>
+                        <span data-lang-only="ru" class="block pr-7"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">РЕЗУЛЬТАТ СРАЗУ</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Отчёт за ~15 минут</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">PDF с QR-кодом и проверкой</span></span>
+                        <span data-lang-only="en" class="block pr-7"><span class="block text-sky-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">INSTANT RESULT</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Report in ~15 minutes</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">PDF with QR verification</span></span>
+                    </span>
                 </button>
-                <button type="button" onclick="openInfo('independence')" aria-haspopup="dialog" class="info-card group relative text-left p-3.5 sm:p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 shadow-sm cursor-pointer transition duration-200 hover:border-sky-500/50 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">
-                    <span class="absolute top-2.5 right-3 text-slate-500 group-hover:text-sky-400 text-sm font-bold transition" aria-hidden="true">↗</span>
-                    <span data-lang-only="et" class="block pr-4"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">SÕLTUMATUS</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Aus hinnang</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Ei müü ega remondi autosid</span></span>
-                    <span data-lang-only="ru" class="block pr-4"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">НЕЗАВИСИМОСТЬ</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Честная оценка</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Не продаём и не чиним авто</span></span>
-                    <span data-lang-only="en" class="block pr-4"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">INDEPENDENCE</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Unbiased assessment</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">We don't sell or repair cars</span></span>
+                <button type="button" onclick="openInfo('independence')" aria-haspopup="dialog" class="info-card group relative text-left p-px rounded-2xl bg-gradient-to-br from-sky-400/60 to-emerald-400/60 hover:from-sky-300 hover:to-emerald-300 cursor-pointer transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_28px_-4px_rgba(45,212,191,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">
+                    <span class="block h-full p-3.5 sm:p-4 rounded-[15px] bg-slate-950/95">
+                        <svg class="absolute top-3 right-3 w-5 h-5 transition duration-200 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="url(#evlTapGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.950 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+                        <span data-lang-only="et" class="block pr-7"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">SÕLTUMATUS</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Aus hinnang</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Ei müü ega remondi autosid</span></span>
+                        <span data-lang-only="ru" class="block pr-7"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">НЕЗАВИСИМОСТЬ</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Честная оценка</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">Не продаём и не чиним авто</span></span>
+                        <span data-lang-only="en" class="block pr-7"><span class="block text-emerald-400 font-bold text-[9.5px] sm:text-xs uppercase tracking-wider">INDEPENDENCE</span><span class="block text-white font-bold text-[11px] sm:text-base leading-tight mt-1">Unbiased assessment</span><span class="block text-[9.5px] sm:text-xs text-slate-400 mt-1">We don't sell or repair cars</span></span>
+                    </span>
                 </button>
             </div>
 
@@ -571,105 +605,153 @@
             <section data-info-body="method" class="hidden">
                 <div data-lang-only="et">
                     <h3 class="text-xl font-bold text-white mb-3">Metoodika</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>UN GTR No. 22 ja Euro 7 on tehnilised nõuded; kasutame nende 80 % taset SoH võrdlusorientiirina.</li>
                         <li>SoH hinnatakse aku juhtsüsteemi (BMS) andmete järgi, mille auto ise edastab.</li>
                         <li>See ei ole tüübikinnitus ega tootja hinnang; protokollis on kirjas, mida täpselt mõõdeti.</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 <div data-lang-only="ru">
                     <h3 class="text-xl font-bold text-white mb-3">Методика</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>UN GTR No. 22 и Euro 7 — технические требования; мы используем их порог 80 % как ориентир для SoH.</li>
                         <li>SoH рассчитывается по данным BMS, которые передаёт сам автомобиль.</li>
                         <li>Это не официальное одобрение типа и не оценка производителя; в протоколе указано, что именно измерено.</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 <div data-lang-only="en">
                     <h3 class="text-xl font-bold text-white mb-3">Methodology</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>UN GTR No. 22 and Euro 7 are technical requirements; we use their 80 % level as a reference point for SoH.</li>
                         <li>SoH is calculated from the BMS data the vehicle itself reports.</li>
                         <li>This is not a type approval or a manufacturer rating; the report states exactly what was measured.</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </section>
             <section data-info-body="telemetry" class="hidden">
                 <div data-lang-only="et">
                     <h3 class="text-xl font-bold text-white mb-3">BMS telemeetria</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>Iga 96 elemendi pinge loetakse eraldi, mitte ainult paki koguvool.</li>
                         <li>Pingelang koormuse all (SAG) näitab nõrku elemente, mis puhkeolekus ei paista.</li>
                         <li>32 temperatuuriandurit ja BMS-i veakoodid lähevad protokolli.</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 <div data-lang-only="ru">
                     <h3 class="text-xl font-bold text-white mb-3">Телеметрия BMS</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>Напряжение каждого из 96 элементов считывается отдельно, а не только общее напряжение пакета.</li>
                         <li>Просадка под нагрузкой (SAG) показывает слабые элементы, которые в покое не видны.</li>
                         <li>32 датчика температуры и коды ошибок BMS входят в протокол.</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 <div data-lang-only="en">
                     <h3 class="text-xl font-bold text-white mb-3">BMS telemetry</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>The voltage of each of the 96 cells is read separately, not just the pack total.</li>
                         <li>Voltage sag under load (SAG) reveals weak cells that look normal at rest.</li>
                         <li>32 temperature sensors and BMS fault codes are included in the report.</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </section>
             <section data-info-body="result" class="hidden">
                 <div data-lang-only="et">
                     <h3 class="text-xl font-bold text-white mb-3">Tulemus kohe</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>Aruanne on valmis ligikaudu 15 minutiga pärast mõõtmist kohapeal.</li>
                         <li>PDF saadetakse e-mailile; igal dokumendil on QR-kood kontrolliks.</li>
                         <li>Sertifikaadi numbri järgi saab dokumendi kontrollida jaotises «Sertifikaadi kontroll».</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 <div data-lang-only="ru">
                     <h3 class="text-xl font-bold text-white mb-3">Результат сразу</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>Отчёт готов примерно через 15 минут после замера на месте.</li>
                         <li>PDF отправляется на e-mail; у каждого документа есть QR-код для проверки.</li>
                         <li>Подлинность можно проверить по номеру сертификата в разделе «Проверка сертификата».</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 <div data-lang-only="en">
                     <h3 class="text-xl font-bold text-white mb-3">Instant result</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>The report is ready about 15 minutes after the on-site measurement.</li>
                         <li>The PDF is sent by e-mail; every document has a QR code for verification.</li>
                         <li>You can check a document by its certificate number in the «Certificate check» section.</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </section>
             <section data-info-body="independence" class="hidden">
                 <div data-lang-only="et">
                     <h3 class="text-xl font-bold text-white mb-3">Sõltumatus</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>Me ei müü autosid ega paku remonti, seega pole meil põhjust tulemust ilusamaks teha.</li>
                         <li>Hinnang põhineb mõõtmisandmetel, mitte müügiplaanil.</li>
                         <li>Kui andmed on halvad, kirjutame need protokolli, sealhulgas veakoodid.</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 <div data-lang-only="ru">
                     <h3 class="text-xl font-bold text-white mb-3">Независимость</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>Мы не продаём автомобили и не делаем ремонт, поэтому у нас нет причин приукрашивать результат.</li>
                         <li>Оценка основана на данных измерений, а не на планах продаж.</li>
                         <li>Если данные плохие, мы записываем это в протокол, включая коды ошибок.</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 <div data-lang-only="en">
                     <h3 class="text-xl font-bold text-white mb-3">Independence</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
+                    <div class="rounded-xl p-px bg-gradient-to-br from-sky-400/60 to-emerald-400/60">
+                        <div class="rounded-[11px] bg-slate-950/90 p-4">
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-sky-400">
                         <li>We don't sell cars or do repairs, so we have no reason to make the result look better.</li>
                         <li>The assessment is based on measured data, not on a sales plan.</li>
                         <li>If the data is bad, we write it into the report, including fault codes.</li>
-                    </ul>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
@@ -1738,7 +1820,7 @@
             }, true);
         })();
     </script>
-    <script src="evlab-i18n.js?v=5" defer></script>
+    <script src="evlab-i18n.js?v=7" defer></script>
 <script src="ev-droid/ev-droid.js?v=24" defer></script>
 </body>
 </html>
