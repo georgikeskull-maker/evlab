@@ -39,7 +39,7 @@
     et: {
       bubble: "EVLAB insener. EVA",
       open: "Ava EVLAB AI-insener", close: "Sulge",
-      role: "Insener",
+      role: "insener",
       placeholder: "Nt: Hyundai Kona 2020, 110 000 km...",
       welcome: "Tere! Mina olen EVA, sinu digitaalne insener. Räägin hea meelega, kuidas me elektriautode akusid kontrollime ja mis kuulub aruandesse, või aitan valida sobiva kontrolli. Küsi häälega või kirjuta!",
       chips: [
@@ -75,7 +75,7 @@
     ru: {
       bubble: "EVLAB инженер. EVA",
       open: "Открыть AI-инженера EVLAB", close: "Закрыть",
-      role: "Инженер",
+      role: "инженер",
       placeholder: "Напр.: Tesla Model 3 2020, 130 000 км...",
       welcome: "Привет! Я Ева, ваш цифровой инженер. Могу рассказать, как мы проверяем батареи электромобилей, что входит в отчёт, или помочь выбрать подходящую проверку. Спрашивайте голосом или текстом!",
       chips: [
@@ -111,7 +111,7 @@
     en: {
       bubble: "EVLAB engineer. EVA",
       open: "Open EVLAB AI engineer", close: "Close",
-      role: "Engineer",
+      role: "engineer",
       placeholder: "E.g.: VW ID.4 2021, 95 000 km...",
       welcome: "Hi! I’m EVA, your digital engineer. I’ll gladly explain how we test EV batteries, what’s included in the report, or help you pick the right inspection. Ask by voice or text!",
       chips: [
@@ -619,7 +619,9 @@
     updateBubble();
   }
   function applyLauncherText() {
-    $(".evd-bubble", launcher).textContent = T[lang].bubble;
+    // бейдж: «EV·LAB» — точка и зазор визуально, текст бренда остаётся EVLAB (для поиска и копирования)
+    const b = T[lang].bubble.replace("EVLAB", '<span class="evd-b-ev">EV</span><span class="evd-b-lab">LAB</span>');
+    $(".evd-bubble", launcher).innerHTML = '<span class="evd-b-txt">' + b + '</span>';
     launcher.setAttribute("aria-label", T[lang].open);
     launcher.dispatchEvent(new Event("evd-layout"));
   }
@@ -1088,7 +1090,9 @@
     const b = el("button", "evd-micbig");
     b.type = "button"; b.dataset.act = "mic"; b.dataset.tt = "mic";
     b.innerHTML = ICON.mic + '<span data-t="micBig"></span>';
-    const hint = el("span", "evd-ctahint"); hint.dataset.t = "orType";
+    const hint = el("button", "evd-ctahint"); hint.type = "button"; hint.dataset.t = "orType";
+    // подсказка кликабельна: фокус сразу в поле ввода (на телефоне открывается клавиатура)
+    hint.addEventListener("click", () => { const i = $(".evd-input input", panel); if (i) i.focus(); });
     box.append(b, hint);
     return box;
   }

@@ -109,12 +109,15 @@
   position: absolute; top: 28%; right: calc(100% + 14px);
   white-space: nowrap; padding: 8px 14px; border-radius: 16px 16px 4px 16px;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  background: linear-gradient(rgba(15, 23, 42, .72), rgba(15, 23, 42, .72)) padding-box, linear-gradient(135deg, #38bdf8, #34d399) border-box;
-  border: 1.5px solid transparent; color: #e6fff8;
+  background: rgba(8, 15, 30, .55); border: 1px solid transparent; isolation: isolate; color: #e6fff8;
   font-size: 13px; font-weight: 700; letter-spacing: .01em; line-height: 1.2;
   box-shadow: 0 0 18px -4px rgba(52, 211, 153, .45), 0 6px 18px rgba(0, 0, 0, .35);
   cursor: pointer; animation: evd-bubble 4.4s ease-in-out infinite;
 }
+.evd-bubble::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(135deg, #38bdf8, #34d399); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.evd-b-txt { background: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.evd-b-ev::after { content: "·"; margin: 0 .22em; }
+.evd-b-lab { margin-left: .02em; }
 .evd-bubble.is-right { right: auto; left: calc(100% + 14px); border-radius: 16px 16px 16px 4px; }
 @keyframes evd-bubble {
   0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 14px -4px rgba(45, 212, 191, .3), 0 6px 18px rgba(0, 0, 0, .35); }
@@ -167,16 +170,13 @@
 .evd-title { min-width: 0; flex: 1; display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; justify-content: flex-start; }
 .evd-name {
   display: block; font-size: 34px; font-weight: 900; letter-spacing: .04em; line-height: 1.05; text-transform: none; white-space: nowrap;
-  background: linear-gradient(90deg, #e0f7ff 0%, #38bdf8 55%, #2dd4bf 100%);
+  background: linear-gradient(90deg, #38bdf8, #34d399); /* как у кнопок сайта */
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, .45));
+  filter: drop-shadow(0 0 8px rgba(52, 211, 153, .35));
 }
-/* «Инженер»: тот же шрифт, размер и градиент, что и имя EVA */
+/* роль: маленькая буква, белый текст */
 .evd-role {
-  display: block; font-size: 34px; font-weight: 900; letter-spacing: .04em; line-height: 1.05; white-space: nowrap;
-  background: linear-gradient(90deg, #e0f7ff 0%, #38bdf8 55%, #2dd4bf 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, .45));
+  display: block; font-size: 26px; font-weight: 700; letter-spacing: .01em; line-height: 1.1; white-space: nowrap; color: #fff;
 }
 .evd-ctrls { display: flex; gap: 6px; align-items: center; flex: none; }
 .evd-langbtn, .evd-lang, .evd-icon {
@@ -369,14 +369,13 @@
 .evd-micbig.rec { animation: evd-micrec 1.6s ease-in-out infinite; filter: saturate(1.15) brightness(1.05); }
 .evd-micbig.rec svg { animation: evd-micbeat 1.6s ease-in-out infinite; }
 .evd-ctahint {
-  margin-left: auto; padding: 7px 16px; border-radius: 999px; font-size: 18px; font-weight: 800; line-height: 1.2;
-  /* отдельная капсула из тёмного матового стекла с тонким градиентным контуром */
-  background: linear-gradient(rgba(15, 23, 42, .55), rgba(15, 23, 42, .55)) padding-box, linear-gradient(135deg, rgba(56, 189, 248, .75), rgba(52, 211, 153, .75)) border-box;
-  border: 1.5px solid transparent; -webkit-backdrop-filter: blur(12px) saturate(130%); backdrop-filter: blur(12px) saturate(130%);
-  background-clip: padding-box, border-box;
-  -webkit-background-clip: padding-box, border-box;
-  background-clip: padding-box, border-box; color: #d8fff3;
+  position: relative; isolation: isolate; margin-left: auto; padding: 7px 16px; border: 1px solid transparent; border-radius: 999px;
+  font: inherit; font-size: 18px; font-weight: 800; line-height: 1.2; color: #d8fff3; cursor: pointer;
+  background: rgba(8, 15, 30, .55); -webkit-backdrop-filter: blur(12px) saturate(130%); backdrop-filter: blur(12px) saturate(130%);
 }
+.evd-ctahint::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(135deg, rgba(56, 189, 248, .8), rgba(52, 211, 153, .8)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.evd-ctahint:hover { color: #fff; }
+.evd-ctahint:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .evd-role-em { font-size: 26px; font-weight: 900; letter-spacing: .02em; }
 @keyframes evd-micpulse { 0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, .4), 0 8px 26px -4px rgba(45, 212, 191, .45); } 70%, 100% { box-shadow: 0 0 0 18px rgba(45, 212, 191, 0), 0 8px 26px -4px rgba(45, 212, 191, .45); } }
 @keyframes evd-micrec { 0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, .55), 0 0 0 0 rgba(56, 189, 248, .35), 0 8px 26px -4px rgba(45, 212, 191, .5); } 50% { box-shadow: 0 0 0 14px rgba(45, 212, 191, 0), 0 0 0 26px rgba(56, 189, 248, 0), 0 8px 30px -2px rgba(45, 212, 191, .7); } }
