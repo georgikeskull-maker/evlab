@@ -266,8 +266,9 @@
       #siteHeader .lang-switch.is-compact button:hover{box-shadow:0 0 18px -2px rgba(52,211,153,.55)}
       #siteHeader .lang-switch.is-compact button[aria-pressed="true"]{background:linear-gradient(135deg,#38bdf8,#34d399);color:#020617}
       #siteHeader .lang-switch.is-compact button:not([aria-pressed="true"]){display:none}
-      #siteHeader .lang-switch.is-compact.is-open{position:absolute;top:calc(100% + 8px);right:0;width:auto;height:auto;flex-direction:column;align-items:flex-end;gap:8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;z-index:60}
+      #siteHeader .lang-switch.is-compact.is-open{position:absolute;top:0;right:0;width:auto;height:auto;flex-direction:column;align-items:flex-end;gap:8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;z-index:60}
       #siteHeader .lang-switch.is-compact.is-open button{display:flex}
+      #siteHeader .lang-switch.is-compact.is-open button[aria-pressed="true"]{order:-1}
       #siteHeader .lang-switch.is-compact.is-open button[aria-pressed="false"]{background:linear-gradient(#0b1222,#0b1222) padding-box,linear-gradient(135deg,#38bdf8,#34d399) border-box}
       /* кнопка заказа: фиксированная высота и выравнивание по переключателю */
       #siteHeader .evlab-cta{height:2.75rem;line-height:1;align-self:center}
@@ -314,7 +315,7 @@
 
 
             <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
-                <div class="relative">
+                <div class="relative h-11 w-11 shrink-0">
                     <div class="lang-switch is-compact" role="group" aria-label="Keel · Language · Язык">
                         <button type="button" data-lang-btn="et" aria-pressed="true">ET</button>
                         <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
