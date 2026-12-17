@@ -455,7 +455,7 @@
                     <svg class="eyebrow-shield w-7 h-7 sm:w-9 sm:h-9 shrink-0" fill="none" stroke="url(#evlEyebrowGrad)" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
                 </div>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Sertifikaadi digitaalne verifitseerimine</h2>
-                <p class="text-slate-400 text-sm mt-2">Sisesta sertifikaadi number käsitsi või skaneeri PDF-dokumendil olev turvaline QR-kood.</p>
+                <p class="text-slate-400 text-sm mt-2">Skanneeri PDF-dokumendi turvaline QR-kood — see avab sertifikaadi kohe. Numbri saab sisestada ka käsitsi.</p>
             </div>
 
             <div class="p-4 sm:p-6 rounded-2xl bg-slate-950/80 border border-slate-800 shadow-2xl">
@@ -466,7 +466,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                             </svg>
                         </div>
-                        <input type="text" id="certInput" name="cert_id" placeholder="nt EV-20261029-153221" class="w-full pl-11 pr-4 py-3.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors text-sm">
+                        <input type="text" id="certInput" name="cert_id" placeholder="Sertifikaadi number või QR-kood" class="w-full pl-11 pr-4 py-3.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors text-sm">
                     </div>
                     <button type="submit" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 hover:from-sky-300 hover:to-emerald-300 text-slate-950 font-bold text-sm transition-all whitespace-nowrap shadow-lg shadow-sky-500/20 cursor-pointer">
                         <span>Kontrolli sertifikaati</span>
@@ -1099,9 +1099,8 @@
                 }, 150);
             } else {
                 // Без параметра в URL показываем демо-пример (не реальный клиентский сертификат); реальный открывается по номеру или прямой ссылке
+                // поле ввода остаётся пустым; демо-карточка показывается отдельно и помечена как ДЕМО
                 const DEFAULT_CERT_ID = 'EV-20261029-153221';
-                const input = document.getElementById('certInput');
-                if (input) input.value = DEFAULT_CERT_ID;
                 try {
                     await executeSearch(DEFAULT_CERT_ID);
                 } catch (err) {
@@ -1159,7 +1158,7 @@
             if (!query) {
                 resultBox.innerHTML = `
                     <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center text-slate-400">
-                        ${evlT('Palun sisesta otsingusse sertifikaadi number (nt EV-20261029-153221).')}
+                        ${evlT('Palun sisesta otsingusse sertifikaadi number või skaneeri QR-kood.')}
                     </div>
                 `;
                 return;
@@ -1169,7 +1168,7 @@
             if (!CERT_NO_RE.test(certNo)) {
                 resultBox.innerHTML = `
                     <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center text-slate-400">
-                        ${evlT('Palun sisesta sertifikaadi number kujul EV-AAAAKKPP-HHMMSS (nt EV-20261029-153221).')}
+                        ${evlT('Palun sisesta sertifikaadi number kujul EV-AAAAKKPP-HHMMSS.')}
                     </div>
                 `;
                 return;
