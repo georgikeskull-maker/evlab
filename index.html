@@ -1259,14 +1259,24 @@
                 <div id="certHistory" class="hidden mt-5"></div>
             `;
             if (!isDemo) loadCertPdf(data.cert_id);   // у демо-примеров PDF нет
+            if (isDemo) {   // демо: обезличенный PDF-пример с пометкой DEMO (синтетические данные), тот же стиль кнопки
+                const slot = document.getElementById('certPdfSlot');
+                if (slot) {
+                    const a = document.createElement('a');
+                    a.href = 'demo/evlab-demo-certificate.pdf'; a.target = '_blank'; a.rel = 'noopener';
+                    a.className = 'flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 sm:h-11 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
+                    a.textContent = certText().demo;
+                    slot.appendChild(a);
+                }
+            }
             if (!isDemo) loadCertHistory(data.cert_id);   // история этапов по автомобилю (ниже карточки)
         }
 
         // Кнопка «Скачать PDF»: ссылка берётся отдельным узким RPC (без контактов). Нет PDF / нет ответа — кнопки нет, ссылок-пустышек не бывает.
         function certText() {
             const l = (window.evlBanner && window.evlBanner.lang) || document.documentElement.lang || 'et';
-            return ({ ru: { valid: 'Действителен', pdf: '📄 Скачать PDF-сертификат' }, en: { valid: 'Valid', pdf: '📄 Download PDF Certificate' } })[l]
-                || { valid: 'Kehtiv', pdf: '📄 Laadi alla PDF-sertifikaat' };
+            return ({ ru: { valid: 'Действителен', pdf: '📄 Скачать PDF-сертификат', demo: '📄 Открыть PDF-пример' }, en: { valid: 'Valid', pdf: '📄 Download PDF Certificate', demo: '📄 Open PDF sample' } })[l]
+                || { valid: 'Kehtiv', pdf: '📄 Laadi alla PDF-sertifikaat', demo: '📄 Ava PDF-näidis' };
         }
         async function loadCertPdf(certId) {
             try {
