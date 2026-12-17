@@ -212,6 +212,9 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=2">
     <link rel="shortcut icon" href="/favicon.ico?v=2">
     <link rel="apple-touch-icon" href="/favicon.png?v=2">
+    <style id="hero-lang-css">
+      html[lang="et"] [data-lang-only]:not([data-lang-only="et"]),html[lang="ru"] [data-lang-only]:not([data-lang-only="ru"]),html[lang="en"] [data-lang-only]:not([data-lang-only="en"]){display:none}
+    </style>
     <style id="lang-switch-css">
       body{overflow-x:clip}   /* декоративные размытые пятна не дают горизонтального скролла на узких экранах; sticky-шапка сохраняется */
       .lang-switch{display:inline-flex;align-items:center;flex-shrink:0;padding:2px;border:1px solid rgba(51,65,85,.9);border-radius:10px;background:rgba(2,6,23,.7);white-space:nowrap}
@@ -318,11 +321,13 @@
             
             <div class="text-center max-w-5xl mx-auto w-full mt-4 sm:mt-auto mb-4 sm:mb-6 pt-2 sm:pt-4 pb-2">
                 <h1 id="heroTitle" class="text-[1.9rem] min-[381px]:text-[2.25rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[4.75rem] font-black tracking-tight text-white leading-[1.12] sm:leading-[1.08]">
-                    Elektriautode veojõuakude <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">sõltumatu audit</span> kohalesõiduga
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">Sõltumatu veojõuakude audit</span> ja diagnostika elektri- ja hübriidsõidukitele kohapeal
                 </h1>
 
                 <p class="mt-4 sm:mt-8 text-[13px] sm:text-lg md:text-xl lg:text-2xl text-slate-300 font-normal leading-relaxed max-w-3xl mx-auto px-2">
-                    Täielik kõrgepingeaku telemeetria: <strong class="text-white font-semibold">SoH jääkmahtuvus</strong>, elementide tasakaal koormuse all, dünaamiline <strong class="text-white font-semibold">SAG-test täisgaasil</strong> ning digitaalne PDF-akt <strong class="text-teal-300 font-semibold">Auto24 kuulutusele ja liisingule</strong>.
+                    <span data-lang-only="et">Kõrgepingeaku täielik telemeetria: <strong class="text-white font-semibold">SoH ehk jääkmahtuvus</strong>, elementide tasakaal, dünaamiline <strong class="text-white font-semibold">SoH-test koormuse all</strong> ning digitaalne PDF-protokoll liisingu, müügiplatside ja Auto24 kuulutuste jaoks.</span>
+                    <span data-lang-only="ru">Полная телеметрия высоковольтной батареи: <strong class="text-white font-semibold">SoH — остаточная ёмкость</strong>, баланс ячеек, <strong class="text-white font-semibold">динамический тест SOH под нагрузкой</strong> и цифровой PDF-протокол для лизинга, автоплощадок и объявлений на Auto24.</span>
+                    <span data-lang-only="en">Full HV battery telemetry: <strong class="text-white font-semibold">SoH (state of health)</strong>, cell balance, <strong class="text-white font-semibold">dynamic SoH load test</strong>, and a digital PDF report for leasing, dealerships, and Auto24 listings.</span>
                 </p>
             </div>
 
@@ -1599,7 +1604,7 @@
             }, true);
         })();
     </script>
-    <script src="evlab-i18n.js?v=4" defer></script>
+    <script src="evlab-i18n.js?v=5" defer></script>
 <script src="ev-droid/ev-droid.js?v=24" defer></script>
 </body>
 </html>
