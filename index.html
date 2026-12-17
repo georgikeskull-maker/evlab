@@ -289,6 +289,11 @@
       .kontakt-band{position:relative;overflow:hidden;border-top:1px solid rgba(30,41,59,.8);border-bottom:1px solid rgba(30,41,59,.8);background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(45,212,191,.10),transparent 70%),radial-gradient(ellipse 50% 70% at 100% 100%,rgba(56,189,248,.07),transparent 70%),linear-gradient(180deg,rgba(15,23,42,.6),rgba(2,6,23,.92))}
       .grad-frame.kontakt-panel{border-radius:1.5rem}
       .grad-frame.kontakt-badge{border-radius:.5rem;padding:.3rem .65rem}
+      .social-badge{color:#2dd4bf;will-change:transform}
+      .social-badge:not(.is-disabled):hover{transform:translateY(-2px);box-shadow:0 0 18px -4px rgba(45,212,191,.55);color:#5eead4}
+      .social-badge:not(.is-disabled):hover::before{background:linear-gradient(135deg,#7dd3fc,#6ee7b7)}
+      .social-badge:not(.is-disabled):focus-visible{outline:2px solid #2dd4bf;outline-offset:3px}
+      .social-badge.is-disabled{pointer-events:none}
       /* кнопка заказа: тонкая градиентная рамка, яркий hover */
       #siteHeader .evlab-cta{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 4px 14px -4px rgba(56,189,248,.45)}
       #siteHeader .evlab-cta:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 0 24px -2px rgba(52,211,153,.65)}
@@ -918,15 +923,20 @@
     </section>
     <footer class="mt-6 sm:mt-12 border-t border-slate-800/80 bg-slate-950/80 backdrop-blur-md py-6 sm:py-8 text-slate-400">
         <div class="w-fit max-w-4xl mx-auto px-4">
-            <div class="flex flex-col md:flex-row md:justify-between items-center gap-3 md:gap-6 text-sm">
-                <div class="flex flex-wrap justify-center md:justify-start items-center gap-x-3 gap-y-1">
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center justify-items-center gap-3 md:gap-6 text-sm">
+                <div class="flex flex-wrap justify-center md:justify-start md:justify-self-start items-center gap-x-3 gap-y-1">
                     <span class="flex items-center gap-2">
                         <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
                         <strong class="text-white font-bold tracking-tight text-base">EV<span class="text-teal-400">LAB</span></strong>
                     </span>
                     <span class="text-slate-300" data-fl="tag">Mobiilne EV akudiagnostika</span>
                 </div>
-                <div class="flex flex-wrap justify-center md:justify-end items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-center">
+                <div class="flex items-center justify-center gap-3" data-social>
+                    <a href="https://www.facebook.com/evlab.ee/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="grad-frame social-badge w-10 h-10 flex items-center justify-center text-teal-400 transition-all"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22h3.4z"/></svg></a>
+                    <span role="img" aria-label="Instagram — tuleb varsti" title="Instagram — tuleb varsti" aria-disabled="true" class="grad-frame social-badge is-disabled w-10 h-10 flex items-center justify-center text-slate-500 opacity-60 cursor-default select-none"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></span>
+                    <a href="https://t.me/GeorgiKeskull" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram" class="grad-frame social-badge w-10 h-10 flex items-center justify-center text-teal-400 transition-all"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.5 2.8 11.7c-.8.3-.8 1.1 0 1.4l4.6 1.5 1.8 5.5c.2.6.9.8 1.4.4l2.5-2.1 4.7 3.5c.6.4 1.3.1 1.5-.6l3-14.5c.2-.9-.6-1.5-1.3-1.2zM9.4 14.6l8.3-5.2c.3-.2.5 0 .3.2l-6.9 6.2-.3 3.2-1.4-4.4z"/></svg></a>
+                </div>
+                <div class="flex flex-wrap justify-center md:justify-end md:justify-self-end items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-center">
                     <span>Reg. nr 17623024</span>
                     <span class="text-slate-600" aria-hidden="true">•</span>
                     <span class="text-slate-300 font-semibold tracking-wide">GVKFORGE OÜ</span>
