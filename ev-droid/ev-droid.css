@@ -183,7 +183,7 @@
   border: 1.5px solid transparent; background: linear-gradient(#0b1222, #0b1222) padding-box, linear-gradient(135deg, #38bdf8, #34d399) border-box;
   border-radius: 50%; width: 38px; height: 38px; min-width: 38px; padding: 0;
   font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--evd-muted);
-  transition: color .2s, border-color .2s, background .2s, box-shadow .2s;
+  transition: color .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease, transform .25s ease, filter .25s ease;
 }
 .evd-langbtn, .evd-lang { cursor: pointer; }
 .evd-langbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0; border-radius: 50%; padding: 0; color: var(--evd-text); font-size: 10px; line-height: 1; text-align: center; }
@@ -198,7 +198,14 @@
 .evd-icon.evd-close { margin-left: 6px; }
 /* крестик EVA: зелёно-бирюзовый градиент и свечение */
 .evd-icon.evd-close .evd-x { font-size: 17px; font-weight: 700; line-height: 1; background: linear-gradient(135deg, #38bdf8, #34d399); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 0 6px rgba(52, 211, 153, .7)); }
-.evd-icon.evd-close { box-shadow: 0 0 12px -3px rgba(52, 211, 153, .55); }
+.evd-icon.evd-close { box-shadow: 0 0 12px -3px rgba(52, 211, 153, .55); transform-origin: 50% 50%; }
+/* крестик «оживает»: ярче, сильнее свечение, лёгкий подъём и увеличение (без перекоса) */
+.evd-icon.evd-close:hover, .evd-icon.evd-close:focus-visible { transform: translateY(-1px) scale(1.1); box-shadow: 0 0 20px -2px rgba(52, 211, 153, .85), 0 0 6px rgba(56, 189, 248, .5); border-color: rgba(94, 234, 212, .9); }
+.evd-icon.evd-close .evd-x { transition: filter .25s ease, transform .25s ease; }
+.evd-icon.evd-close:hover .evd-x, .evd-icon.evd-close:focus-visible .evd-x { filter: drop-shadow(0 0 10px rgba(52, 211, 153, 1)) brightness(1.25); }
+.evd-icon.evd-close:active { transform: scale(.96); }
+.evd-icon.evd-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .evd-icon.evd-close, .evd-icon.evd-close .evd-x { transition: none; } .evd-icon.evd-close:hover { transform: none; } }
 /* выпадающее стеклянное меню языка */
 .evd-langbox { position: relative; }
 .evd-langmenu {

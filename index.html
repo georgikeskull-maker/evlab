@@ -276,6 +276,12 @@
       .info-card.grad-frame{position:relative;isolation:isolate;background:rgba(8,15,30,.5);border:1px solid transparent;-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
       .info-card.grad-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(56,189,248,.8),rgba(52,211,153,.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
       /* цельная градиентная рамка: контур идёт по всему периметру, без вложенных коробок */
+      /* крестик модалки: «оживает» при наведении на себя; на карточку — деликатный отклик */
+      .evl-x{transform-origin:50% 50%;filter:drop-shadow(0 0 6px rgba(52,211,153,.7));transition:transform .25s ease,filter .25s ease}
+      .evl-x:hover,.evl-x:focus-visible{transform:translateY(-1px) scale(1.12);filter:drop-shadow(0 0 10px rgba(52,211,153,1)) brightness(1.25)}
+      .evl-x:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+      .grad-frame:hover > .evl-x{filter:drop-shadow(0 0 8px rgba(52,211,153,.9))}
+      @media (prefers-reduced-motion: reduce){.evl-x{transition:none}.evl-x:hover{transform:none}}
       .grad-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(56,189,248,.8),rgba(52,211,153,.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
       .grad-frame{position:relative;isolation:isolate;border:1px solid transparent;border-radius:16px;background:rgba(8,15,30,.55);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);transition:box-shadow .3s,background .3s}
       .info-card.grad-frame:hover{background:rgba(8,15,30,.62);box-shadow:0 0 28px -4px rgba(45,212,191,.5)}
@@ -625,7 +631,7 @@
 
     <div id="infoModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeInfo()" role="dialog" aria-modal="true" aria-label="Üksikasjad · Подробности · Details">
         <div class="grad-frame max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
-            <button type="button" onclick="closeInfo()" aria-label="Sulge · Закрыть · Close" class="absolute top-4 right-4 p-1 cursor-pointer" style="filter:drop-shadow(0 0 6px rgba(52,211,153,.7))">
+            <button type="button" onclick="closeInfo()" aria-label="Sulge · Закрыть · Close" class="evl-x absolute top-4 right-4 p-1 cursor-pointer">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24"><defs><linearGradient id="evlCloseGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs><path stroke="url(#evlCloseGrad)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
             <section data-info-body="method" class="hidden">
@@ -1756,7 +1762,7 @@
             }
         });
     </script>
-<link rel="stylesheet" href="ev-droid/ev-droid.css?v=35">
+<link rel="stylesheet" href="ev-droid/ev-droid.css?v=36">
 <script src="evlab-consent.js?v=3" defer></script>
 <script>
         // шапка уезжает вверх при прокрутке вниз и возвращается при прокрутке вверх; EVA на телефоне скрывается при прокрутке вниз
