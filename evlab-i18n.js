@@ -61,7 +61,6 @@
 "nt EV-20261029-153221": "e.g. EV-20261029-153221",
 "Läbipaistev diagnostika ilma varjatud tasudeta": "Transparent diagnostics, no hidden fees",
 "Tuleme kokkulepitud ajaks kohale auto asukohta Tallinnas ja Harjumaal. Tulemused ja raport väljastatakse kohapeal.": "We come to the car's location in Tallinn and Harju County at the agreed time. Results and the report are issued on site.",
-"Kiire ostueelne kontroll seisval autol BMS-i andmete põhjal. Koormustesti ei sisalda.": "A quick pre-purchase check on a parked car based on BMS data. No load test included.",
 "Ajakulu: 10–15 minutit kohapeal": "Time: 10–15 minutes on site",
 "Elementide pingevahe ΔV (norm ≤ 15 mV, lubatud ≤ 30 mV)": "Cell voltage spread ΔV (normal ≤ 15 mV, allowed ≤ 30 mV)",
 "Aku tervis (SoH %) ja allesolev mahtuvus (kWh)": "Battery health (SoH %) and remaining capacity (kWh)",
@@ -216,7 +215,10 @@
 "Elementide ja temperatuuride näitajad selles protokollis puuduvad.": "No cell or temperature data are included in this report.",
 "Ekspresstest kohapeal": "On-site express test",
 "Telli dünaamiline koormustest": "Book dynamic load test",
-"Dynamic load test": "Dynamic load test"
+"Dynamic load test": "Dynamic load test",
+"Kiire kontroll seisval autol BMS-i andmete põhjal — hea esmaseks hinnanguks. Koormuse all hindamiseks vali 135 € dünaamiline test.": "A quick check of a parked car from BMS data — a good first assessment. For a load-based assessment, choose the 135 € dynamic test.",
+"Ei tea, kumb valida?": "Not sure which to choose?",
+"Helista +372 5551 6666": "Call +372 5551 6666"
 },
 "ru": {
 "EVLAB | Elektriautode veojõuakude sõltumatu audit kohalesõiduga": "EVLAB | Независимый аудит тяговых батарей электромобилей с выездом",
@@ -273,7 +275,6 @@
 "nt EV-20261029-153221": "напр. EV-20261029-153221",
 "Läbipaistev diagnostika ilma varjatud tasudeta": "Прозрачная диагностика без скрытых платежей",
 "Tuleme kokkulepitud ajaks kohale auto asukohta Tallinnas ja Harjumaal. Tulemused ja raport väljastatakse kohapeal.": "Приезжаем к автомобилю в Таллине и Харьюмаа в согласованное время. Результаты и отчёт выдаём на месте.",
-"Kiire ostueelne kontroll seisval autol BMS-i andmete põhjal. Koormustesti ei sisalda.": "Быстрая предпокупочная проверка стоящего автомобиля по данным BMS. Нагрузочный тест не входит.",
 "Ajakulu: 10–15 minutit kohapeal": "Время: 10–15 минут на месте",
 "Elementide pingevahe ΔV (norm ≤ 15 mV, lubatud ≤ 30 mV)": "Разброс напряжения элементов ΔV (норма ≤ 15 мВ, допустимо ≤ 30 мВ)",
 "Aku tervis (SoH %) ja allesolev mahtuvus (kWh)": "Состояние батареи (SoH %) и остаточная ёмкость (кВт·ч)",
@@ -427,7 +428,10 @@
 "HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA": "ВНИМАНИЕ: ТЕСТ ПРОВЕДЁН НА МЕСТЕ, БЕЗ ДВИЖЕНИЯ",
 "Elementide ja temperatuuride näitajad selles protokollis puuduvad.": "В этом протоколе нет данных по элементам и температуре.",
 "Ekspresstest kohapeal": "Экспресс-тест на месте",
-"Telli dünaamiline koormustest": "Заказать динамический тест"
+"Telli dünaamiline koormustest": "Заказать динамический тест",
+"Kiire kontroll seisval autol BMS-i andmete põhjal — hea esmaseks hinnanguks. Koormuse all hindamiseks vali 135 € dünaamiline test.": "Быстрая проверка стоящего автомобиля по данным BMS — хороший первичный ориентир. Для оценки под нагрузкой выберите динамический тест за 135 €.",
+"Ei tea, kumb valida?": "Не знаете, что выбрать?",
+"Helista +372 5551 6666": "Позвоните: +372 5551 6666"
 }
 };
   var META = {
