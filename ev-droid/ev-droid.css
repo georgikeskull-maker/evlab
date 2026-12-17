@@ -180,7 +180,9 @@
   transition: color .2s, border-color .2s, background .2s, box-shadow .2s;
 }
 .evd-langbtn, .evd-lang { cursor: pointer; }
-.evd-langbtn { display: inline-flex; align-items: center; justify-content: center; gap: 3px; border-radius: 50%; padding: 0; color: var(--evd-text); }
+.evd-langbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0; border-radius: 50%; padding: 0; color: var(--evd-text); font-size: 10px; line-height: 1; text-align: center; }
+.evd-langbtn .evd-langcur { display: block; font-size: 10px; font-weight: 700; line-height: 1; }
+.evd-icon.evd-star { font-size: 22px; line-height: 1; }   /* звёздочка: ~2× прежнего размера */
 .evd-langbtn svg { transition: transform .2s; }
 .evd-langbox.open .evd-langbtn svg { transform: rotate(180deg); }
 .evd-langbtn:hover, .evd-lang:hover, .evd-icon:hover { color: var(--evd-text); border-color: var(--evd-cyan-dim); }

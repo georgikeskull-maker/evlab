@@ -39,7 +39,7 @@
     et: {
       bubble: "EVA · EVLAB insener",
       open: "Ava EVLAB AI-insener", close: "Sulge",
-      role: "Assistent",
+      role: "EVA-insener",
       placeholder: "Nt: Hyundai Kona 2020, 110 000 km...",
       welcome: "Tere! Mina olen EVA, sinu digitaalne insener. Räägin hea meelega, kuidas me elektriautode akusid kontrollime ja mis kuulub aruandesse, või aitan valida sobiva kontrolli. Küsi häälega või kirjuta!",
       chips: [
@@ -75,7 +75,7 @@
     ru: {
       bubble: "ЕВА · EVLAB Инженер",
       open: "Открыть AI-инженера EVLAB", close: "Закрыть",
-      role: "Ассистент",
+      role: "Ева-инженер",
       placeholder: "Напр.: Tesla Model 3 2020, 130 000 км...",
       welcome: "Привет! Я Ева, ваш цифровой инженер. Могу рассказать, как мы проверяем батареи электромобилей, что входит в отчёт, или помочь выбрать подходящую проверку. Спрашивайте голосом или текстом!",
       chips: [
@@ -111,7 +111,7 @@
     en: {
       bubble: "EVA · EVLAB Engineer",
       open: "Open EVLAB AI engineer", close: "Close",
-      role: "Assistant",
+      role: "EVA-engineer",
       placeholder: "E.g.: VW ID.4 2021, 95 000 km...",
       welcome: "Hi! I’m EVA, your digital engineer. I’ll gladly explain how we test EV batteries, what’s included in the report, or help you pick the right inspection. Ask by voice or text!",
       chips: [
@@ -651,10 +651,10 @@
   <div class="evd-ctrls">
     <button type="button" class="evd-icon evd-star" data-act="review" data-tt="review">★</button>
     <div class="evd-langbox">
-      <button type="button" class="evd-langbtn" data-act="langmenu" aria-haspopup="true" aria-expanded="false"><span class="evd-langcur">ET</span><svg viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="evd-langbtn" data-act="langmenu" aria-haspopup="true" aria-expanded="false"><span class="evd-langcur">ET</span></button>
       <div class="evd-langmenu" role="group">
         <button type="button" class="evd-lang" data-lang="et">ET</button>
-        <button type="button" class="evd-lang" data-lang="ru">RU</button>
+        <button type="button" class="evd-lang" data-lang="ru">РУ</button>
         <button type="button" class="evd-lang" data-lang="en">EN</button>
       </div>
     </div>
@@ -725,7 +725,7 @@
     panel.querySelectorAll("[data-t]").forEach((n) => { n.textContent = t[n.dataset.t]; });
     panel.querySelectorAll("[data-tt]").forEach((n) => { n.title = t[n.dataset.tt]; n.setAttribute("aria-label", t[n.dataset.tt]); });
     panel.querySelectorAll(".evd-lang").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    $(".evd-langcur", panel).textContent = lang.toUpperCase();
+    $(".evd-langcur", panel).textContent = { ru: "РУ", et: "ET", en: "EN" }[lang] || lang.toUpperCase();
     input.placeholder = t.placeholder;
     panel.querySelectorAll(".evd-act").forEach(labelAct);
     $('[name="car"]', sheet).placeholder = t.bCarPh;
