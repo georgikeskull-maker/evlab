@@ -107,6 +107,7 @@
       #evl-consent button:hover{border-color:#2dd4bf}
       #evl-consent button:focus-visible{outline:2px solid #2dd4bf;outline-offset:2px}
       @media (max-width:640px){#evl-consent{left:0;right:0;bottom:0;max-width:none;border-radius:14px 14px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+      html.evl-modal-open #evl-consent{display:none!important}   /* баннер не перекрывает форму заказа; вернётся после закрытия модалки */
       .cert-yaxis{position:absolute;left:-1.1rem;font-size:12px;line-height:1;color:#94a3b8;white-space:nowrap;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg)}
     </style>
     <script>

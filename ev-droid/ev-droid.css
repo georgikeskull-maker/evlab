@@ -88,7 +88,9 @@
 .evd-launcher:focus-visible { outline: 2px solid var(--evd-cyan); outline-offset: -8px; border-radius: 50%; }
 .evd-root.is-open .evd-launcher { opacity: 0; transform: scale(.6) translateY(20px); pointer-events: none; }
 .evd-launcher.is-away { opacity: 0; transform: scale(.7) translateY(24px); pointer-events: none; }   /* подвал */
-.evl-modal-open .evd-launcher { opacity: 0; transform: scale(.7) translateY(24px); pointer-events: none; }   /* пока открыта модалка заказа */   /* плавно уходит, когда в экран заходит футер */
+.evl-modal-open .evd-launcher { opacity: 0; transform: scale(.7) translateY(24px); pointer-events: none; }
+/* модалка заказа открыта: лаунчер и подпись EVA скрыты сразу (visibility не зависит от перехода opacity) */
+.evl-modal-open .evd-launcher, .evl-modal-open .evd-bubble { visibility: hidden !important; pointer-events: none !important; }   /* пока открыта модалка заказа */   /* плавно уходит, когда в экран заходит футер */
 /* bubble "EVA · Assistant": always visible, beside the droid and outside the particle halo; clickable (bubbles up to the launcher) */
 .evd-bubble {
   position: absolute; top: 28%; right: calc(100% + 14px);
