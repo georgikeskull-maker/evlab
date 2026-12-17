@@ -13,7 +13,7 @@
   const ASSET = (f) => new URL(f, SCRIPT_SRC).href;
   const CFG = {
     webhook: "https://n8n.evlab.ee/webhook/evlab-chat",
-    timeoutMs: 45000,
+    timeoutMs: 25000,
     googleReview: "https://g.page/r/CQoEp6qkUKTHECE/review",       // Google Business Profile EVLAB (то же в schema.org sameAs на evlab.ee)
     // Публичные параметры Supabase (publishable-ключ, тот же, что в index.html): только RPC get_certificate_pdf — без контактов
     supabaseUrl: "https://iemzkpzzbvamjajrmegn.supabase.co",
@@ -50,8 +50,7 @@
         ["💶 65 € vs 135 €", "Mis vahe on 65 € ekspresstestil ja 135 € koormusauditil?"],
       ],
       thinking: "Analüüsin...",
-      error: `⚠️ AI-insener on hetkel kättesaamatu. Helista ${CFG.phone}.`,
-      offline: "(võrguühenduseta vastus)",
+      error: `⚠️ Vastust ei õnnestunud saada. Palun küsi hiljem uuesti või jäta päring broneerimise aknas — võtame ühendust. Telefon: ${CFG.phone}.`,
       reviewTitle: "Kas jäid konsultatsiooni või EVLAB teenusega rahule? Sinu 5★ tagasiside aitab meid väga!",
       review: "Jäta tagasiside",
       voiceNa: "Teie brauser ei toeta häälsisendit.",
@@ -86,8 +85,7 @@
         ["💶 65 € vs 135 €", "В чём разница между экспресс-тестом за 65 € и нагрузочным аудитом за 135 €?"],
       ],
       thinking: "Анализирую...",
-      error: `⚠️ AI-инженер временно недоступен. Позвоните ${CFG.phone}.`,
-      offline: "(ответ без подключения к серверу)",
+      error: `⚠️ Не удалось получить ответ. Повторите вопрос чуть позже или оставьте заявку в окне бронирования — мы свяжемся. Телефон: ${CFG.phone}.`,
       reviewTitle: "Понравилась консультация или работа EVLAB? Будем благодарны за оценку 5★!",
       review: "Оставить отзыв",
       voiceNa: "Ваш браузер не поддерживает голосовой ввод.",
@@ -122,8 +120,7 @@
         ["💶 65 € vs 135 €", "What is the difference between the 65 € Express Test and the 135 € Load Audit?"],
       ],
       thinking: "Analysing...",
-      error: `⚠️ The AI engineer is temporarily unavailable. Call ${CFG.phone}.`,
-      offline: "(offline answer)",
+      error: `⚠️ Could not get an answer right now. Please ask again later or leave a request in the booking window — we will get back to you. Phone: ${CFG.phone}.`,
       reviewTitle: "Found our advice or EVLAB service helpful? Your 5★ review means a lot to us!",
       review: "Leave a review",
       voiceNa: "Voice input is not supported in this browser.",
@@ -147,36 +144,9 @@
   };
 
   // Offline answers, used only if the n8n backend is unreachable.
-  const FAQ = {
-    soh: {
-      et: "SoH (State of Health) näitab, kui palju aku mahutavusest on alles võrreldes uuega. Usaldusväärne SoH saadakse BMS-i andmetest ja koormustestist — mitte armatuurlaua protsendist. EVLAB mõõdab seda kohapeal ja annab PDF-sertifikaadi.",
-      ru: "SoH (State of Health) — сколько ёмкости батареи осталось по сравнению с новой. Надёжный SoH получают из данных BMS и нагрузочного теста, а не по проценту на приборной панели. EVLAB измеряет его на месте и выдаёт PDF-сертификат.",
-      en: "SoH (State of Health) is how much of the battery's capacity remains compared to new. A reliable SoH comes from BMS data plus a load test — not from the dashboard percentage. EVLAB measures it on site and issues a PDF certificate.",
-    },
-    delta: {
-      et: "ΔV on suurima ja väikseima elemendi pinge vahe. Orienteeruvalt: 4–15 mV — tehase tasakaal, 16–30 mV — lubatud tööhälve, üle 50 mV — viitab nõrgale elemendile. Kõige ausam pilt tekib koormuse all, seda kontrollime 135 € koormusauditis.",
-      ru: "ΔV — разница напряжений между самой сильной и самой слабой ячейкой. Ориентиры: 4–15 мВ — заводской баланс, 16–30 мВ — допустимый рабочий разбег, больше 50 мВ — признак слабой ячейки. Честнее всего разбаланс видно под нагрузкой — это проверяем в нагрузочном аудите за 135 €.",
-      en: "ΔV is the voltage gap between the strongest and weakest cell. Rough guide: 4–15 mV — factory balance, 16–30 mV — acceptable working spread, above 50 mV — points to a weak cell. It shows most honestly under load, which we check in the 135 € load audit.",
-    },
-    range: {
-      et: "Reaalne sõiduulatus ≈ kasutatav mahtuvus (sõltub SoH-st) jagatud tegeliku kuluga. Talvel ja kiirteel on kulu oluliselt suurem kui WLTP-normis, seega vähendab ka väike SoH langus ulatust märgatavalt.",
-      ru: "Реальный запас хода ≈ доступная ёмкость (зависит от SoH), делённая на фактический расход. Зимой и на трассе расход заметно выше паспортного WLTP, поэтому даже небольшое падение SoH ощутимо снижает запас хода.",
-      en: "Real range ≈ usable capacity (driven by SoH) divided by actual consumption. In winter and on motorways consumption is well above the WLTP figure, so even a small SoH drop noticeably cuts range.",
-    },
-    price: {
-      et: "65 € ekspresstest: BMS-i andmed, SoH ja elementide pinged ~15 minutiga koos PDF-sertifikaadiga. 135 € koormusaudit: lisaks dünaamiline koormustest, mis paljastab nõrgad elemendid ja peidetud vead. Tuleme kohale Tallinnas ja Harjumaal.",
-      ru: "65 € экспресс-тест: данные BMS, SoH и напряжения ячеек примерно за 15 минут с PDF-сертификатом. 135 € нагрузочный аудит: дополнительно динамический тест под нагрузкой, который выявляет слабые ячейки и скрытые дефекты. Выезжаем по Таллинну и Харьюмаа.",
-      en: "65 € express test: BMS data, SoH and cell voltages in about 15 minutes with a PDF certificate. 135 € load audit: adds a dynamic load test that exposes weak cells and hidden faults. We come to you in Tallinn & Harjumaa.",
-    },
-  };
   const KW = {
-    delta: /(Δ|delta|дельт|разбал|дисбал|ячейк|элемент|cell|imbalanc|balance|rakk|element|tasakaal|pingeerin)/i,
-    soh: /(\bsoh\b|state of health|износ|деград|[её]мкост|здоров|health|degrad|capacity|mahtuv|tervis|kulum)/i,
-    range: /(запас хода|пробег на|\brange\b|sõiduulatus|\bulatus|how far|сколько проед)/i,
-    price: /(\d+\s?€|цен|стоим|тариф|price|cost|hind|maksa)/i,
     book: /(запис|брон|выезд|book|appointment|broneeri|tellida|tule kohale)/i,
   };
-  const topicOf = (t) => ["delta", "soh", "range", "price"].find((k) => KW[k].test(t)) || null;
 
   // ------------------------------------------------------------------ state
   // язык виджета = язык сайта (переключатель в шапке evlab.ee, ключ evlab_lang); без выбора — эстонский
@@ -1213,7 +1183,6 @@
     stopSpeak();                 // новый вопрос останавливает прежнюю озвучку
     busy = true;
     addMsg(text, "user");
-    const topic = topicOf(text);
     if (KW.book.test(text)) setTimeout(() => openSheet(true), 600);
     setMood("scan");
     if (headScene) headScene.boostOn(true);
@@ -1236,10 +1205,11 @@
       return;
     }
     const thinkTimer = setTimeout(() => setMood("think"), 1200);
+    const tStart = performance.now();
 
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), CFG.timeoutMs);
-    let reply = "", data = null;
+    let reply = "", data = null, tHead = 0, tBody = 0;
     try {
       const res = await fetch(CFG.webhook, {
         method: "POST",
@@ -1247,7 +1217,9 @@
         body: JSON.stringify({ message: text, lang, source: "ev-droid", session_id: sessionId, history: chatHistory.slice(-6) }),
         signal: ctrl.signal,
       });
+      tHead = performance.now();
       try { data = await res.json(); } catch (_) { /* non-JSON */ }
+      tBody = performance.now();
       reply = data && typeof data.reply === "string" ? data.reply.trim() : "";
       if (!res.ok || !reply) { console.error("[EV Droid] bad backend response", res.status, data); reply = ""; }
     } catch (err) {
@@ -1259,8 +1231,7 @@
     }
 
     if (!reply) {
-      const faq = topic && FAQ[topic] ? FAQ[topic][lang] : null;
-      reply = faq ? faq + "\n\n" + T[lang].offline + " " + T[lang].error.replace(/^⚠️\s*/, "") : T[lang].error;
+      reply = T[lang].error;   // без заглушек: честно, коротко, с просьбой повторить или написать напрямую
     } else {
       chatHistory.push({ role: "user", content: text }, { role: "assistant", content: reply });
       if (chatHistory.length > 12) chatHistory.splice(0, chatHistory.length - 12);
@@ -1271,6 +1242,7 @@
     // голосовой ввод -> озвучка стартует сразу, не дожидаясь анимации набора; текстовый -> только кнопка динамика
     const auto = fromVoice && CAN_SPEAK ? speak(null, reply) : 0;
     await typeInto(loader, reply);
+    console.info("[EV Droid] timing ms", { headers: Math.round(tHead - tStart), body: Math.round(tBody - tHead), total: Math.round(performance.now() - tStart), served: Boolean(data && data.reply) });
     const row = addActions(loader, reply);
     const sb = row && row.querySelector('[data-act="speak"]');
     if (auto && sb && auto === speakToken && !speakBtn && speakPhase !== "idle") { speakBtn = sb; setSpeakState(sb, speakPhase); }
