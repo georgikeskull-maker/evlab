@@ -37,7 +37,7 @@
   // ------------------------------------------------------------------ i18n
   const T = {
     et: {
-      bubble: "EVA · EVLAB insener",
+      bubble: "EVLAB insener. EVA",
       open: "Ava EVLAB AI-insener", close: "Sulge",
       role: 'EVA-<em class="evd-role-em">Insener</em>',
       placeholder: "Nt: Hyundai Kona 2020, 110 000 km...",
@@ -73,7 +73,7 @@
       bFail: `Ei õnnestunud saata. Palun helista ${CFG.phone}.`,
     },
     ru: {
-      bubble: "ЕВА · EVLAB Инженер",
+      bubble: "EVLAB инженер. EVA",
       open: "Открыть AI-инженера EVLAB", close: "Закрыть",
       role: 'Ева-<em class="evd-role-em">Инженер</em>',
       placeholder: "Напр.: Tesla Model 3 2020, 130 000 км...",
@@ -109,7 +109,7 @@
       bFail: `Не удалось отправить. Пожалуйста, позвоните ${CFG.phone}.`,
     },
     en: {
-      bubble: "EVA · EVLAB Engineer",
+      bubble: "EVLAB engineer. EVA",
       open: "Open EVLAB AI engineer", close: "Close",
       role: 'EVA-<em class="evd-role-em">Engineer</em>',
       placeholder: "E.g.: VW ID.4 2021, 95 000 km...",
