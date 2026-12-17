@@ -232,6 +232,8 @@
         #siteHeader img[src="evlab-emblem-header.png"]{height:2.75rem!important}
         #siteHeader picture{height:1.5rem!important}
         #siteHeader .lang-switch button{padding:5px 7px}
+        #siteHeader .lang-switch{order:1}
+        #siteHeader .evlab-cta{order:2}   /* ландшафт: переключатель языка левее, кнопка заказа правее */
       }
       /* телефон (портрет и ландшафт): свёрнутая плашка текущего языка, по нажатию раскрываются остальные */
       @media (max-width:640px), (max-height:520px) and (orientation:landscape){
@@ -267,10 +269,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-28 flex items-center justify-between gap-3">
             <a href="/" class="flex items-center gap-3 group">
                 <div class="flex items-center gap-3 select-none" aria-label="EVLAB — Battery Health">
-                <img src="evlab-emblem-header.png" width="480" height="487" alt="" class="block h-12 sm:h-24 w-auto flex-shrink-0">
+                <img src="evlab-emblem-header.png" width="480" height="487" alt="" class="block h-[3.6rem] sm:h-24 w-auto flex-shrink-0">
                 <div class="flex flex-col items-stretch sm:items-start">
                     <picture class="block h-7 sm:h-10 w-auto"><source media="(min-width: 640px)" srcset="evlab-wordmark-desktop.png"><img src="evlab-wordmark-header.png" width="1000" height="196" alt="EVLAB" class="block h-full w-auto"></picture>
-                    <div class="sm:w-0 sm:min-w-full"><span class="sm:hidden block whitespace-nowrap font-extrabold text-white text-[11px] leading-none tracking-[0.1em] mt-1" aria-hidden="true">BATTERY HEALTH</span><svg class="hidden sm:block w-full h-auto mt-1" viewBox="0 0 1000 80" aria-hidden="true">
+                    <div class="sm:w-0 sm:min-w-full"><span class="sm:hidden block w-0 min-w-full whitespace-nowrap text-justify [text-align-last:justify] font-extrabold text-white text-[15.5px] leading-none tracking-normal mt-1" aria-hidden="true">BATTERY HEALTH</span><svg class="hidden sm:block w-full h-auto mt-1" viewBox="0 0 1000 80" aria-hidden="true">
                         <text x="0" y="66" textLength="1000" lengthAdjust="spacing" font-size="64" font-weight="800" fill="#ffffff" font-family="inherit" class="sm:text-[56px]">BATTERY HEALTH</text>
                     </svg></div>
                 </div>
