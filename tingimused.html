@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="et">
 <head>
+<script>(function(){var k="evlab_lang",L=["et","ru","en"],l=null;try{l=localStorage.getItem(k);}catch(e){}if(L.indexOf(l)<0){var n=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||""];l="en";for(var i=0;i<n.length;i++){var c=String(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){l=c;break;}}}document.documentElement.lang=l;})();</script>
+<style>html[lang="et"] article[data-lang]:not([data-lang="et"]),html[lang="ru"] article[data-lang]:not([data-lang="ru"]),html[lang="en"] article[data-lang]:not([data-lang="en"]){display:none}</style>
 <!-- Анти-кликджекинг: GitHub Pages не даёт ставить HTTP-заголовки, поэтому: CSP frame-ancestors в meta игнорируется браузерами (оставлено как декларация), реальную защиту даёт скрипт ниже -->
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 <style id="fb-guard">html{display:none!important}</style>
@@ -41,11 +43,6 @@
   h2 { color: var(--head); font-size: 19px; margin: 28px 0 8px; }
   .meta { color:#64748b; font-size: 13px; margin-bottom: 20px; }
   .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
-  .langs { display:flex; gap:8px; margin: 0 0 22px; }
-  .langs button { min-height:44px; min-width:64px; padding:0 16px; border-radius:10px; border:1px solid #334155; background:#111a2e; color:#fff; font:600 14px Inter, system-ui, sans-serif; cursor:pointer; }
-  .langs button:hover { border-color: var(--accent); }
-  .langs button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  .langs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
   [data-lang]:not(.on) { display:none; }
 </style>
     <script type="application/ld+json">
@@ -67,16 +64,10 @@
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="/">← Tagasi avalehele</a>
-
-  <div class="langs" role="group" aria-label="Keel / Язык / Language">
-    <button type="button" data-set="et" aria-pressed="true">ET</button>
-    <button type="button" data-set="ru" aria-pressed="false">RU</button>
-    <button type="button" data-set="en" aria-pressed="false">EN</button>
-  </div>
 
   <!-- ===================== ET ===================== -->
   <article data-lang="et" lang="et" class="on">
+  <a class="back" href="/">← Tagasi avalehele</a>
     <h1>Teenuse osutamise tingimused ja vastutuse piirang</h1>
     <div class="meta">GVKFORGE OÜ / EVLAB · Kehtib alates 18.11.2026</div>
 
@@ -95,6 +86,7 @@
 
   <!-- ===================== RU ===================== -->
   <article data-lang="ru" lang="ru">
+  <a class="back" href="/">← На главную</a>
     <h1>Условия оказания услуг и ограничение ответственности</h1>
     <div class="meta">GVKFORGE OÜ / EVLAB · Действуют с 18.11.2026</div>
 
@@ -102,7 +94,7 @@
     <p>EVLAB выполняет неинвазивную диагностику высоковольтной батареи (HV) электромобилей и гибридов через штатный диагностический разъём (OBD-II) и выдаёт клиенту цифровой PDF-отчёт с QR-кодом проверки подлинности. Отчёт отражает данные блоков управления (BMS) на момент проведения замера. Для автомобилей, не оснащённых стандартным разъёмом OBD-II (включая Tesla), подключение выполняется к штатному диагностическому CAN-интерфейсу производителя через сертифицированный Y-переходник с временным снятием декоративной накладки без повреждения штатной проводки.</p>
 
     <h2>2. Оплата, отмена выезда и ограничение права на возврат</h2>
-    <p>Оплата услуги производится согласно действующему прейскуранту по счёту или на месте. Согласно § 53 ч. 4 п. 1 Обязательственно-правового закона Эстонии (VÕS), 14-дневное право на отказ не применяется после того, как услуга оказана в полном объёме и отчёт передан клиенту. При отмене выезда менее чем за 2 часа до согласованного времени GVKFORGE OÜ вправе потребовать компенсацию выездного сбора.</p>
+    <p>Оплата производится по действующему прайс-листу: по счёту или на месте. Согласно § 53 ч. 4 п. 1 Обязательственно-правового закона Эстонии (VÕS), 14-дневное право на отказ не применяется после того, как услуга оказана в полном объёме и отчёт передан клиенту. При отмене выезда менее чем за 2 часа до согласованного времени GVKFORGE OÜ вправе удержать плату за выезд.</p>
 
     <h2>3. Ограничение ответственности и предпокупочная проверка</h2>
     <p>GVKFORGE OÜ не несёт ответственности за скрытые технические неисправности автомобиля, проявившиеся в ходе штатного тестирования. Отчёт EVLAB не является гарантией будущей надёжности автомобиля, дальнейшей деградации батареи или исправности иных узлов. Решение о покупке автомобиля клиент принимает самостоятельно; GVKFORGE OÜ не отвечает за претензии, вытекающие из сделки купли-продажи.</p>
@@ -113,6 +105,7 @@
 
   <!-- ===================== EN ===================== -->
   <article data-lang="en" lang="en">
+  <a class="back" href="/">← Back to home</a>
     <h1>Terms of Service and Limitation of Liability</h1>
     <div class="meta">GVKFORGE OÜ / EVLAB · Effective from 18.11.2026 · Courtesy translation; the Estonian version prevails.</div>
 
@@ -133,20 +126,12 @@
 <script>
 (function () {
   var langs = ['et', 'ru', 'en'];
-  function set(l) {
-    if (langs.indexOf(l) < 0) l = 'et';
-    document.documentElement.lang = l;
-    langs.forEach(function (x) {
-      document.querySelectorAll('article[data-lang="' + x + '"]').forEach(function (a) { a.classList.toggle('on', x === l); });
-    });
-    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'); });
-    var titles = { et: 'Teenuse osutamise tingimused ja vastutuse piirang | EVLAB', ru: 'Условия оказания услуг и ограничение ответственности | EVLAB', en: 'Terms of Service and Limitation of Liability | EVLAB' };
-    document.title = titles[l];
-  }
-  document.querySelectorAll('.langs button').forEach(function (b) {
-    b.addEventListener('click', function () { set(b.dataset.set); history.replaceState(null, '', b.dataset.set === 'et' ? location.pathname : '#' + b.dataset.set); });
+  var titles = { et: 'Teenuse osutamise tingimused ja vastutuse piirang | EVLAB', ru: 'Условия оказания услуг и ограничение ответственности | EVLAB', en: 'Terms of Service and Limitation of Liability | EVLAB' };
+  var l = document.documentElement.lang; if (langs.indexOf(l) < 0) l = 'en';
+  langs.forEach(function (x) {
+    document.querySelectorAll('article[data-lang="' + x + '"]').forEach(function (a) { a.classList.toggle('on', x === l); });
   });
-  set(location.hash.replace('#', ''));
+  document.title = titles[l];
 })();
 </script>
 </body>

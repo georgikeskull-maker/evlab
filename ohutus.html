@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="et">
 <head>
+<script>(function(){var k="evlab_lang",L=["et","ru","en"],l=null;try{l=localStorage.getItem(k);}catch(e){}if(L.indexOf(l)<0){var n=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||""];l="en";for(var i=0;i<n.length;i++){var c=String(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){l=c;break;}}}document.documentElement.lang=l;})();</script>
+<style>html[lang="et"] article[data-lang]:not([data-lang="et"]),html[lang="ru"] article[data-lang]:not([data-lang="ru"]),html[lang="en"] article[data-lang]:not([data-lang="en"]){display:none}</style>
 <!-- Анти-кликджекинг: GitHub Pages не даёт ставить HTTP-заголовки, поэтому: CSP frame-ancestors в meta игнорируется браузерами (оставлено как декларация), реальную защиту даёт скрипт ниже -->
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 <style id="fb-guard">html{display:none!important}</style>
@@ -41,11 +43,6 @@
   h2 { color: var(--head); font-size: 19px; margin: 28px 0 8px; }
   .meta { color:#64748b; font-size: 13px; margin-bottom: 20px; }
   .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
-  .langs { display:flex; gap:8px; margin: 0 0 22px; }
-  .langs button { min-height:44px; min-width:64px; padding:0 16px; border-radius:10px; border:1px solid #334155; background:#111a2e; color:#fff; font:600 14px Inter, system-ui, sans-serif; cursor:pointer; }
-  .langs button:hover { border-color: var(--accent); }
-  .langs button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  .langs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
   [data-lang]:not(.on) { display:none; }
   ul { margin: 0; padding-left: 22px; }
   li { margin: 6px 0; }
@@ -69,15 +66,9 @@
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="/">← Tagasi avalehele</a>
-
-  <div class="langs" role="group" aria-label="Keel / Язык / Language">
-    <button type="button" data-set="et" aria-pressed="true">ET</button>
-    <button type="button" data-set="ru" aria-pressed="false">RU</button>
-    <button type="button" data-set="en" aria-pressed="false">EN</button>
-  </div>
 
   <article data-lang="et" lang="et" class="on">
+  <a class="back" href="/">← Tagasi avalehele</a>
     <h1>Ohutusreeglid ja juriidiline protokoll</h1>
     <div class="meta">GVKFORGE OÜ / EVLAB · Kehtib alates 15.12.2026</div>
 
@@ -112,25 +103,26 @@
   </article>
 
   <article data-lang="ru" lang="ru">
+  <a class="back" href="/">← На главную</a>
     <h1>Правила безопасности и юридический протокол диагностики</h1>
     <div class="meta">GVKFORGE OÜ / EVLAB · Действует с 15.12.2026</div>
 
     <h2>1. Предварительный осмотр, фотофиксация и согласие клиента</h2>
-    <p>До начала диагностики клиент предоставляет электронное подтверждение согласия, удостоверяющее, что он ознакомлен с порядком проведения теста и требованиями безопасности. Специалист EVLAB выполняет фотофиксацию внешнего состояния автомобиля и первичное считывание кодов неисправностей (DTC) до начала нагрузочного теста. Все работы проводятся, как правило, через штатный низковольтный разъём (OBD-II) в режиме чтения (Read-Only) без вскрытия высоковольтных узлов и без изменения заводского ПО. Для автомобилей, не оснащённых стандартным разъёмом OBD-II (включая Tesla), подключение выполняется к штатному диагностическому CAN-интерфейсу производителя через сертифицированный Y-переходник с временным снятием декоративной накладки без повреждения штатной проводки. Диагностика проводится в режиме чтения данных BMS (Read-Only); стирание кодов неисправностей (DTC) выполняется только по запросу и с согласия владельца автомобиля и фиксируется в отчёте.</p>
+    <p>До начала диагностики клиент предоставляет электронное подтверждение согласия, удостоверяющее, что он ознакомлен с порядком проведения теста и требованиями безопасности. Специалист EVLAB выполняет фотофиксацию внешнего состояния автомобиля и первичное считывание кодов неисправностей (DTC) до начала нагрузочного теста. Работы выполняются, как правило, через штатный низковольтный разъём OBD-II в режиме только чтения (Read-Only): высоковольтные узлы не вскрываются, заводское ПО не меняется. Для автомобилей, не оснащённых стандартным разъёмом OBD-II (включая Tesla), подключение выполняется к штатному диагностическому CAN-интерфейсу производителя через сертифицированный Y-переходник с временным снятием декоративной накладки без повреждения штатной проводки. Диагностика проводится в режиме чтения данных BMS (Read-Only); стирание кодов неисправностей (DTC) выполняется только по запросу и с согласия владельца автомобиля и фиксируется в отчёте.</p>
 
     <h2>2. Высоковольтная безопасность (HV) и рабочая зона</h2>
     <ul>
       <li>Во время замеров автомобиль должен стоять на ровной площадке на стояночном тормозе (P / EPB); посторонним лицам запрещено вмешиваться в подключение оборудования.</li>
-      <li>Включение режима READY и выключение зажигания выполняет владелец или его представитель; запрещается самовольно отключать адаптеры или подключать зарядку во время теста.</li>
+      <li>Режим READY включает и выключает владелец или его представитель. Самовольно отключать адаптеры или подключать зарядное устройство во время теста запрещено.</li>
       <li>Если автомобиль попадал в ДТП, имеет повреждения корпуса батареи, утечки охлаждающей жидкости или ошибки изоляции (Isolation Fault), заказчик обязан сообщить об этом заранее. При угрозе безопасности или гололёде специалист вправе отменить дорожный тест.</li>
     </ul>
 
     <h2>3. Динамический тест (тест-драйв) и страховая ответственность</h2>
-    <p>Во время динамического нагрузочного теста автомобилем, как правило, управляет сам владелец или представитель продавца, а специалист EVLAB находится на пассажирском сиденье и записывает логи телеметрии. Водитель обязан строго соблюдать ПДД и гарантирует исправность шин, тормозов и рулевого управления, а также наличие действующего обязательного дорожного страхования (liikluskindlustus). В исключительных случаях по согласованию с клиентом за руль может сесть специалист EVLAB, при этом страховое покрытие и франшиза (omavastutus) остаются на стороне владельца автомобиля.</p>
+    <p>При динамическом нагрузочном тесте за рулём, как правило, сам владелец или представитель продавца, а специалист EVLAB сидит на пассажирском месте и записывает логи телеметрии. Водитель обязан строго соблюдать ПДД и гарантирует исправность шин, тормозов и рулевого управления, а также наличие действующего обязательного дорожного страхования (liikluskindlustus). Только в исключительных случаях и по согласованию с клиентом за руль может сесть специалист EVLAB; страховое покрытие и франшиза (omavastutus) при этом остаются на владельце автомобиля.</p>
 
     <h2>4. Предпокупочная оценка, отказ от возврата (VÕS) и защита данных (GDPR)</h2>
     <ul>
-      <li>Отчёт EVLAB фиксирует состояние батареи на момент замера и не является гарантией на будущую эксплуатацию автомобиля или исправность других узлов; решение о покупке клиент принимает самостоятельно.</li>
+      <li>Отчёт EVLAB фиксирует состояние батареи на момент замера. Он не гарантирует дальнейшую эксплуатацию автомобиля и исправность других узлов; решение о покупке клиент принимает самостоятельно.</li>
       <li>Согласно § 53 ч. 4 п. 1 Обязательственно-правового закона Эстонии (VÕS), 14-дневное право на отказ не применяется после полного оказания услуги на месте и выдачи отчёта.</li>
       <li>Фотографии осмотра, VIN-код и логи замеров обрабатываются исключительно для формирования отчёта, проверки подлинности по QR-коду и защиты прав сторон в соответствии с GDPR.</li>
     </ul>
@@ -139,13 +131,14 @@
     <ul>
       <li><strong>SOH:</strong> Оценка основана на данных системы управления батареей (BMS). Диагностический сканер не гарантирует SOH и физическое состояние аккумулятора.</li>
       <li><strong>Напряжения:</strong> Напряжение пакета сравнивается с суммой напряжений элементов. Небольшое расхождение нормально; большее отмечается в протоколе.</li>
-      <li><strong>Данные:</strong> Энергия и пробег могут отсутствовать в отчёте. Номинальная энергия берётся из данных модели.</li>
+      <li><strong>Данные:</strong> Энергия (кВт·ч) и пробег могут не попасть в отчёт. Номинальная ёмкость берётся из данных модели.</li>
       <li><strong>Коды ошибок:</strong> Коды ошибок считываются до и после очистки; удаление исторических кодов выполняется только с согласия владельца (заказчика) автомобиля и отмечается в протоколе.</li>
-      <li><strong>Нормативная ссылка:</strong> Предельные значения UN GTR No. 22 и Euro 7 используются как технический ориентир; протокол не является одобрением типа производителя и не официальным сертификатом типа.</li>
+      <li><strong>Нормативная ссылка:</strong> Предельные значения UN GTR No. 22 и Euro 7 используются как технический ориентир; протокол не является официальным одобрением типа и не заменяет одобрение производителя.</li>
     </ul>
   </article>
 
   <article data-lang="en" lang="en">
+  <a class="back" href="/">← Back to home</a>
     <h1>Safety Rules and Legal Protocol</h1>
     <div class="meta">GVKFORGE OÜ / EVLAB · Effective from 15.12.2026</div>
 
@@ -173,7 +166,7 @@
     <ul>
       <li><strong>SOH:</strong> The estimate is based on Battery Management System (BMS) data. The diagnostic scanner does not guarantee the SOH or the physical condition of the battery.</li>
       <li><strong>Voltages:</strong> Pack voltage is compared with the sum of cell voltages. A small difference is normal; a larger one is noted in the report.</li>
-      <li><strong>Data:</strong> Energy and mileage may be missing from the report. Nominal energy is taken from the model data.</li>
+      <li><strong>Data:</strong> Energy (kWh) and mileage may be absent from the report. Nominal capacity is taken from the model data.</li>
       <li><strong>Fault codes:</strong> Fault codes are read before and after clearing; historical codes are cleared only with the consent of the vehicle owner (client) and recorded in the report.</li>
       <li><strong>Reference:</strong> UN GTR No. 22 and Euro 7 limits are used as a technical reference only; this report is not the manufacturer's homologation or an official type approval.</li>
     </ul>
@@ -183,20 +176,12 @@
 <script>
 (function () {
   var langs = ['et', 'ru', 'en'];
-  function set(l) {
-    if (langs.indexOf(l) < 0) l = 'et';
-    document.documentElement.lang = l;
-    langs.forEach(function (x) {
-      document.querySelectorAll('article[data-lang="' + x + '"]').forEach(function (a) { a.classList.toggle('on', x === l); });
-    });
-    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'); });
-    var titles = { et: 'Ohutusreeglid ja juriidiline protokoll | EVLAB', ru: 'Правила безопасности и юридический протокол | EVLAB', en: 'Safety Rules and Legal Protocol | EVLAB' };
-    document.title = titles[l];
-  }
-  document.querySelectorAll('.langs button').forEach(function (b) {
-    b.addEventListener('click', function () { set(b.dataset.set); history.replaceState(null, '', b.dataset.set === 'et' ? location.pathname : '#' + b.dataset.set); });
+  var titles = { et: 'Ohutusreeglid ja juriidiline protokoll | EVLAB', ru: 'Правила безопасности и юридический протокол | EVLAB', en: 'Safety Rules and Legal Protocol | EVLAB' };
+  var l = document.documentElement.lang; if (langs.indexOf(l) < 0) l = 'en';
+  langs.forEach(function (x) {
+    document.querySelectorAll('article[data-lang="' + x + '"]').forEach(function (a) { a.classList.toggle('on', x === l); });
   });
-  set(location.hash.replace('#', ''));
+  document.title = titles[l];
 })();
 </script>
 </body>

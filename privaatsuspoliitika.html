@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="et">
 <head>
+<script>(function(){var k="evlab_lang",L=["et","ru","en"],l=null;try{l=localStorage.getItem(k);}catch(e){}if(L.indexOf(l)<0){var n=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||""];l="en";for(var i=0;i<n.length;i++){var c=String(n[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){l=c;break;}}}document.documentElement.lang=l;})();</script>
+<style>html[lang="et"] article[data-lang]:not([data-lang="et"]),html[lang="ru"] article[data-lang]:not([data-lang="ru"]),html[lang="en"] article[data-lang]:not([data-lang="en"]){display:none}</style>
 <!-- Анти-кликджекинг: GitHub Pages не даёт ставить HTTP-заголовки, поэтому: CSP frame-ancestors в meta игнорируется браузерами (оставлено как декларация), реальную защиту даёт скрипт ниже -->
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 <style id="fb-guard">html{display:none!important}</style>
@@ -47,11 +49,6 @@
   th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color:#94a3b8; font-weight:600; }
   .tablewrap { overflow-x:auto; }
-  .langs { display:flex; gap:8px; margin: 0 0 22px; }
-  .langs button { min-height:44px; min-width:64px; padding:0 16px; border-radius:10px; border:1px solid #334155; background:#111a2e; color:#fff; font:600 14px Inter, system-ui, sans-serif; cursor:pointer; }
-  .langs button:hover { border-color: var(--accent); }
-  .langs button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  .langs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
   [data-lang]:not(.on) { display:none; }
   @media (max-width: 640px) {
     thead { display:none; }
@@ -64,11 +61,6 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="langs" role="group" aria-label="Keel / Язык / Language">
-    <button type="button" data-set="et" aria-pressed="true">ET</button>
-    <button type="button" data-set="ru" aria-pressed="false">RU</button>
-    <button type="button" data-set="en" aria-pressed="false">EN</button>
-  </div>
 
 <!-- ============================== ET ============================== -->
 <article data-lang="et" lang="et" class="on">
@@ -315,19 +307,11 @@
 (function () {
   var langs = ['et', 'ru', 'en'];
   var titles = { et: 'Privaatsuspoliitika | EVLAB', ru: 'Политика конфиденциальности | EVLAB', en: 'Privacy Policy | EVLAB' };
-  function set(l) {
-    if (langs.indexOf(l) < 0) l = 'et';
-    document.documentElement.lang = l;
-    langs.forEach(function (x) {
-      document.querySelectorAll('article[data-lang="' + x + '"]').forEach(function (a) { a.classList.toggle('on', x === l); });
-    });
-    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'); });
-    document.title = titles[l];
-  }
-  document.querySelectorAll('.langs button').forEach(function (b) {
-    b.addEventListener('click', function () { set(b.dataset.set); history.replaceState(null, '', b.dataset.set === 'et' ? location.pathname : '#' + b.dataset.set); });
+  var l = document.documentElement.lang; if (langs.indexOf(l) < 0) l = 'en';
+  langs.forEach(function (x) {
+    document.querySelectorAll('article[data-lang="' + x + '"]').forEach(function (a) { a.classList.toggle('on', x === l); });
   });
-  set(location.hash.replace('#', ''));
+  document.title = titles[l];
 })();
 </script>
 </body>
