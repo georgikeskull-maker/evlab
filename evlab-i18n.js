@@ -149,7 +149,7 @@
 "Dünaamiline koormustest (135 €)": "Dynamic load test (€135)",
 "DÜNAAMILINE KOORMUSTEST": "DYNAMIC LOAD TEST",
 "DÜNAAMILINE": "DYNAMIC",
-"MÄÄRAMATA": "UNDETERMINED",
+"MÄÄRAMATA": "NOT SPECIFIED",
 "NÄIDIS / DEMO · TESTANDMED": "SAMPLE / DEMO · TEST DATA",
 "REGISTRIS KONTROLLITUD · HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA": "CHECKED IN REGISTER · WARNING: TEST DONE ON SITE, NOT DRIVEN",
 "📄 Laadi alla PDF-sertifikaat": "📄 Download PDF certificate",
@@ -204,7 +204,22 @@
 "Sertifikaadi digiallkiri ei kattu või QR-koodi andmeid on muudetud. Antud telemeetriat ei saa lugeda usaldusväärseks.": "The certificate digital signature does not match, or the QR code data has been altered. This telemetry cannot be considered reliable.",
 "Päringule {q} ei leitud EVLAB sertifikaatide registrist vastet. Kontrolli sertifikaadi numbrit või võta meiega ühendust.": "No match for {q} was found in the EVLAB certificate register. Check the certificate number or contact us.",
 "TESTANDMED": "TEST DATA",
-"Sertifikaat:": "Certificate:"
+"Sertifikaat:": "Certificate:",
+"VIN-kood": "VIN",
+"Elementide ΔV": "Cell ΔV",
+"Mahtuvus": "Capacity",
+"Pakk": "Pack",
+"Paki pinge": "Pack voltage",
+"Temperatuur": "Temperature",
+"Min": "Min",
+"Max": "Max",
+"Keskmine": "Average",
+"Vahe": "Spread",
+"Eksperthinnang:": "Expert assessment:",
+"REGISTRIS KONTROLLITUD": "VERIFIED IN REGISTRY",
+"HEAS SEISUKORRAS": "IN GOOD CONDITION",
+"HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA": "WARNING: TEST DONE STATIONARY, NO DRIVING",
+"Elementide ja temperatuuride näitajad selles protokollis puuduvad.": "No cell or temperature data are included in this report."
 },
 "ru": {
 "EVLAB | Elektriautode veojõuakude sõltumatu audit kohalesõiduga": "EVLAB | Независимый аудит тяговых батарей электромобилей с выездом",
@@ -349,7 +364,7 @@
 "Dünaamiline koormustest (135 €)": "Динамический нагрузочный тест (135 €)",
 "DÜNAAMILINE KOORMUSTEST": "ДИНАМИЧЕСКИЙ НАГРУЗОЧНЫЙ ТЕСТ",
 "DÜNAAMILINE": "ДИНАМИЧЕСКИЙ",
-"MÄÄRAMATA": "НЕ ОПРЕДЕЛЕНО",
+"MÄÄRAMATA": "НЕ УКАЗАН",
 "NÄIDIS / DEMO · TESTANDMED": "ОБРАЗЕЦ / ДЕМО · ТЕСТОВЫЕ ДАННЫЕ",
 "REGISTRIS KONTROLLITUD · HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA": "ПРОВЕРЕНО В РЕЕСТРЕ · ВНИМАНИЕ: ТЕСТ НА МЕСТЕ, БЕЗ ПОЕЗДКИ",
 "📄 Laadi alla PDF-sertifikaat": "📄 Скачать PDF-сертификат",
@@ -404,7 +419,22 @@
 "Sertifikaadi digiallkiri ei kattu või QR-koodi andmeid on muudetud. Antud telemeetriat ei saa lugeda usaldusväärseks.": "Цифровая подпись сертификата не совпадает или данные QR-кода изменены. Эту телеметрию нельзя считать достоверной.",
 "Päringule {q} ei leitud EVLAB sertifikaatide registrist vastet. Kontrolli sertifikaadi numbrit või võta meiega ühendust.": "По запросу {q} в реестре сертификатов EVLAB совпадений не найдено. Проверьте номер сертификата или свяжитесь с нами.",
 "TESTANDMED": "ТЕСТОВЫЕ ДАННЫЕ",
-"Sertifikaat:": "Сертификат:"
+"Sertifikaat:": "Сертификат:",
+"VIN-kood": "VIN",
+"Elementide ΔV": "Разброс ΔV по элементам",
+"Mahtuvus": "Ёмкость",
+"Pakk": "Тяговый пакет",
+"Paki pinge": "Напряжение пакета",
+"Temperatuur": "Температура",
+"Min": "Мин.",
+"Max": "Макс.",
+"Keskmine": "Среднее",
+"Vahe": "Разброс",
+"Eksperthinnang:": "Экспертная оценка:",
+"REGISTRIS KONTROLLITUD": "ПРОВЕРЕНО В РЕЕСТРЕ",
+"HEAS SEISUKORRAS": "В ХОРОШЕМ СОСТОЯНИИ",
+"HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA": "ВНИМАНИЕ: ТЕСТ ПРОВЕДЁН НА МЕСТЕ, БЕЗ ДВИЖЕНИЯ",
+"Elementide ja temperatuuride näitajad selles protokollis puuduvad.": "В этом протоколе нет данных по элементам и температуре."
 }
 };
   var META = {
@@ -435,11 +465,48 @@
   var origText = new WeakMap(), lastText = new WeakMap(), origAttr = new WeakMap();
 
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  // строки с числами и переменными (словарь по ним не сработает): шаблоны по эстонскому тексту
+  function plural(n, f) { var a = Math.abs(+n) % 10, b = Math.abs(+n) % 100; return (a === 1 && b !== 11) ? f[0] : ((a >= 2 && a <= 4 && (b < 12 || b > 14)) ? f[1] : f[2]); }
+  var DEV_STATUS = { HEA: ['GOOD', 'ХОРОШО'], KESKMINE: ['AVERAGE', 'СРЕДНЕ'], HALB: ['POOR', 'ПЛОХО'] };
+  var PAT = [
+    { re: /^(\d+) andurit$/, en: function (m) { return m[1] + ' sensors'; },
+      ru: function (m) { return m[1] + ' ' + plural(m[1], ['датчик', 'датчика', 'датчиков']); } },
+    { re: /^Temperatuurid · (\d+) andurit$/, en: function (m) { return 'Temperatures · ' + m[1] + ' sensors'; },
+      ru: function (m) { return 'Температуры · ' + m[1] + ' ' + plural(m[1], ['датчик', 'датчика', 'датчиков']); } },
+    { re: /^Elemendid 1–(\d+) · pinge$/, en: function (m) { return 'Cells 1–' + m[1] + ' · voltage'; },
+      ru: function (m) { return 'Элементы 1–' + m[1] + ' · напряжение'; } },
+    { re: /^Keskmine ([\d.,]+) V · vahe max − min (\d+) mV$/,
+      en: function (m) { return 'Average ' + m[1].replace(',', '.') + ' V · max − min spread ' + m[2] + ' mV'; },
+      ru: function (m) { return 'Среднее ' + m[1].replace('.', ',') + ' В · разброс max − min ' + m[2] + ' мВ'; } },
+    { re: /^Nõrgim: (#\d+) · ([\d.,]+) V$/,
+      en: function (m) { return 'Weakest: ' + m[1] + ' · ' + m[2].replace(',', '.') + ' V'; },
+      ru: function (m) { return 'Слабейший: ' + m[1] + ' · ' + m[2].replace('.', ',') + ' В'; } },
+    { re: /^SOH × ([\d.,]+) kWh nominaal$/, en: function (m) { return 'SOH × ' + m[1] + ' kWh nominal'; },
+      ru: function (m) { return 'SOH × ' + m[1] + ' кВт·ч номинальная'; } },
+    { re: /^(\d[\d\s]*) km$/, en: function (m) { return m[1] + ' km'; },
+      ru: function (m) { return m[1] + ' км'; } },
+    { re: /^Battery Score (\d+) \/ 100 · (\w+)$/,
+      en: function (m) { return 'Battery Score ' + m[1] + ' / 100 · ' + ((DEV_STATUS[m[2]] || [m[2]])[0]); },
+      ru: function (m) { return 'Оценка батареи ' + m[1] + ' / 100 · ' + ((DEV_STATUS[m[2]] || [0, m[2]])[1]); } },
+    { re: /^([\d.,]+) mV$/, en: function (m) { return m[1] + ' mV'; }, ru: function (m) { return m[1].replace('.', ',') + ' мВ'; } },
+    { re: /^([\d.,]+) kWh$/, en: function (m) { return m[1] + ' kWh'; }, ru: function (m) { return m[1].replace('.', ',') + ' кВт·ч'; } },
+    { re: /^([\d.,]+) V$/, en: function (m) { return m[1] + ' V'; }, ru: function (m) { return m[1].replace('.', ',') + ' В'; } },
+    { re: /^(\d+) = ([\d.,]+) V$/, en: function (m) { return m[1] + ' = ' + m[2].replace(',', '.') + ' V'; }, ru: function (m) { return m[1] + ' = ' + m[2].replace('.', ',') + ' В'; } },
+    { re: /^Sertifikaat Kinnitatud · ✓ (.+)$/, en: function (m) { return 'Certificate verified · ✓ ' + m[1]; },
+      ru: function (m) { return 'Сертификат подтверждён · ✓ ' + m[1]; } }
+  ];
   function translate(src, lang) {
     if (lang === 'et') return src;
     var m = src.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    var core = norm(m[2]);
     var d = DICT[lang] || {};
-    var t = d[norm(m[2])];
+    var t = d[core];
+    if (t === undefined) {                                      // сначала словарь, затем шаблоны с числами
+      for (var i = 0; i < PAT.length && t === undefined; i++) {
+        var mm = PAT[i].re.exec(core);
+        if (mm && PAT[i][lang]) t = PAT[i][lang](mm);
+      }
+    }
     return t === undefined ? src : m[1] + t + m[3];           // нет перевода — остаётся эстонский
   }
   function skipped(node) { var el = node.nodeType === 1 ? node : node.parentElement; return !el || !!el.closest(SKIP); }
