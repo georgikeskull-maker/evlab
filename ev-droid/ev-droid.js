@@ -179,13 +179,10 @@
   const topicOf = (t) => ["delta", "soh", "range", "price"].find((k) => KW[k].test(t)) || null;
 
   // ------------------------------------------------------------------ state
+  // язык виджета = язык сайта (переключатель в шапке evlab.ee, ключ evlab_lang); без выбора — эстонский
   const pickLang = () => {
-    const saved = store.get("evd_lang");
-    if (saved && T[saved]) return saved;
-    const nav = (navigator.language || "").toLowerCase();
-    if (nav.startsWith("ru")) return "ru";
-    if (nav.startsWith("en")) return "en";
-    return "et";
+    const site = (document.documentElement.lang || "").slice(0, 2).toLowerCase();
+    return T[site] ? site : "et";
   };
   let lang = pickLang();
   let isOpen = false, built = false, busy = false, recognition = null, moodTimer = 0;
@@ -749,6 +746,10 @@
     lang = l;
     store.set("evd_lang", l);
     applyLauncherText();
+    if (!panel) {                      // виджет ещё не построен — текст доберётся при сборке
+      if (window.evlabSetLang) window.evlabSetLang(l);
+      return;
+    }
     renderTexts();
     const wm = addWelcome();
     if (l === "et") { loadEtManifest(); preloadWelcome("et"); }
@@ -759,7 +760,9 @@
       primeAudio();
       speak(wm.querySelector('[data-act="speak"]'), wm._text);
     }
+    if (window.evlabSetLang) window.evlabSetLang(l);              // виджет → переключатель сайта (без рекурсии: язык уже установлен)
   }
+  window.evdSetLang = setLang;                                   // переключатель сайта → виджет
 
   // ------------------------------------------------------------------ open / close
   function toggle(open) {

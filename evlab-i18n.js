@@ -1,0 +1,503 @@
+/* EVLAB — переключатель языка главной страницы (ET по умолчанию, EN, RU).
+   Ключ словаря — эстонский текст из разметки. Разметка не меняется: переводятся текстовые узлы,
+   атрибуты placeholder / alt / aria-label / title, <title> и meta. Виджет EVA (ev-droid) — со своим словарём,
+   он синхронизируется через window.evdSetLang / window.evlabSetLang. Выбор хранится в localStorage (evlab_lang). */
+(function () {
+  'use strict';
+  var STORE = 'evlab_lang', LANGS = ['et', 'en', 'ru'];
+  var DICT = {
+"en": {
+"EVLAB | Elektriautode veojõuakude sõltumatu audit kohalesõiduga": "EVLAB | Independent EV battery audit on site",
+"EVLAB — elektriautode aku diagnostika ja SoH sertifikaat, Tallinn ja Harjumaa": "EVLAB — EV battery diagnostics and SoH certificate, Tallinn and Harju County",
+"Kontrolli kasutatud elektriauto või hübriidi akut enne ostu. Täpne SoH raport ja QR-kinnitusega PDF-sertifikaat kohapeal.": "Check the battery of a used electric or hybrid car before you buy. An accurate SoH report and a PDF certificate with QR verification on site.",
+"Sõltumatu EV akudiagnostika kohalesõiduga | Tallinn & Harjumaa": "Independent EV battery diagnostics on site | Tallinn & Harju County",
+"Sõltumatu EV akudiagnostika kohalesõiduga | Tallinn &amp; Harjumaa": "Independent EV battery diagnostics on site | Tallinn & Harju County",
+"Sõltumatu elektriautode kõrgepingeaku diagnostika ja ostueelne audit kohalesõiduga Tallinnas ja Harjumaal. Aku hinnang normiviidete UN GTR No. 22 / Euro 7 kontekstis.": "Independent high-voltage battery diagnostics and pre-purchase audit on site in Tallinn and Harju County. Battery assessment in the context of UN GTR No. 22 / Euro 7 reference limits.",
+"Sõltumatu elektriautode kõrgepingeaku diagnostika ja ostueelne audit kohalesõiduga Tallinnas ja Harjumaal. SoH sertifikaat kohapeal ligikaudu 15 minutiga.": "Independent high-voltage battery diagnostics and pre-purchase audit on site in Tallinn and Harju County. SoH certificate on site in about 15 minutes.",
+"Elektriautode veojõuakude": "EV traction batteries",
+"sõltumatu audit": "independent audit",
+"kohalesõiduga": "on site",
+"· Audit Tallinnas ja Harjumaal": "· Audit in Tallinn and Harju County",
+"EVLAB": "EVLAB",
+"BATTERY HEALTH": "BATTERY HEALTH",
+"EVLAB — Battery Health": "EVLAB — Battery Health",
+"GVKFORGE OÜ": "GVKFORGE OÜ",
+"EV": "EV",
+"LAB": "LAB",
+"Mobiilne EV akudiagnostika": "Mobile EV battery diagnostics",
+"Teenused": "Services",
+"Hinnad": "Pricing",
+"Sertifikaadi kontroll": "Certificate check",
+"Eelised": "Benefits",
+"Kontakt": "Contact",
+"Telli diagnostika": "Book diagnostics",
+"Telli aku diagnostika": "Book battery diagnostics",
+"Euroopa Liidu akuhalduse standard:": "EU battery health standard:",
+"Normiviide: UN GTR No. 22 / Euro 7": "Reference: UN GTR No. 22 / Euro 7",
+"Normiviide": "Reference",
+"Normiviide (orientiir)": "Reference (guideline)",
+"UN GTR 22 (viide)": "UN GTR 22 (reference)",
+"UN GTR No. 22 / Euro 7 tehniline võrdlusorientiir": "UN GTR No. 22 / Euro 7 technical reference",
+"Täielik kõrgepingeaku telemeetria:": "Full high-voltage battery telemetry:",
+"SoH jääkmahtuvus": "SoH remaining capacity",
+", elementide tasakaal koormuse all, dünaamiline": ", cell balance under load, dynamic",
+"SAG-test täisgaasil": "SAG test at full throttle",
+"ning digitaalne PDF-akt": "and a digital PDF report",
+"Auto24 kuulutusele ja liisingule": "for Auto24 listings and leasing",
+"Täpne riistvara": "Precise hardware",
+"Iga elemendi pinge": "Voltage of every cell",
+"Otsene BMS telemeetria": "Direct BMS telemetry",
+"Kiirus": "Speed",
+"Raport ligikaudu 15 min": "Report in about 15 min",
+"PDF kohe e-mailile ja QR": "PDF straight to e-mail, plus QR",
+"Sõltumatus": "Independence",
+"Erapooletu hinnang": "Impartial assessment",
+"Ei tegele automüügiga": "We do not sell cars",
+"Sertifikaatide register": "Certificate register",
+"Sertifikaadi digitaalne verifitseerimine": "Digital certificate verification",
+"Sisesta sertifikaadi number käsitsi või skaneeri PDF-dokumendil olev turvaline QR-kood.": "Enter the certificate number manually or scan the secure QR code on the PDF.",
+"Kontrolli sertifikaati": "Check certificate",
+"Sertifikaat": "Certificate",
+"nt EV-20261029-153221": "e.g. EV-20261029-153221",
+"Läbipaistev diagnostika ilma varjatud tasudeta": "Transparent diagnostics, no hidden fees",
+"Tuleme kokkulepitud ajaks kohale auto asukohta Tallinnas ja Harjumaal. Tulemused ja raport väljastatakse kohapeal.": "We come to the car's location in Tallinn and Harju County at the agreed time. Results and the report are issued on site.",
+"Puhkeolekus": "At rest",
+"Staatiline Ekspresstest": "Static express test",
+"Kiire ostueelne kontroll seisval autol BMS-i andmete põhjal. Koormustesti ei sisalda.": "A quick pre-purchase check on a parked car based on BMS data. No load test included.",
+"/ sõiduk": "/ vehicle",
+"Ajakulu: 10–15 minutit kohapeal": "Time: 10–15 minutes on site",
+"Elementide pingevahe ΔV (norm ≤ 15 mV, lubatud ≤ 30 mV)": "Cell voltage spread ΔV (normal ≤ 15 mV, allowed ≤ 30 mV)",
+"Aku tervis (SoH %) ja allesolev mahtuvus (kWh)": "Battery health (SoH %) and remaining capacity (kWh)",
+"Isolatsiooni näit (kui auto BMS edastab)": "Insulation reading (if the car's BMS reports it)",
+"Veakoodide (DTC) lugemine; kustutamine ainult omaniku nõusolekul": "Reading of fault codes (DTC); clearing only with the owner's consent",
+"Digitaalne PDF protokoll QR-koodiga": "Digital PDF report with QR code",
+"Vali ekspresstest": "Choose express test",
+"Ostja lemmik / Soovitatud": "Buyers' favourite / Recommended",
+"Täiskoormusel sõidutest": "Full-load road test",
+"Dünaamiline Koormusaudit": "Dynamic Load Audit",
+"Laiem sõidutest kiirendusel ja rekuperatsioonil (kuni −200 A) koos koormusanalüüsiga.": "Wider road test under acceleration and regeneration (up to −200 A) with load analysis.",
+"Kõik ekspresstesti parameetrid hinnas": "All express test parameters included",
+"Sõidutest täiskoormusel (kuni −200 A)": "Road test at full load (up to −200 A)",
+"Pingelangu (SAG) analüüs ja nõrkade elementide tuvastus": "Voltage sag (SAG) analysis and weak-cell detection",
+"Elementide sisetakistuse (mΩ) ja temperatuuride jaotus": "Cell internal resistance (mΩ) and temperature distribution",
+"Hinnanguline sõiduulatus: talv (−10 °C) vs suvi (+20 °C)": "Estimated range: winter (−10 °C) vs summer (+20 °C)",
+"Telli täiskoormuse audit": "Book full-load audit",
+"* Kohalesõit Tallinna piires sisaldub hinnas. Harjumaal väljaspool Tallinna linna piiri lisandub kokkuleppel kütusetasu (0,50 € / km).": "* On-site visit within Tallinn is included in the price. Outside the Tallinn city limits in Harju County a fuel fee of €0.50/km is added by agreement.",
+"Miks armatuurlaua näidikust (SoH) ei piisa?": "Why is the dashboard SoH reading not enough?",
+"Müüjad saavad akukalibratsiooni ajutiselt nullida, kuid füüsilist koormustakistust ei saa peita.": "Sellers can temporarily reset the battery calibration, but a physical load limitation cannot be hidden.",
+"Varjatud defektsed moodulid": "Hidden faulty modules",
+"Illustreeriv näide (mitte konkreetse auto mõõtetulemus): seisvas autos võib näidik rääkida SoH 91%, kuid täisgaasil või talvel võib üks element langeda kiiresti.": "Illustrative example (not a measurement of a specific car): a parked car's display may show SoH 91%, but at full throttle or in winter one cell can drop quickly.",
+"Pingelang koormusel (SAG): ΔV analüüs": "Voltage sag under load (SAG): ΔV analysis",
+"Osturiski maandamine": "Reducing purchase risk",
+"Elektriauto aku vahetus või remont võib esinduses maksta ligikaudu": "Replacing or repairing an EV battery at a dealer can cost roughly",
+"(suuruspõhine mudelpõhine vahemik; mitte pakkumine ega hinnagarantii). 135-eurone audit hoiab ära katastroofilise ostuvea või annab tugeva aluse hinnalanguseks.": "(a rough model-based range; not an offer or price guarantee). A €135 audit helps avoid a costly buying mistake or gives a solid basis for a price reduction.",
+"Sõltumatu ostueelne hinnang": "Independent pre-purchase assessment",
+"Auto24 kiirem ja kallim müük": "Faster and more expensive sale on Auto24",
+"Müüjana saad dokumenteeritud hinnangu aku seisundile normiviite (UN GTR 22 / Euro 7) kontekstis; see ei asenda tootja omologatsiooni ega garantiid. Ostjale tähendab see läbipaistvust.": "As a seller you get a documented assessment of the battery condition in the context of the reference (UN GTR 22 / Euro 7); it does not replace the manufacturer's homologation or warranty. For the buyer it means transparency.",
+"Otselink ja QR-kood kuulutuse juurde": "Direct link and QR code for the listing",
+"Tuleme kohale Tallinnas ja Harjumaal": "We come to you in Tallinn and Harju County",
+"Valitud teenus": "Selected service",
+"Sinu nimi": "Your name",
+"Telefoninumber": "Phone number",
+"Registreerimismärk": "Registration plate",
+"Auto mark & mudel": "Car make & model",
+"Asukoht / Linnaosa": "Location / district",
+"Kes juhib proovisõidul?": "Who drives during the test drive?",
+"Omanik / plats": "Owner / site",
+"EVLAB spetsialist": "EVLAB specialist",
+"Nõustun": "I agree to the ",
+"teenuse osutamise tingimustega": "terms of service",
+"ja": " and ",
+"ohutusreeglitega": "safety rules",
+"ning olen tutvunud GVKFORGE OÜ": "and I have read the GVKFORGE OÜ",
+"privaatsuspoliitikaga": "privacy policy",
+"Kinnita ja saada päring": "Confirm and send request",
+"Vormi saatmisega nõustute oma andmete töötlemisega teenuse osutamise eesmärgil vastavalt GDPR nõuetele.": "By submitting the form you agree to the processing of your data for providing the service in line with GDPR.",
+"Märkused ja piirangud": "Notes and limitations",
+"SOH": "SOH",
+"Hinnang põhineb aku juhtimissüsteemi (BMS) andmetel. Diagnostikaskanner ei taga SOH-i ega aku füüsilist seisundit.": "The estimate is based on Battery Management System (BMS) data. The diagnostic scanner does not guarantee the SOH or the physical condition of the battery.",
+"Pinged": "Voltages",
+"Paki pinget võrreldakse elementide pingete summaga. Väike erinevus on normaalne; suurem erinevus märgitakse protokollis.": "Pack voltage is compared with the sum of cell voltages. A small difference is normal; a larger one is noted in the report.",
+"Andmed": "Data",
+"Energia ja sõidumaa võivad aruandes puududa. Nominaalne energia võetakse mudeli andmetest.": "Energy and mileage may be missing from the report. Nominal energy is taken from the model data.",
+"Veakoodid": "Fault codes",
+"Veakoodid loetakse enne ja pärast kustutamist; ajalooliste veakoodide kustutamine tehakse ainult sõiduki omaniku (tellija) nõusolekul ja märgitakse protokollis.": "Fault codes are read before and after clearing; historical codes are cleared only with the consent of the vehicle owner (client) and recorded in the report.",
+"UN GTR No. 22 ja Euro 7 piirväärtusi kasutatakse tehnilise võrdlusorientiirina; protokoll ei ole tootja homologatsioon ega ametlik tüübikinnitus.": "UN GTR No. 22 and Euro 7 limits are used as a technical reference only; the report is not the manufacturer's homologation or an official type approval.",
+"Täielik protokoll ja ohutusreeglid:": "Full report and safety rules:",
+"ohutus": "safety",
+"Mobiilne labor kohapeal": "Mobile lab on site",
+"Valmis kontrollima sõidukit juba täna": "Ready to check your car today",
+"Mobiilne diagnostika Tallinnas ja Harjumaal. Teenindame nii eraisikuid kui ka autoparke ja automüügiplatse.": "Mobile diagnostics in Tallinn and Harju County. We serve private owners as well as fleets and car dealerships.",
+"Kutsu tehnik kohale": "Call a technician",
+"Broneerimine telefoni teel": "Booking by phone",
+"Päringud": "Requests",
+"Tegevuspiirkond": "Service area",
+"Tallinn, Eesti": "Tallinn, Estonia",
+"Reg. nr 17623024": "Reg. no. 17623024",
+"Äriregistri kood": "Business register code",
+"© 2026 EVLAB": "© 2026 EVLAB",
+"Privaatsuspoliitika": "Privacy policy",
+"Tingimused": "Terms",
+"Ohutus": "Safety",
+"Google arvustused": "Google reviews",
+"Küpsiste seaded": "Cookie settings",
+"Kasutame Google Analyticsi küpsiseid, et mõista, kuidas veebilehte kasutatakse ja seda parandada. Analüütika lülitub sisse ainult sinu nõusolekul.": "We use Google Analytics cookies to understand how the website is used and to improve it. Analytics is switched on only with your consent.",
+"Nõustun ja": "I agree",
+"Kõik kontrollid selle sõiduki kohta": "All checks for this vehicle",
+"Selle sõiduki kõik sertifikaadid, uuemad ees.": "All certificates for this vehicle, newest first.",
+"Dünaamiline koormustest": "Dynamic load test",
+"Dünaamiline koormustest (135 €)": "Dynamic load test (€135)",
+"DÜNAAMILINE KOORMUSTEST": "DYNAMIC LOAD TEST",
+"DÜNAAMILINE": "DYNAMIC",
+"MÄÄRAMATA": "UNDETERMINED",
+"NÄIDIS / DEMO · TESTANDMED": "SAMPLE / DEMO · TEST DATA",
+"REGISTRIS KONTROLLITUD · HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA": "CHECKED IN REGISTER · WARNING: TEST DONE ON SITE, NOT DRIVEN",
+"📄 Laadi alla PDF-sertifikaat": "📄 Download PDF certificate",
+"PDF-faili selle sertifikaadi juures veel ei ole.": "There is no PDF file for this certificate yet.",
+"📅 Broneeri kontroll": "📅 Book a check",
+"🔋 Mis on SoH?": "🔋 What is SoH?",
+"Kas jäid konsultatsiooni või EVLAB teenusega rahule? Sinu 5★ tagasiside aitab meid väga!": "Were you happy with the consultation or the EVLAB service? Your 5★ feedback helps us a lot!",
+"Jäta tagasiside": "Leave feedback",
+"Analüüsin...": "Analysing...",
+"Olete hiljuti päringu saatnud. Võtame teiega peagi ühendust!": "You have recently sent a request. We will contact you shortly!",
+"Oled hiljuti palju päringuid saatnud. Proovi hiljem või helista +372 5551 6666.": "You have sent many requests recently. Please try again later or call +372 5551 6666.",
+"Palun kontrolli andmeid: nimi, telefon või e-post, registreerimismärk ja kinnitused.": "Please check your details: name, phone or e-mail, registration plate and confirmations.",
+"Päringut ei õnnestunud saata. Palun proovi uuesti või helista +372 5551 6666.": "The request could not be sent. Please try again or call +372 5551 6666.",
+"✓ Tellimus ja nõusolek kinnitatud": "✓ Order and consent confirmed",
+"✓ Päring saadetud! Võtame peagi ühendust.": "✓ Request sent! We will contact you shortly.",
+"Päring on juba saadetud — võtame peagi ühendust!": "The request has already been sent — we will contact you shortly!",
+"· läbisõit": "· mileage",
+"nt. Marko Tamm": "e.g. John Smith",
+"nt. +372 5123 4567": "e.g. +372 5123 4567",
+"nt. 123ABC": "e.g. 123ABC",
+"nt. Tesla 3": "e.g. Tesla 3",
+"nt. Mustamäe": "e.g. Mustamäe",
+"Olete": "You",
+"Tallinn & Harjumaa": "Tallinn & Harju County",
+"Mobiilne labor": "Mobile lab",
+"Sõltumatu audit": "Independent audit",
+"Kõik ekspresstesti parameetrid": "All express test parameters",
+"Kui suhtlus minuga ja meie teenus meeldis, oleme väga tänulikud hinnangu ja paari sõna eest Google’is või Trustpilotis!": "If you enjoyed chatting with me and our service, we would be very grateful for a rating and a few words on Google or Trustpilot!",
+"(suuruspõhine mudelpõhine vahemik; mitte pakkumine ega hinnagarantii). 135-eurone audit hoiab ära katastroofilise ostuvea või annab tugeva aluse hinna allakauplemiseks.": "(a rough model-based range; not an offer or a price guarantee). A €135 audit helps avoid a costly buying mistake or gives a solid basis for negotiating the price down.",
+"Illustreeriv näide (mitte konkreetse auto mõõtetulemus): seisvas autos võib näidik rääkida SoH 91%, kuid täisgaasil või talvel võib üks element langeda näiteks 3,2 V peale ja auto võib minna kaitserežiimi (Turtle Mode). Koormustest ja ΔV analüüs aitavad sellist elementi tuvastada.": "Illustrative example (not a measurement of a specific car): a parked car's display may show SoH 91%, but at full throttle or in winter one cell can drop to around 3.2 V and the car may enter protection mode (Turtle Mode). A load test and ΔV analysis help identify such a cell.",
+"Müüjana saad dokumenteeritud hinnangu aku seisundile normiviite (UN GTR 22 / Euro 7) kontekstis; see ei asenda tootja omologatsiooni ega garantiid. Ostjad ostavad sellise auto kiiremini ja ei tingi hinda asjatult.": "As a seller you get a documented assessment of the battery condition in the context of the reference (UN GTR 22 / Euro 7); it does not replace the manufacturer's homologation or warranty. Buyers purchase such a car faster and do not push the price down without reason.",
+"NÄIDIS / DEMO": "SAMPLE / DEMO",
+"Testi kuupäev:": "Test date:",
+"Sõiduk": "Vehicle",
+"Reg. märk": "Plate",
+"Läbisõit": "Mileage",
+"Aku tervis (SoH)": "Battery health (SoH)",
+"+3.2% üle turu keskmise": "+3.2% above market average",
+"+5.1% üle turu keskmise": "+5.1% above market average",
+"+3.8% üle turu keskmise": "+3.8% above market average",
+"Nõrgim: #92 · 3,726 V": "Weakest: #92 · 3.726 V",
+"Nõrgim: ": "Weakest: ",
+"KRÜPTOGRAAFILINE DIGIALLKIRI (HMAC-SHA256):": "CRYPTOGRAPHIC DIGITAL SIGNATURE (HMAC-SHA256):",
+"DEMO · Kõik näitajad on demonstratiivsed, need ei ole kellegi sõiduki mõõtetulemus. Aku tervis (SoH 93,0 %) on UN GTR 22 orientiirist (80 %) kõrgemal. Elementide pingevahe 24 mV on lubatud piires (≤ 30 mV), nõrgim element #92. Temperatuuride vahemik 3,1–4,7 °C, veakoode ei tuvastatud.": "DEMO · All figures are illustrative and are not anyone's vehicle measurement. Battery health (SoH 93.0%) is above the UN GTR 22 guideline (80%). Cell voltage spread of 24 mV is within the allowed limit (≤ 30 mV), weakest element #92. Temperature range 3.1–4.7 °C, no fault codes detected.",
+"EESKUJULIK SEISUKORD: Aku üldine mahtuvus (SoH 93.8%) ja elementide tasakaal koormusel (ΔV 24.0 mV) on ideaalses seisukorras. Veakoode ega isolatsioonirikked ei tuvastatud. Sõiduk on tehniliselt heaks kiidetud ostutehinguks.": "EXCELLENT CONDITION: Overall battery capacity (SoH 93.8%) and cell balance under load (ΔV 24.0 mV) are in ideal condition. No fault codes or insulation faults detected. The vehicle is technically approved for a purchase.",
+"EESKUJULIK SEISUKORD: Aku üldine mahtuvus ja elementide tasakaal koormusel vastavad tootja normidele.": "EXCELLENT CONDITION: Overall battery capacity and cell balance under load meet the manufacturer's specifications."
+},
+"ru": {
+"EVLAB | Elektriautode veojõuakude sõltumatu audit kohalesõiduga": "EVLAB | Независимый аудит тяговых батарей электромобилей с выездом",
+"EVLAB — elektriautode aku diagnostika ja SoH sertifikaat, Tallinn ja Harjumaa": "EVLAB — диагностика тяговых батарей и сертификат SoH, Таллин и Харьюмаа",
+"Kontrolli kasutatud elektriauto või hübriidi akut enne ostu. Täpne SoH raport ja QR-kinnitusega PDF-sertifikaat kohapeal.": "Проверьте тяговую батарею подержанного электромобиля или гибрида перед покупкой. Точный отчёт SoH и PDF-сертификат с QR-подтверждением на месте.",
+"Sõltumatu EV akudiagnostika kohalesõiduga | Tallinn & Harjumaa": "Независимая диагностика батарей EV с выездом | Таллин и Харьюмаа",
+"Sõltumatu EV akudiagnostika kohalesõiduga | Tallinn &amp; Harjumaa": "Независимая диагностика батарей EV с выездом | Таллин и Харьюмаа",
+"Sõltumatu elektriautode kõrgepingeaku diagnostika ja ostueelne audit kohalesõiduga Tallinnas ja Harjumaal. Aku hinnang normiviidete UN GTR No. 22 / Euro 7 kontekstis.": "Независимая диагностика высоковольтной батареи и предпокупочный аудит с выездом в Таллине и Харьюмаа. Оценка батареи в контексте ориентиров UN GTR No. 22 / Euro 7.",
+"Sõltumatu elektriautode kõrgepingeaku diagnostika ja ostueelne audit kohalesõiduga Tallinnas ja Harjumaal. SoH sertifikaat kohapeal ligikaudu 15 minutiga.": "Независимая диагностика высоковольтной батареи и предпокупочный аудит с выездом в Таллине и Харьюмаа. Сертификат SoH на месте примерно за 15 минут.",
+"Elektriautode veojõuakude": "тяговых батарей электромобилей",
+"sõltumatu audit": "независимый аудит",
+"kohalesõiduga": "с выездом",
+"· Audit Tallinnas ja Harjumaal": "· Аудит в Таллине и Харьюмаа",
+"EVLAB": "EVLAB",
+"BATTERY HEALTH": "BATTERY HEALTH",
+"EVLAB — Battery Health": "EVLAB — Battery Health",
+"GVKFORGE OÜ": "GVKFORGE OÜ",
+"EV": "EV",
+"LAB": "LAB",
+"Mobiilne EV akudiagnostika": "Мобильная диагностика батарей EV",
+"Teenused": "Услуги",
+"Hinnad": "Цены",
+"Sertifikaadi kontroll": "Проверка сертификата",
+"Eelised": "Преимущества",
+"Kontakt": "Контакты",
+"Telli diagnostika": "Заказать диагностику",
+"Telli aku diagnostika": "Заказать диагностику батареи",
+"Euroopa Liidu akuhalduse standard:": "Стандарт ЕС по состоянию батарей:",
+"Normiviide: UN GTR No. 22 / Euro 7": "Ориентир: UN GTR No. 22 / Euro 7",
+"Normiviide": "Ориентир",
+"Normiviide (orientiir)": "Ориентир (справочно)",
+"UN GTR 22 (viide)": "UN GTR 22 (ориентир)",
+"UN GTR No. 22 / Euro 7 tehniline võrdlusorientiir": "Технический ориентир UN GTR No. 22 / Euro 7",
+"Täielik kõrgepingeaku telemeetria:": "Полная телеметрия высоковольтной батареи:",
+"SoH jääkmahtuvus": "SoH остаточная ёмкость",
+", elementide tasakaal koormuse all, dünaamiline": ", баланс элементов под нагрузкой, динамика",
+"SAG-test täisgaasil": "Тест SAG при полной нагрузке",
+"ning digitaalne PDF-akt": "и цифровой PDF-акт",
+"Auto24 kuulutusele ja liisingule": "для объявлений Auto24 и лизинга",
+"Täpne riistvara": "Точное оборудование",
+"Iga elemendi pinge": "Напряжение каждого элемента",
+"Otsene BMS telemeetria": "Прямая телеметрия BMS",
+"Kiirus": "Скорость",
+"Raport ligikaudu 15 min": "Отчёт примерно за 15 минут",
+"PDF kohe e-mailile ja QR": "PDF сразу на e-mail и QR",
+"Sõltumatus": "Независимость",
+"Erapooletu hinnang": "Беспристрастная оценка",
+"Ei tegele automüügiga": "Мы не занимаемся продажей автомобилей",
+"Sertifikaatide register": "Реестр сертификатов",
+"Sertifikaadi digitaalne verifitseerimine": "Цифровая проверка сертификата",
+"Sisesta sertifikaadi number käsitsi või skaneeri PDF-dokumendil olev turvaline QR-kood.": "Введите номер сертификата вручную или отсканируйте защищённый QR-код на PDF.",
+"Kontrolli sertifikaati": "Проверить сертификат",
+"Sertifikaat": "Сертификат",
+"nt EV-20261029-153221": "напр. EV-20261029-153221",
+"Läbipaistev diagnostika ilma varjatud tasudeta": "Прозрачная диагностика без скрытых платежей",
+"Tuleme kokkulepitud ajaks kohale auto asukohta Tallinnas ja Harjumaal. Tulemused ja raport väljastatakse kohapeal.": "Приезжаем к автомобилю в Таллине и Харьюмаа в согласованное время. Результаты и отчёт выдаём на месте.",
+"Puhkeolekus": "В покое",
+"Staatiline Ekspresstest": "Статический экспресс-тест",
+"Kiire ostueelne kontroll seisval autol BMS-i andmete põhjal. Koormustesti ei sisalda.": "Быстрая предпокупочная проверка стоящего автомобиля по данным BMS. Нагрузочный тест не входит.",
+"/ sõiduk": "/ автомобиль",
+"Ajakulu: 10–15 minutit kohapeal": "Время: 10–15 минут на месте",
+"Elementide pingevahe ΔV (norm ≤ 15 mV, lubatud ≤ 30 mV)": "Разброс напряжения элементов ΔV (норма ≤ 15 мВ, допустимо ≤ 30 мВ)",
+"Aku tervis (SoH %) ja allesolev mahtuvus (kWh)": "Состояние батареи (SoH %) и остаточная ёмкость (кВт·ч)",
+"Isolatsiooni näit (kui auto BMS edastab)": "Показания изоляции (если BMS автомобиля их передаёт)",
+"Veakoodide (DTC) lugemine; kustutamine ainult omaniku nõusolekul": "Считывание кодов ошибок (DTC); удаление только с согласия владельца",
+"Digitaalne PDF protokoll QR-koodiga": "Цифровой PDF-протокол с QR-кодом",
+"Vali ekspresstest": "Выбрать экспресс-тест",
+"Ostja lemmik / Soovitatud": "Выбор покупателей / Рекомендуем",
+"Täiskoormusel sõidutest": "Тест под полной нагрузкой на дороге",
+"Dünaamiline Koormusaudit": "Динамический нагрузочный аудит",
+"Laiem sõidutest kiirendusel ja rekuperatsioonil (kuni −200 A) koos koormusanalüüsiga.": "Расширенный тест на дороге при разгоне и рекуперации (до −200 А) с анализом нагрузки.",
+"Kõik ekspresstesti parameetrid hinnas": "Все параметры экспресс-теста включены",
+"Sõidutest täiskoormusel (kuni −200 A)": "Тест на дороге под полной нагрузкой (до −200 А)",
+"Pingelangu (SAG) analüüs ja nõrkade elementide tuvastus": "Анализ просадки напряжения (SAG) и поиск слабых элементов",
+"Elementide sisetakistuse (mΩ) ja temperatuuride jaotus": "Внутреннее сопротивление элементов (мОм) и распределение температур",
+"Hinnanguline sõiduulatus: talv (−10 °C) vs suvi (+20 °C)": "Оценка запаса хода: зима (−10 °C) и лето (+20 °C)",
+"Telli täiskoormuse audit": "Заказать полный нагрузочный аудит",
+"* Kohalesõit Tallinna piires sisaldub hinnas. Harjumaal väljaspool Tallinna linna piiri lisandub kokkuleppel kütusetasu (0,50 € / km).": "* Выезд в пределах Таллина включён в цену. За пределами городской черты Таллина в Харьюмаа по договорённости добавляется плата за топливо (0,50 € / км).",
+"Miks armatuurlaua näidikust (SoH) ei piisa?": "Почему показаний SoH на приборной панели недостаточно?",
+"Müüjad saavad akukalibratsiooni ajutiselt nullida, kuid füüsilist koormustakistust ei saa peita.": "Продавцы могут временно сбросить калибровку батареи, но физическое ограничение под нагрузкой скрыть нельзя.",
+"Varjatud defektsed moodulid": "Скрытые дефектные модули",
+"Illustreeriv näide (mitte konkreetse auto mõõtetulemus): seisvas autos võib näidik rääkida SoH 91%, kuid täisgaasil või talvel võib üks element langeda kiiresti.": "Иллюстративный пример (не результат измерения конкретного автомобиля): на стоящем автомобиле индикатор может показывать SoH 91%, но при полном газе или зимой один элемент может быстро просесть.",
+"Pingelang koormusel (SAG): ΔV analüüs": "Просадка напряжения под нагрузкой (SAG): анализ ΔV",
+"Osturiski maandamine": "Снижение риска покупки",
+"Elektriauto aku vahetus või remont võib esinduses maksta ligikaudu": "Замена или ремонт тяговой батареи у дилера может стоить примерно",
+"(suuruspõhine mudelpõhine vahemik; mitte pakkumine ega hinnagarantii). 135-eurone audit hoiab ära katastroofilise ostuvea või annab tugeva aluse hinnalanguseks.": "(ориентировочный диапазон по модели; не предложение и не гарантия цены). Аудит за 135 € помогает избежать катастрофической ошибки при покупке или даёт весомое основание для снижения цены.",
+"Sõltumatu ostueelne hinnang": "Независимая предпокупочная оценка",
+"Auto24 kiirem ja kallim müük": "Более быстрая и дорогая продажа на Auto24",
+"Müüjana saad dokumenteeritud hinnangu aku seisundile normiviite (UN GTR 22 / Euro 7) kontekstis; see ei asenda tootja omologatsiooni ega garantiid. Ostjale tähendab see läbipaistvust.": "Как продавец вы получаете документированную оценку состояния батареи в контексте ориентира (UN GTR 22 / Euro 7); это не заменяет одобрение типа или гарантию производителя. Для покупателя это означает прозрачность.",
+"Otselink ja QR-kood kuulutuse juurde": "Прямая ссылка и QR-код для объявления",
+"Tuleme kohale Tallinnas ja Harjumaal": "Приедем к вам в Таллине и Харьюмаа",
+"Valitud teenus": "Выбранная услуга",
+"Sinu nimi": "Ваше имя",
+"Telefoninumber": "Номер телефона",
+"Registreerimismärk": "Гос. номер",
+"Auto mark & mudel": "Марка и модель автомобиля",
+"Asukoht / Linnaosa": "Местонахождение / район",
+"Kes juhib proovisõidul?": "Кто управляет во время тест-драйва?",
+"Omanik / plats": "Владелец / площадка",
+"EVLAB spetsialist": "Специалист EVLAB",
+"Nõustun": "Я согласен с ",
+"teenuse osutamise tingimustega": "условиями оказания услуг",
+"ja": " и ",
+"ohutusreeglitega": "правилами безопасности",
+"ning olen tutvunud GVKFORGE OÜ": "и ознакомлен с политикой GVKFORGE OÜ",
+"privaatsuspoliitikaga": "политикой конфиденциальности",
+"Kinnita ja saada päring": "Подтвердить и отправить заявку",
+"Vormi saatmisega nõustute oma andmete töötlemisega teenuse osutamise eesmärgil vastavalt GDPR nõuetele.": "Отправляя форму, вы соглашаетесь на обработку ваших данных для оказания услуги в соответствии с GDPR.",
+"Märkused ja piirangud": "Примечания и ограничения",
+"SOH": "SOH",
+"Hinnang põhineb aku juhtimissüsteemi (BMS) andmetel. Diagnostikaskanner ei taga SOH-i ega aku füüsilist seisundit.": "Оценка основана на данных системы управления батареей (BMS). Диагностический сканер не гарантирует SOH и физическое состояние батареи.",
+"Pinged": "Напряжения",
+"Paki pinget võrreldakse elementide pingete summaga. Väike erinevus on normaalne; suurem erinevus märgitakse protokollis.": "Напряжение пакета сравнивается с суммой напряжений элементов. Небольшое расхождение нормально; большее отмечается в протоколе.",
+"Andmed": "Данные",
+"Energia ja sõidumaa võivad aruandes puududa. Nominaalne energia võetakse mudeli andmetest.": "Энергия и пробег могут отсутствовать в отчёте. Номинальная энергия берётся из данных модели.",
+"Veakoodid": "Коды ошибок",
+"Veakoodid loetakse enne ja pärast kustutamist; ajalooliste veakoodide kustutamine tehakse ainult sõiduki omaniku (tellija) nõusolekul ja märgitakse protokollis.": "Коды ошибок считываются до и после очистки; удаление исторических кодов выполняется только с согласия владельца (заказчика) автомобиля и отмечается в протоколе.",
+"UN GTR No. 22 ja Euro 7 piirväärtusi kasutatakse tehnilise võrdlusorientiirina; protokoll ei ole tootja homologatsioon ega ametlik tüübikinnitus.": "Предельные значения UN GTR No. 22 и Euro 7 используются как технический ориентир; протокол не является одобрением типа производителя и не официальным сертификатом типа.",
+"Täielik protokoll ja ohutusreeglid:": "Полный протокол и правила безопасности:",
+"ohutus": "безопасность",
+"Mobiilne labor kohapeal": "Мобильная лаборатория на месте",
+"Valmis kontrollima sõidukit juba täna": "Готовы проверить ваш автомобиль уже сегодня",
+"Mobiilne diagnostika Tallinnas ja Harjumaal. Teenindame nii eraisikuid kui ka autoparke ja automüügiplatse.": "Мобильная диагностика в Таллине и Харьюмаа. Обслуживаем частных владельцев, автопарки и автосалоны.",
+"Kutsu tehnik kohale": "Вызвать техника",
+"Broneerimine telefoni teel": "Запись по телефону",
+"Päringud": "Заявки",
+"Tegevuspiirkond": "Зона обслуживания",
+"Tallinn, Eesti": "Таллин, Эстония",
+"Reg. nr 17623024": "Рег. код 17623024",
+"Äriregistri kood": "Код в торговом реестре",
+"© 2026 EVLAB": "© 2026 EVLAB",
+"Privaatsuspoliitika": "Политика конфиденциальности",
+"Tingimused": "Условия",
+"Ohutus": "Безопасность",
+"Google arvustused": "Отзывы Google",
+"Küpsiste seaded": "Настройки cookie",
+"Kasutame Google Analyticsi küpsiseid, et mõista, kuidas veebilehte kasutatakse ja seda parandada. Analüütika lülitub sisse ainult sinu nõusolekul.": "Мы используем cookie Google Analytics, чтобы понимать, как используется сайт, и улучшать его. Аналитика включается только с вашего согласия.",
+"Nõustun ja": "Я согласен",
+"Kõik kontrollid selle sõiduki kohta": "Все проверки по этому автомобилю",
+"Selle sõiduki kõik sertifikaadid, uuemad ees.": "Все сертификаты этого автомобиля, сначала новые.",
+"Dünaamiline koormustest": "Динамический нагрузочный тест",
+"Dünaamiline koormustest (135 €)": "Динамический нагрузочный тест (135 €)",
+"DÜNAAMILINE KOORMUSTEST": "ДИНАМИЧЕСКИЙ НАГРУЗОЧНЫЙ ТЕСТ",
+"DÜNAAMILINE": "ДИНАМИЧЕСКИЙ",
+"MÄÄRAMATA": "НЕ ОПРЕДЕЛЕНО",
+"NÄIDIS / DEMO · TESTANDMED": "ОБРАЗЕЦ / ДЕМО · ТЕСТОВЫЕ ДАННЫЕ",
+"REGISTRIS KONTROLLITUD · HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA": "ПРОВЕРЕНО В РЕЕСТРЕ · ВНИМАНИЕ: ТЕСТ НА МЕСТЕ, БЕЗ ПОЕЗДКИ",
+"📄 Laadi alla PDF-sertifikaat": "📄 Скачать PDF-сертификат",
+"PDF-faili selle sertifikaadi juures veel ei ole.": "PDF-файла для этого сертификата пока нет.",
+"📅 Broneeri kontroll": "📅 Записаться на проверку",
+"🔋 Mis on SoH?": "🔋 Что такое SoH?",
+"Kas jäid konsultatsiooni või EVLAB teenusega rahule? Sinu 5★ tagasiside aitab meid väga!": "Вы довольны консультацией или услугой EVLAB? Ваш отзыв на 5★ нам очень поможет!",
+"Jäta tagasiside": "Оставить отзыв",
+"Analüüsin...": "Анализирую...",
+"Olete hiljuti päringu saatnud. Võtame teiega peagi ühendust!": "Вы недавно отправили заявку. Мы скоро свяжемся с вами!",
+"Oled hiljuti palju päringuid saatnud. Proovi hiljem või helista +372 5551 6666.": "Вы недавно отправили много заявок. Попробуйте позже или позвоните +372 5551 6666.",
+"Palun kontrolli andmeid: nimi, telefon või e-post, registreerimismärk ja kinnitused.": "Пожалуйста, проверьте данные: имя, телефон или e-mail, гос. номер и подтверждения.",
+"Päringut ei õnnestunud saata. Palun proovi uuesti või helista +372 5551 6666.": "Не удалось отправить заявку. Попробуйте ещё раз или позвоните +372 5551 6666.",
+"✓ Tellimus ja nõusolek kinnitatud": "✓ Заказ и согласие подтверждены",
+"✓ Päring saadetud! Võtame peagi ühendust.": "✓ Заявка отправлена! Мы скоро свяжемся с вами.",
+"Päring on juba saadetud — võtame peagi ühendust!": "Заявка уже отправлена — мы скоро свяжемся с вами!",
+"· läbisõit": "· пробег",
+"nt. Marko Tamm": "напр. Иван Петров",
+"nt. +372 5123 4567": "напр. +372 5123 4567",
+"nt. 123ABC": "напр. 123ABC",
+"nt. Tesla 3": "напр. Tesla 3",
+"nt. Mustamäe": "напр. Mustamäe",
+"Olete": "Вы",
+"Tallinn & Harjumaa": "Таллин и Харьюмаа",
+"Mobiilne labor": "Мобильная лаборатория",
+"Sõltumatu audit": "Независимый аудит",
+"Kõik ekspresstesti parameetrid": "Все параметры экспресс-теста",
+"Kui suhtlus minuga ja meie teenus meeldis, oleme väga tänulikud hinnangu ja paari sõna eest Google’is või Trustpilotis!": "Если общение со мной и наша услуга вам понравились, будем очень благодарны за оценку и пару слов в Google или Trustpilot!",
+"(suuruspõhine mudelpõhine vahemik; mitte pakkumine ega hinnagarantii). 135-eurone audit hoiab ära katastroofilise ostuvea või annab tugeva aluse hinna allakauplemiseks.": "(ориентировочный диапазон по модели; не предложение и не гарантия цены). Аудит за 135 € помогает избежать дорогой ошибки при покупке или даёт весомый повод для торга о цене.",
+"Illustreeriv näide (mitte konkreetse auto mõõtetulemus): seisvas autos võib näidik rääkida SoH 91%, kuid täisgaasil või talvel võib üks element langeda näiteks 3,2 V peale ja auto võib minna kaitserežiimi (Turtle Mode). Koormustest ja ΔV analüüs aitavad sellist elementi tuvastada.": "Иллюстративный пример (не результат измерения конкретного автомобиля): на стоящем автомобиле индикатор может показывать SoH 91%, но при полном газе или зимой один элемент может просесть, например, до 3,2 В, и автомобиль перейдёт в защитный режим (Turtle Mode). Нагрузочный тест и анализ ΔV помогают найти такой элемент.",
+"Müüjana saad dokumenteeritud hinnangu aku seisundile normiviite (UN GTR 22 / Euro 7) kontekstis; see ei asenda tootja omologatsiooni ega garantiid. Ostjad ostavad sellise auto kiiremini ja ei tingi hinda asjatult.": "Как продавец вы получаете документированную оценку состояния батареи в контексте ориентира (UN GTR 22 / Euro 7); это не заменяет одобрение типа или гарантию производителя. Покупатели быстрее принимают решение и не сбивают цену без оснований.",
+"NÄIDIS / DEMO": "ОБРАЗЕЦ / ДЕМО",
+"Testi kuupäev:": "Дата теста:",
+"Sõiduk": "Автомобиль",
+"Reg. märk": "Гос. номер",
+"Läbisõit": "Пробег",
+"Aku tervis (SoH)": "Состояние батареи (SoH)",
+"+3.2% üle turu keskmise": "+3,2% выше среднего по рынку",
+"+5.1% üle turu keskmise": "+5,1% выше среднего по рынку",
+"+3.8% üle turu keskmise": "+3,8% выше среднего по рынку",
+"Nõrgim: #92 · 3,726 V": "Слабейший: #92 · 3,726 V",
+"Nõrgim: ": "Слабейший: ",
+"KRÜPTOGRAAFILINE DIGIALLKIRI (HMAC-SHA256):": "КРИПТОГРАФИЧЕСКАЯ ЭЛЕКТРОННАЯ ПОДПИСЬ (HMAC-SHA256):",
+"DEMO · Kõik näitajad on demonstratiivsed, need ei ole kellegi sõiduki mõõtetulemus. Aku tervis (SoH 93,0 %) on UN GTR 22 orientiirist (80 %) kõrgemal. Elementide pingevahe 24 mV on lubatud piires (≤ 30 mV), nõrgim element #92. Temperatuuride vahemik 3,1–4,7 °C, veakoode ei tuvastatud.": "DEMO · Все показатели условны и не являются результатом измерения чьего-либо автомобиля. Состояние батареи (SoH 93,0 %) выше ориентира UN GTR 22 (80 %). Разброс напряжения элементов 24 мВ в пределах допустимого (≤ 30 мВ), слабейший элемент #92. Диапазон температур 3,1–4,7 °C, коды ошибок не обнаружены.",
+"EESKUJULIK SEISUKORD: Aku üldine mahtuvus (SoH 93.8%) ja elementide tasakaal koormusel (ΔV 24.0 mV) on ideaalses seisukorras. Veakoode ega isolatsioonirikked ei tuvastatud. Sõiduk on tehniliselt heaks kiidetud ostutehinguks.": "ОТЛИЧНОЕ СОСТОЯНИЕ: общая ёмкость батареи (SoH 93,8 %) и баланс элементов под нагрузкой (ΔV 24,0 мВ) в идеальном состоянии. Коды ошибок и нарушения изоляции не обнаружены. Автомобиль технически одобрен для покупки.",
+"EESKUJULIK SEISUKORD: Aku üldine mahtuvus ja elementide tasakaal koormusel vastavad tootja normidele.": "ОТЛИЧНОЕ СОСТОЯНИЕ: общая ёмкость батареи и баланс элементов под нагрузкой соответствуют нормам производителя."
+}
+};
+  var META = {
+"et": {
+"title": "EVLAB | Elektriautode veojõuakude sõltumatu audit kohalesõiduga",
+"desc": "Sõltumatu elektriautode kõrgepingeaku diagnostika ja ostueelne audit kohalesõiduga Tallinnas ja Harjumaal. Aku hinnang normiviidete UN GTR No. 22 / Euro 7 kontekstis kohapeal ligikaudu 15 minutiga.",
+"og": "Sõltumatu EV akudiagnostika kohalesõiduga | Tallinn & Harjumaa",
+"ogdesc": "Kontrolli kasutatud elektriauto või hübriidi akut enne ostu. Täpne SoH raport ja QR-kinnitusega PDF-sertifikaat kohapeal."
+},
+"en": {
+"title": "EVLAB | Independent EV battery audit on site",
+"desc": "Independent high-voltage battery diagnostics and pre-purchase audit on site in Tallinn and Harju County. Battery assessment in the context of UN GTR No. 22 / Euro 7 reference limits, on site in about 15 minutes.",
+"og": "Independent EV battery diagnostics on site | Tallinn & Harju County",
+"ogdesc": "Check the battery of a used electric or hybrid car before you buy. An accurate SoH report and a PDF certificate with QR verification on site."
+},
+"ru": {
+"title": "EVLAB | Независимый аудит тяговых батарей электромобилей с выездом",
+"desc": "Независимая диагностика высоковольтной батареи и предпокупочный аудит с выездом в Таллине и Харьюмаа. Оценка батареи в контексте ориентиров UN GTR No. 22 / Euro 7, на месте примерно за 15 минут.",
+"og": "Независимая диагностика батарей EV с выездом | Таллин и Харьюмаа",
+"ogdesc": "Проверьте тяговую батарею подержанного электромобиля или гибрида перед покупкой. Точный отчёт SoH и PDF-сертификат с QR-подтверждением на месте."
+}
+};
+  var SKIP = 'script,style,noscript,template,[class*="evd"]';
+  var ATTRS = ['placeholder', 'alt', 'aria-label', 'title'];
+  var saved = null;
+  try { saved = localStorage.getItem(STORE); } catch (e) {}
+  var cur = LANGS.indexOf(saved) >= 0 ? saved : 'et';
+  var origText = new WeakMap(), lastText = new WeakMap(), origAttr = new WeakMap();
+
+  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function translate(src, lang) {
+    if (lang === 'et') return src;
+    var m = src.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    var d = DICT[lang] || {};
+    var t = d[norm(m[2])];
+    return t === undefined ? src : m[1] + t + m[3];           // нет перевода — остаётся эстонский
+  }
+  function skipped(node) { var el = node.nodeType === 1 ? node : node.parentElement; return !el || !!el.closest(SKIP); }
+
+  function setText(node, lang) {
+    if (skipped(node)) return;
+    if (!origText.has(node) || node.nodeValue !== lastText.get(node)) origText.set(node, node.nodeValue);
+    var out = translate(origText.get(node), lang);
+    if (node.nodeValue !== out) node.nodeValue = out;
+    lastText.set(node, out);
+  }
+  function setAttr(el, name, lang) {
+    var cur = el.getAttribute(name);
+    if (cur === null || skipped(el)) return;
+    var st = origAttr.get(el) || {};
+    origAttr.set(el, st);
+    if (!st[name] || st[name].last !== cur) st[name] = { orig: cur, last: cur };
+    var out = translate(st[name].orig, lang);
+    if (out !== cur) el.setAttribute(name, out);
+    st[name].last = out;
+  }
+  function walk(root, lang) {
+    if (root.nodeType === 3) { setText(root, lang); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
+    var tw = document.createTreeWalker(root.nodeType === 9 ? root.body : root, NodeFilter.SHOW_TEXT);
+    var list = [], n;
+    while ((n = tw.nextNode())) list.push(n);
+    list.forEach(function (x) { setText(x, lang); });
+    var els = (root.nodeType === 1 ? [root] : []).concat(Array.prototype.slice.call(root.querySelectorAll('[placeholder],[alt],[aria-label],[title]')));
+    els.forEach(function (el) { ATTRS.forEach(function (a) { if (el.hasAttribute(a)) setAttr(el, a, lang); }); });
+  }
+  function setMeta(sel, val) { var el = document.querySelector(sel); if (el && val) el.setAttribute('content', val); }
+  function applyMeta(lang) {
+    var m = META[lang] || META.et;
+    document.title = m.title;
+    setMeta('meta[name="description"]', m.desc);
+    setMeta('meta[property="og:title"]', m.og);
+    setMeta('meta[property="og:description"]', m.ogdesc);
+    setMeta('meta[name="twitter:title"]', m.og);
+    setMeta('meta[name="twitter:description"]', m.ogdesc);
+  }
+  function apply(lang) {
+    cur = lang;
+    document.documentElement.setAttribute('lang', lang);
+    walk(document.body, lang);
+    applyMeta(lang);
+    document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+      var on = b.getAttribute('data-lang-btn') === lang;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.classList.toggle('is-on', on);
+    });
+    if (window.evdSetLang) window.evdSetLang(lang);            // виджет EVA — на тот же язык
+  }
+
+  window.evlabSetLang = function (l) {
+    if (LANGS.indexOf(l) < 0 || l === cur) return;
+    try { localStorage.setItem(STORE, l); } catch (e) {}
+    apply(l);
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-lang-btn]');
+    if (b) window.evlabSetLang(b.getAttribute('data-lang-btn'));
+  });
+
+  // динамически добавляемый текст (формы, результаты проверки) — переводится сразу
+  var mo = new MutationObserver(function (muts) {
+    muts.forEach(function (m) {
+      if (m.type === 'characterData') { setText(m.target, cur); return; }
+      m.addedNodes.forEach(function (n) { walk(n, cur); });
+      if (m.type === 'attributes') { if (ATTRS.indexOf(m.attributeName) >= 0) setAttr(m.target, m.attributeName, cur); }
+    });
+  });
+  function start() {
+    apply(cur);
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  window.addEventListener('load', function () { apply(cur); });  // после загрузки EVA — ещё раз синхронизировать
+})();
