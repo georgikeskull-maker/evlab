@@ -476,13 +476,15 @@
   var ATTRS = ['placeholder', 'alt', 'aria-label', 'title'];
   var saved = null;
   try { saved = localStorage.getItem(STORE); } catch (e) {}
-  // без сохранённого выбора — язык браузера (et / ru / en), иначе английский; выбор не сохраняется, пока пользователь сам не переключит
-  function detectLang() {
-    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-    for (var i = 0; i < list.length; i++) { var c = String(list[i] || '').slice(0, 2).toLowerCase(); if (LANGS.indexOf(c) >= 0) return c; }
-    return 'en';
+  // язык по умолчанию — эстонский. Приоритет: ?lang=et|ru|en в адресе, затем сохранённый выбор (localStorage), иначе et.
+  // Язык браузера не используется: краулеры и новые посетители видят эстонскую версию.
+  function initialLang() {
+    var q = null;
+    try { q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase(); } catch (e) {}
+    if (LANGS.indexOf(q) >= 0) return q;
+    return LANGS.indexOf(saved) >= 0 ? saved : 'et';
   }
-  var cur = LANGS.indexOf(saved) >= 0 ? saved : detectLang();
+  var cur = initialLang();
   var origText = new WeakMap(), lastText = new WeakMap(), origAttr = new WeakMap();
 
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
