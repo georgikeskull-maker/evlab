@@ -915,7 +915,7 @@
             if (!query) {
                 resultBox.innerHTML = `
                     <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center text-slate-400">
-                        Palun sisesta otsingusse sertifikaadi number (nt EV-20261029-153221).
+                        ${evlT('Palun sisesta otsingusse sertifikaadi number (nt EV-20261029-153221).')}
                     </div>
                 `;
                 return;
@@ -925,7 +925,7 @@
             if (!CERT_NO_RE.test(certNo)) {
                 resultBox.innerHTML = `
                     <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center text-slate-400">
-                        Palun sisesta sertifikaadi number kujul EV-AAAAKKPP-HHMMSS (nt EV-20261029-153221).
+                        ${evlT('Palun sisesta sertifikaadi number kujul EV-AAAAKKPP-HHMMSS (nt EV-20261029-153221).')}
                     </div>
                 `;
                 return;
@@ -1340,13 +1340,15 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-bold text-white">⚠️ AUTENTIMINE EBAÕNNESTUS</h3>
+                    <h3 class="text-lg font-bold text-white">${evlT('⚠️ AUTENTIMINE EBAÕNNESTUS')}</h3>
                     <p class="text-xs text-rose-300 mt-1 max-w-md mx-auto">
-                        Sertifikaadi digiallkiri ei kattu või QR-koodi andmeid on muudetud. Antud telemeetriat ei saa lugeda usaldusväärseks.
+                        ${evlT('Sertifikaadi digiallkiri ei kattu või QR-koodi andmeid on muudetud. Antud telemeetriat ei saa lugeda usaldusväärseks.')}
                     </p>
                 </div>
             `;
         }
+
+        function escHtml(v) { return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
         function renderNotFoundCard(query) {
             const resultBox = document.getElementById('verifyResult');
@@ -1357,9 +1359,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </div>
-                    <h3 class="text-lg font-bold text-white">Sertifikaati ei leitud</h3>
+                    <h3 class="text-lg font-bold text-white">${evlT('Sertifikaati ei leitud')}</h3>
                     <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">
-                        Päringule <span class="font-mono text-white">"${query}"</span> ei leitud EVLAB sertifikaatide registrist vastet. Kontrolli sertifikaadi numbrit või võta meiega ühendust.
+                        ${evlT('Päringule {q} ei leitud EVLAB sertifikaatide registrist vastet. Kontrolli sertifikaadi numbrit või võta meiega ühendust.', { q: '<span class="font-mono text-white">"' + escHtml(query) + '"</span>' })}
                     </p>
                 </div>
             `;
@@ -1428,7 +1430,7 @@
     }
     const lastSent = localStorage.getItem('last_lead_sent');
     if (lastSent && (Date.now() - parseInt(lastSent, 10)) < 60000) {
-        alert('Olete hiljuti päringu saatnud. Võtame teiega peagi ühendust!');
+        alert(evlT('Olete hiljuti päringu saatnud. Võtame teiega peagi ühendust!'));
         closeBookingModal();
         return;
     }
@@ -1441,7 +1443,7 @@
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                Saadan...
+                ${evlT('Saadan...')}
             `;
 
             const service = document.getElementById('modalService').value || 'Dünaamiline koormustest (135 €)';
@@ -1471,7 +1473,7 @@
                 submitBtn.classList.remove('from-sky-500', 'to-blue-600', 'hover:from-sky-400');
                 submitBtn.classList.add('bg-emerald-500', 'text-white');
                 const ref = String(res.data.record_id || '').slice(0, 8).toUpperCase();
-                submitBtn.innerHTML = '✓ Tellimus ja nõusolek kinnitatud' + (ref ? ' · ' + ref : '');
+                submitBtn.innerHTML = evlT('✓ Tellimus ja nõusolek kinnitatud') + (ref ? ' · ' + ref : '');
                 setTimeout(() => {
                     e.target.reset();
                     const oc2 = document.getElementById('orderConsent');
@@ -1484,18 +1486,18 @@
             }
 
             if (res.status === 422) {
-                alert('Palun kontrolli andmeid: nimi, telefon või e-post, registreerimismärk ja kinnitused.');
+                alert(evlT('Palun kontrolli andmeid: nimi, telefon või e-post, registreerimismärk ja kinnitused.'));
                 restoreBtn();
                 return;
             }
             if (res.status === 429) {
-                alert('Oled hiljuti palju päringuid saatnud. Proovi hiljem või helista +372 5551 6666.');
+                alert(evlT('Oled hiljuti palju päringuid saatnud. Proovi hiljem või helista +372 5551 6666.'));
                 restoreBtn();
                 return;
             }
 
             console.error('Submission error:', res.status);
-            alert('Päringut ei õnnestunud saata. Palun proovi uuesti või helista +372 5551 6666.');
+            alert(evlT('Päringut ei õnnestunud saata. Palun proovi uuesti või helista +372 5551 6666.'));
             restoreBtn();
         }
 

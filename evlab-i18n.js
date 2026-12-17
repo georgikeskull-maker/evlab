@@ -195,7 +195,16 @@
 "KRÜPTOGRAAFILINE DIGIALLKIRI (HMAC-SHA256):": "CRYPTOGRAPHIC DIGITAL SIGNATURE (HMAC-SHA256):",
 "DEMO · Kõik näitajad on demonstratiivsed, need ei ole kellegi sõiduki mõõtetulemus. Aku tervis (SoH 93,0 %) on UN GTR 22 orientiirist (80 %) kõrgemal. Elementide pingevahe 24 mV on lubatud piires (≤ 30 mV), nõrgim element #92. Temperatuuride vahemik 3,1–4,7 °C, veakoode ei tuvastatud.": "DEMO · All figures are illustrative and are not anyone's vehicle measurement. Battery health (SoH 93.0%) is above the UN GTR 22 guideline (80%). Cell voltage spread of 24 mV is within the allowed limit (≤ 30 mV), weakest element #92. Temperature range 3.1–4.7 °C, no fault codes detected.",
 "EESKUJULIK SEISUKORD: Aku üldine mahtuvus (SoH 93.8%) ja elementide tasakaal koormusel (ΔV 24.0 mV) on ideaalses seisukorras. Veakoode ega isolatsioonirikked ei tuvastatud. Sõiduk on tehniliselt heaks kiidetud ostutehinguks.": "EXCELLENT CONDITION: Overall battery capacity (SoH 93.8%) and cell balance under load (ΔV 24.0 mV) are in ideal condition. No fault codes or insulation faults detected. The vehicle is technically approved for a purchase.",
-"EESKUJULIK SEISUKORD: Aku üldine mahtuvus ja elementide tasakaal koormusel vastavad tootja normidele.": "EXCELLENT CONDITION: Overall battery capacity and cell balance under load meet the manufacturer's specifications."
+"EESKUJULIK SEISUKORD: Aku üldine mahtuvus ja elementide tasakaal koormusel vastavad tootja normidele.": "EXCELLENT CONDITION: Overall battery capacity and cell balance under load meet the manufacturer's specifications.",
+"Saadan...": "Sending...",
+"Palun sisesta otsingusse sertifikaadi number (nt EV-20261029-153221).": "Please enter a certificate number in the search box (e.g. EV-20261029-153221).",
+"Palun sisesta sertifikaadi number kujul EV-AAAAKKPP-HHMMSS (nt EV-20261029-153221).": "Please enter the certificate number in the format EV-AAAAKKPP-HHMMSS (e.g. EV-20261029-153221).",
+"Sertifikaati ei leitud": "Certificate not found",
+"⚠️ AUTENTIMINE EBAÕNNESTUS": "⚠️ AUTHENTICATION FAILED",
+"Sertifikaadi digiallkiri ei kattu või QR-koodi andmeid on muudetud. Antud telemeetriat ei saa lugeda usaldusväärseks.": "The certificate digital signature does not match, or the QR code data has been altered. This telemetry cannot be considered reliable.",
+"Päringule {q} ei leitud EVLAB sertifikaatide registrist vastet. Kontrolli sertifikaadi numbrit või võta meiega ühendust.": "No match for {q} was found in the EVLAB certificate register. Check the certificate number or contact us.",
+"TESTANDMED": "TEST DATA",
+"Sertifikaat:": "Certificate:"
 },
 "ru": {
 "EVLAB | Elektriautode veojõuakude sõltumatu audit kohalesõiduga": "EVLAB | Независимый аудит тяговых батарей электромобилей с выездом",
@@ -386,7 +395,16 @@
 "KRÜPTOGRAAFILINE DIGIALLKIRI (HMAC-SHA256):": "КРИПТОГРАФИЧЕСКАЯ ЭЛЕКТРОННАЯ ПОДПИСЬ (HMAC-SHA256):",
 "DEMO · Kõik näitajad on demonstratiivsed, need ei ole kellegi sõiduki mõõtetulemus. Aku tervis (SoH 93,0 %) on UN GTR 22 orientiirist (80 %) kõrgemal. Elementide pingevahe 24 mV on lubatud piires (≤ 30 mV), nõrgim element #92. Temperatuuride vahemik 3,1–4,7 °C, veakoode ei tuvastatud.": "DEMO · Все показатели условны и не являются результатом измерения чьего-либо автомобиля. Состояние батареи (SoH 93,0 %) выше ориентира UN GTR 22 (80 %). Разброс напряжения элементов 24 мВ в пределах допустимого (≤ 30 мВ), слабейший элемент #92. Диапазон температур 3,1–4,7 °C, коды ошибок не обнаружены.",
 "EESKUJULIK SEISUKORD: Aku üldine mahtuvus (SoH 93.8%) ja elementide tasakaal koormusel (ΔV 24.0 mV) on ideaalses seisukorras. Veakoode ega isolatsioonirikked ei tuvastatud. Sõiduk on tehniliselt heaks kiidetud ostutehinguks.": "ОТЛИЧНОЕ СОСТОЯНИЕ: общая ёмкость батареи (SoH 93,8 %) и баланс элементов под нагрузкой (ΔV 24,0 мВ) в идеальном состоянии. Коды ошибок и нарушения изоляции не обнаружены. Автомобиль технически одобрен для покупки.",
-"EESKUJULIK SEISUKORD: Aku üldine mahtuvus ja elementide tasakaal koormusel vastavad tootja normidele.": "ОТЛИЧНОЕ СОСТОЯНИЕ: общая ёмкость батареи и баланс элементов под нагрузкой соответствуют нормам производителя."
+"EESKUJULIK SEISUKORD: Aku üldine mahtuvus ja elementide tasakaal koormusel vastavad tootja normidele.": "ОТЛИЧНОЕ СОСТОЯНИЕ: общая ёмкость батареи и баланс элементов под нагрузкой соответствуют нормам производителя.",
+"Saadan...": "Отправляю...",
+"Palun sisesta otsingusse sertifikaadi number (nt EV-20261029-153221).": "Пожалуйста, введите номер сертификата в поиск (напр. EV-20261029-153221).",
+"Palun sisesta sertifikaadi number kujul EV-AAAAKKPP-HHMMSS (nt EV-20261029-153221).": "Пожалуйста, введите номер сертификата в формате EV-AAAAKKPP-HHMMSS (напр. EV-20261029-153221).",
+"Sertifikaati ei leitud": "Сертификат не найден",
+"⚠️ AUTENTIMINE EBAÕNNESTUS": "⚠️ ПРОВЕРКА ПОДЛИННОСТИ НЕ ПРОЙДЕНА",
+"Sertifikaadi digiallkiri ei kattu või QR-koodi andmeid on muudetud. Antud telemeetriat ei saa lugeda usaldusväärseks.": "Цифровая подпись сертификата не совпадает или данные QR-кода изменены. Эту телеметрию нельзя считать достоверной.",
+"Päringule {q} ei leitud EVLAB sertifikaatide registrist vastet. Kontrolli sertifikaadi numbrit või võta meiega ühendust.": "По запросу {q} в реестре сертификатов EVLAB совпадений не найдено. Проверьте номер сертификата или свяжитесь с нами.",
+"TESTANDMED": "ТЕСТОВЫЕ ДАННЫЕ",
+"Sertifikaat:": "Сертификат:"
 }
 };
   var META = {
@@ -476,6 +494,12 @@
     if (window.evdSetLang) window.evdSetLang(lang);            // виджет EVA — на тот же язык
   }
 
+  // перевод строки для JS-сообщений (alert, сообщения формы и сертификата); {имя} — подстановка
+  window.evlT = function (src, vars) {
+    var t = translate(src, cur);
+    if (vars) Object.keys(vars).forEach(function (k) { t = t.split('{' + k + '}').join(vars[k]); });
+    return t;
+  };
   window.evlabSetLang = function (l) {
     if (LANGS.indexOf(l) < 0 || l === cur) return;
     try { localStorage.setItem(STORE, l); } catch (e) {}
