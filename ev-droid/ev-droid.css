@@ -164,14 +164,20 @@
 }
 .evd-avatar { position: relative; width: 64px; height: 64px; flex: none; margin: -6px -4px -6px 0; }
 .evd-head { position: relative; z-index: 5; }
-.evd-title { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+.evd-title { min-width: 0; flex: 1; display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; justify-content: flex-start; }
 .evd-name {
   display: block; font-size: 34px; font-weight: 900; letter-spacing: .04em; line-height: 1.05; text-transform: none; white-space: nowrap;
   background: linear-gradient(90deg, #e0f7ff 0%, #38bdf8 55%, #2dd4bf 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
   filter: drop-shadow(0 0 8px rgba(56, 189, 248, .45));
 }
-.evd-role { display: block; font-size: 20px; font-weight: 800; line-height: 1.15; white-space: nowrap; background: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+/* «Инженер»: тот же шрифт, размер и градиент, что и имя EVA */
+.evd-role {
+  display: block; font-size: 34px; font-weight: 900; letter-spacing: .04em; line-height: 1.05; white-space: nowrap;
+  background: linear-gradient(90deg, #e0f7ff 0%, #38bdf8 55%, #2dd4bf 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, .45));
+}
 .evd-ctrls { display: flex; gap: 6px; align-items: center; flex: none; }
 .evd-langbtn, .evd-lang, .evd-icon {
   border: 1.5px solid transparent; background: linear-gradient(#0b1222, #0b1222) padding-box, linear-gradient(135deg, #38bdf8, #34d399) border-box;
@@ -234,7 +240,7 @@
 .evd-input input {
   flex: 1; min-width: 0; height: 42px; border-radius: 999px; padding: 0 16px;
   /* тёмное матовое стекло внутри, тонкий градиентный контур в стиле круглых кнопок */
-  background: linear-gradient(rgba(15, 23, 42, .55), rgba(15, 23, 42, .55)) padding-box, linear-gradient(135deg, rgba(56, 189, 248, .75), rgba(52, 211, 153, .75)) border-box;
+  background: linear-gradient(rgba(7, 13, 28, .84), rgba(7, 13, 28, .84)) padding-box, linear-gradient(135deg, rgba(56, 189, 248, .8), rgba(52, 211, 153, .8)) border-box;
   -webkit-backdrop-filter: blur(12px) saturate(130%); backdrop-filter: blur(12px) saturate(130%);
   border: 1.5px solid transparent;
   color: var(--evd-text); font-size: 15px; outline: none;
@@ -348,7 +354,7 @@
 @media (prefers-reduced-motion: reduce) { .evd-root .evd-act.is-loading svg { animation: none; } }
 
 /* --- крупная кнопка микрофона под приветствием --- */
-.evd-cta { align-self: flex-start; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: -2px 0 2px; animation: evd-in .25s ease both; }
+.evd-cta { align-self: stretch; width: 100%; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: -2px 0 2px; animation: evd-in .25s ease both; }
 .evd-micbig {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 56px; padding: 0 28px 0 22px; border-radius: 999px;
@@ -364,7 +370,7 @@
 .evd-micbig.rec { animation: evd-micrec 1.6s ease-in-out infinite; filter: saturate(1.15) brightness(1.05); }
 .evd-micbig.rec svg { animation: evd-micbeat 1.6s ease-in-out infinite; }
 .evd-ctahint {
-  margin-left: 14px; padding: 7px 16px; border-radius: 999px; font-size: 18px; font-weight: 800; line-height: 1.2;
+  margin-left: auto; padding: 7px 16px; border-radius: 999px; font-size: 18px; font-weight: 800; line-height: 1.2;
   /* отдельная капсула из тёмного матового стекла с тонким градиентным контуром */
   background: linear-gradient(rgba(15, 23, 42, .55), rgba(15, 23, 42, .55)) padding-box, linear-gradient(135deg, rgba(56, 189, 248, .75), rgba(52, 211, 153, .75)) border-box;
   border: 1.5px solid transparent; -webkit-backdrop-filter: blur(12px) saturate(130%); backdrop-filter: blur(12px) saturate(130%);
@@ -373,8 +379,6 @@
   background-clip: padding-box, border-box; color: #d8fff3;
 }
 .evd-role-em { font-size: 26px; font-weight: 900; letter-spacing: .02em; }
-/* телефон: капсула переносится под кнопку и не прижимается к левому краю */
-@media (max-width: 640px) { .evd-ctahint { margin-left: 44px; } }
 @keyframes evd-micpulse { 0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, .4), 0 8px 26px -4px rgba(45, 212, 191, .45); } 70%, 100% { box-shadow: 0 0 0 18px rgba(45, 212, 191, 0), 0 8px 26px -4px rgba(45, 212, 191, .45); } }
 @keyframes evd-micrec { 0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, .55), 0 0 0 0 rgba(56, 189, 248, .35), 0 8px 26px -4px rgba(45, 212, 191, .5); } 50% { box-shadow: 0 0 0 14px rgba(45, 212, 191, 0), 0 0 0 26px rgba(56, 189, 248, 0), 0 8px 30px -2px rgba(45, 212, 191, .7); } }
 @keyframes evd-micbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }

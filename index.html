@@ -273,10 +273,12 @@
       /* кнопка заказа: фиксированная высота и выравнивание по переключателю */
       #siteHeader .evlab-cta{height:2.75rem;line-height:1;align-self:center}
       /* нижние карточки: прозрачное матовое стекло с размытием фона */
-      .info-card.grad-frame{background:linear-gradient(rgba(15,23,42,.28),rgba(15,23,42,.28)) padding-box,linear-gradient(135deg,rgba(56,189,248,.75),rgba(52,211,153,.75)) border-box;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+      .info-card.grad-frame{position:relative;isolation:isolate;background:rgba(8,15,30,.5);border:1px solid transparent;-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+      .info-card.grad-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(56,189,248,.8),rgba(52,211,153,.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
       /* цельная градиентная рамка: контур идёт по всему периметру, без вложенных коробок */
       .grad-frame{border:1px solid transparent;border-radius:16px;background:linear-gradient(rgba(15,23,42,.55),rgba(15,23,42,.55)) padding-box,linear-gradient(135deg,#38bdf8,#34d399) border-box;-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);transition:box-shadow .3s,background .3s}
-      .info-card.grad-frame:hover{background:linear-gradient(rgba(15,23,42,.6),rgba(15,23,42,.6)) padding-box,linear-gradient(135deg,#7dd3fc,#6ee7b7) border-box;box-shadow:0 0 28px -4px rgba(45,212,191,.5)}
+      .info-card.grad-frame:hover{background:rgba(8,15,30,.62);box-shadow:0 0 28px -4px rgba(45,212,191,.5)}
+      .info-card.grad-frame:hover::before{background:linear-gradient(135deg,#7dd3fc,#6ee7b7)}
       /* кнопка заказа: тонкая градиентная рамка, яркий hover */
       #siteHeader .evlab-cta{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 4px 14px -4px rgba(56,189,248,.45)}
       #siteHeader .evlab-cta:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 0 24px -2px rgba(52,211,153,.65)}
@@ -1753,7 +1755,7 @@
             }
         });
     </script>
-<link rel="stylesheet" href="ev-droid/ev-droid.css?v=30">
+<link rel="stylesheet" href="ev-droid/ev-droid.css?v=31">
 <script src="evlab-consent.js?v=3" defer></script>
 <script>
         // шапка уезжает вверх при прокрутке вниз и возвращается при прокрутке вверх; EVA на телефоне скрывается при прокрутке вниз
@@ -1796,6 +1798,6 @@
         })();
     </script>
     <script src="evlab-i18n.js?v=8" defer></script>
-<script src="ev-droid/ev-droid.js?v=31" defer></script>
+<script src="ev-droid/ev-droid.js?v=32" defer></script>
 </body>
 </html>
