@@ -660,7 +660,7 @@
         <button type="button" class="evd-lang" data-lang="en">EN</button>
       </div>
     </div>
-    <button type="button" class="evd-icon evd-close" data-act="close" data-tt="close">✕</button>
+    <button type="button" class="evd-icon evd-close" data-act="close" data-tt="close"><span class="evd-x">✕</span></button>
   </div>
 </div>
 <div class="evd-msgs" aria-live="polite"></div>

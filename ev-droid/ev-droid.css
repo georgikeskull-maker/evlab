@@ -167,7 +167,7 @@
 }
 .evd-avatar { position: relative; width: 64px; height: 64px; flex: none; margin: -6px -4px -6px 0; }
 .evd-head { position: relative; z-index: 5; }
-.evd-title { min-width: 0; flex: 1; display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; justify-content: flex-start; }
+.evd-title { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }   /* роль — на второй строке под EVA */
 .evd-name {
   display: block; font-size: 34px; font-weight: 900; letter-spacing: .04em; line-height: 1.05; text-transform: none; white-space: nowrap;
   background: linear-gradient(90deg, #38bdf8, #34d399); /* как у кнопок сайта */
@@ -187,7 +187,7 @@
 }
 .evd-langbtn, .evd-lang { cursor: pointer; }
 .evd-langbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0; border-radius: 50%; padding: 0; color: var(--evd-text); font-size: 10px; line-height: 1; text-align: center; }
-.evd-langbtn .evd-langcur { display: block; font-size: 10px; font-weight: 700; line-height: 1; }
+.evd-langbtn .evd-langcur { display: block; font-size: 13px; font-weight: 700; line-height: 1; }
 .evd-icon.evd-star { font-size: 22px; line-height: 1; }   /* звёздочка: ~2× прежнего размера */
 .evd-langbtn svg { transition: transform .2s; }
 .evd-langbox.open .evd-langbtn svg { transform: rotate(180deg); }
@@ -196,6 +196,9 @@
 .evd-icon.evd-star { color: #FFD700; border-color: rgba(255, 215, 0, .45); background: rgba(255, 215, 0, .08); box-shadow: 0 0 10px -2px rgba(255, 215, 0, .35); }
 .evd-icon.evd-star:hover { color: #FFD700; border-color: rgba(255, 215, 0, .8); box-shadow: 0 0 14px -1px rgba(255, 215, 0, .55); }
 .evd-icon.evd-close { margin-left: 6px; }
+/* крестик EVA: зелёно-бирюзовый градиент и свечение */
+.evd-icon.evd-close .evd-x { font-size: 17px; font-weight: 700; line-height: 1; background: linear-gradient(135deg, #38bdf8, #34d399); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 0 6px rgba(52, 211, 153, .7)); }
+.evd-icon.evd-close { box-shadow: 0 0 12px -3px rgba(52, 211, 153, .55); }
 /* выпадающее стеклянное меню языка */
 .evd-langbox { position: relative; }
 .evd-langmenu {
@@ -353,7 +356,7 @@
 @media (prefers-reduced-motion: reduce) { .evd-root .evd-act.is-loading svg { animation: none; } }
 
 /* --- крупная кнопка микрофона под приветствием --- */
-.evd-cta { align-self: stretch; width: 100%; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: -2px 0 2px; animation: evd-in .25s ease both; }
+.evd-cta { align-self: stretch; width: 100%; justify-content: flex-end; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: -2px 0 2px; animation: evd-in .25s ease both; }
 .evd-micbig {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 56px; padding: 0 28px 0 22px; border-radius: 999px;
@@ -368,8 +371,9 @@
 .evd-micbig:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .evd-micbig.rec { animation: evd-micrec 1.6s ease-in-out infinite; filter: saturate(1.15) brightness(1.05); }
 .evd-micbig.rec svg { animation: evd-micbeat 1.6s ease-in-out infinite; }
+.evd-micbig { order: 2; }
 .evd-ctahint {
-  position: relative; isolation: isolate; margin-left: auto; padding: 7px 16px; border: 1px solid transparent; border-radius: 999px;
+  order: 1; position: relative; isolation: isolate; margin-left: 0; padding: 7px 16px; border: 1px solid transparent; border-radius: 999px;
   font: inherit; font-size: 18px; font-weight: 800; line-height: 1.2; color: #d8fff3; cursor: pointer;
   background: rgba(8, 15, 30, .55); -webkit-backdrop-filter: blur(12px) saturate(130%); backdrop-filter: blur(12px) saturate(130%);
 }
