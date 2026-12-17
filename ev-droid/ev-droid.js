@@ -800,6 +800,7 @@
   const vv = window.visualViewport;
   function syncViewport() {
     const mobile = window.matchMedia && matchMedia("(max-width: 640px)").matches;
+    document.documentElement.classList.toggle("evd-lock", !!isOpen && !!mobile);   // фон сайта не скроллится под окном EVA
     if (!vv || !isOpen || !mobile) {
       root.classList.remove("evd-vv");
       root.style.removeProperty("--evd-vh"); root.style.removeProperty("--evd-vt");
@@ -817,6 +818,9 @@
     vv.addEventListener("resize", syncViewport);
     vv.addEventListener("scroll", syncViewport);
   }
+  document.addEventListener("focusin", (e) => {
+    if (isOpen && e.target && e.target.closest && e.target.closest(".evd-panel")) { setTimeout(syncViewport, 150); setTimeout(syncViewport, 450); }
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || !isOpen) return;
     if (sheet && sheet.classList.contains("is-open")) openSheet(false);
@@ -1063,6 +1067,7 @@
     row.appendChild(mk("copy", ICON.copy, "copy"));
     if (CAN_SPEAK) row.appendChild(mk("speak", ICON.speaker, "speak"));
     node.appendChild(row);
+    msgs.scrollTop = msgs.scrollHeight;   // строка действий добавляется после набора текста — докручиваем до неё
     return row;
   }
   function onAct(b) {

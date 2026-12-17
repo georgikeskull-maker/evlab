@@ -310,6 +310,12 @@
   .evd-panel { right: 0; top: var(--evl-hdr, 81px); bottom: auto; width: 100%; height: calc(100vh - var(--evl-hdr, 81px)); height: calc(100dvh - var(--evl-hdr, 81px)); border-radius: 0; border-left: 0; border-right: 0; background: radial-gradient(110% 30% at 50% 0%, rgba(45, 212, 191, .13), transparent 70%), linear-gradient(165deg, rgba(15, 23, 42, .86), rgba(7, 13, 28, .92)); }
   /* JS (visualViewport) sets --evd-vh / --evd-vt while the panel is open, so the keyboard never covers the input */
   .evd-root.evd-vv .evd-panel { top: var(--evd-vt, 0px); bottom: auto; height: var(--evd-vh); }
+  /* непрозрачная подложка: текст страницы под окном не просвечивает */
+  .evd-panel { background-color: #0a1222; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* пока открыт чат на телефоне, страница сайта не прокручивается */
+  html.evd-lock, html.evd-lock body { overflow: hidden; overscroll-behavior: none; }
+  /* запас снизу: последняя строка ответа и её кнопки не прячутся за панелью быстрых кнопок */
+  .evd-msgs { padding-bottom: 24px; scroll-padding-bottom: 24px; }
   .evd-avatar { width: 56px; height: 56px; }
   /* iOS Safari zooms the page on focus when the font is < 16px */
   .evd-input input, .evd-field input, .evd-field select { font-size: 16px; }
