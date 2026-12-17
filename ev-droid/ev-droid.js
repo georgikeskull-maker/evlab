@@ -803,8 +803,11 @@
       root.style.removeProperty("--evd-vh"); root.style.removeProperty("--evd-vt");
       return;
     }
-    root.style.setProperty("--evd-vh", Math.round(vv.height) + "px");
-    root.style.setProperty("--evd-vt", Math.round(vv.offsetTop) + "px");
+    // окно не заходит на шапку: верх не выше её нижнего края (--evl-hdr), высота — до низа видимой области
+    const hh = parseFloat(getComputedStyle(root).getPropertyValue("--evl-hdr")) || 0;
+    const top = Math.max(vv.offsetTop, hh);
+    root.style.setProperty("--evd-vh", Math.max(0, Math.round(vv.offsetTop + vv.height - top)) + "px");
+    root.style.setProperty("--evd-vt", Math.round(top) + "px");
     root.classList.add("evd-vv");
     msgs.scrollTop = msgs.scrollHeight;
   }

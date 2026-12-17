@@ -126,23 +126,23 @@
 .evd-panel {
   position: fixed;
   right: calc(18px + env(safe-area-inset-right, 0px));
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  top: calc(var(--evl-hdr, 146px) + 12px);   /* открывается вниз от лаунчера, под шапкой */
   z-index: 9996;
   width: min(440px, calc(100vw - 24px));
-  height: min(680px, calc(100vh - 36px));   /* fallback: browsers without dvh */
-  height: min(680px, calc(100dvh - 36px));
+  height: min(680px, calc(100vh - var(--evl-hdr, 146px) - 30px));   /* fallback: browsers without dvh */
+  height: min(680px, calc(100dvh - var(--evl-hdr, 146px) - 30px));
   display: flex; flex-direction: column;
   background:
     radial-gradient(110% 38% at 50% 0%, rgba(45, 212, 191, .13), transparent 70%),
     radial-gradient(90% 40% at 100% 100%, rgba(56, 189, 248, .08), transparent 70%),
-    linear-gradient(165deg, rgba(15, 23, 42, .84), rgba(7, 13, 28, .92));
+    linear-gradient(165deg, rgba(15, 23, 42, .74), rgba(7, 13, 28, .84));
   -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid var(--evd-line);
   border-radius: 20px;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .04) inset, 0 0 40px -6px rgba(45, 212, 191, .22), 0 24px 60px rgba(0, 0, 0, .6);
   overflow: hidden;
-  transform-origin: 100% 100%;
-  opacity: 0; transform: translateY(16px) scale(.86);
+  transform-origin: 100% 0;
+  opacity: 0; transform: translateY(-12px) scale(.9);
   visibility: hidden; pointer-events: none;
   transition: opacity .32s ease, transform .42s cubic-bezier(.2, .9, .25, 1.08), visibility 0s linear .42s;
 }
@@ -165,21 +165,21 @@
 .evd-head { position: relative; z-index: 5; }
 .evd-title { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
 .evd-name {
-  display: block; font-size: 17px; font-weight: 800; letter-spacing: .06em; line-height: 1.1; text-transform: none; white-space: nowrap;
+  display: block; font-size: 34px; font-weight: 900; letter-spacing: .04em; line-height: 1.05; text-transform: none; white-space: nowrap;
   background: linear-gradient(90deg, #e0f7ff 0%, #38bdf8 55%, #2dd4bf 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
   filter: drop-shadow(0 0 8px rgba(56, 189, 248, .45));
 }
-.evd-role { display: block; font-size: 11px; font-weight: 500; opacity: .72; color: var(--evd-text); line-height: 1.2; white-space: nowrap; }
+.evd-role { display: block; font-size: 20px; font-weight: 800; line-height: 1.15; white-space: nowrap; background: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 .evd-ctrls { display: flex; gap: 6px; align-items: center; flex: none; }
 .evd-langbtn, .evd-lang, .evd-icon {
-  border: 1px solid var(--evd-cyan-faint); background: rgba(148, 163, 184, .06);
-  border-radius: 9px; height: 28px; min-width: 30px; padding: 0 7px;
+  border: 1.5px solid transparent; background: linear-gradient(#0b1222, #0b1222) padding-box, linear-gradient(135deg, #38bdf8, #34d399) border-box;
+  border-radius: 50%; width: 38px; height: 38px; min-width: 38px; padding: 0;
   font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--evd-muted);
   transition: color .2s, border-color .2s, background .2s, box-shadow .2s;
 }
 .evd-langbtn, .evd-lang { cursor: pointer; }
-.evd-langbtn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 999px; padding: 0 10px; color: var(--evd-text); }
+.evd-langbtn { display: inline-flex; align-items: center; justify-content: center; gap: 3px; border-radius: 50%; padding: 0; color: var(--evd-text); }
 .evd-langbtn svg { transition: transform .2s; }
 .evd-langbox.open .evd-langbtn svg { transform: rotate(180deg); }
 .evd-langbtn:hover, .evd-lang:hover, .evd-icon:hover { color: var(--evd-text); border-color: var(--evd-cyan-dim); }
@@ -194,7 +194,7 @@
 }
 .evd-langmenu::before { content: ""; position: absolute; inset: 6px 0 0 0; border-radius: 12px; background: rgba(15, 23, 42, .82);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--evd-cyan-dim); box-shadow: 0 10px 28px rgba(0, 0, 0, .5); }
-.evd-langmenu .evd-lang { position: relative; margin: 0 4px; border-color: transparent; background: transparent; }
+.evd-langmenu .evd-lang { position: relative; margin: 0 4px; border: 1.5px solid transparent; background: linear-gradient(#0b1222, #0b1222) padding-box, linear-gradient(135deg, #38bdf8, #34d399) border-box; }
 .evd-langmenu .evd-lang:first-child { margin-top: 4px; } .evd-langmenu .evd-lang:last-child { margin-bottom: 4px; }
 .evd-langbox.open .evd-langmenu { display: flex; }
 .evd-langbox.shut .evd-langmenu { display: none !important; }
@@ -235,7 +235,7 @@
 }
 .evd-input input:focus { border-color: var(--evd-teal); box-shadow: 0 0 0 3px rgba(45, 212, 191, .16); }
 .evd-input input::placeholder { color: #5f8297; }
-.evd-btn { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--evd-cyan-dim); background: rgba(56, 189, 248, .09); display: grid; place-items: center; transition: background .2s, box-shadow .2s; }
+.evd-btn { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid transparent; background: linear-gradient(#0b1222, #0b1222) padding-box, linear-gradient(135deg, #38bdf8, #34d399) border-box; display: grid; place-items: center; transition: background .2s, box-shadow .2s; }
 .evd-btn.send { background: linear-gradient(135deg, var(--evd-cyan), var(--evd-teal)); color: #04161c; border-color: transparent; box-shadow: 0 4px 14px rgba(45, 212, 191, .3); }
 .evd-btn.rec { background: linear-gradient(135deg, var(--evd-teal), var(--evd-emerald)); color: #04161c; border-color: transparent; animation: evd-micsoft 1.8s ease-in-out infinite; }
 @keyframes evd-pulse { 50% { opacity: .45; } }
@@ -286,7 +286,7 @@
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 640px) {
   .evd-launcher { width: 83px; height: 83px; right: calc(12px + env(safe-area-inset-right, 0px)); top: calc(var(--evl-hdr, 81px) + 8px); }   /* компактнее на телефоне */
-  .evd-panel { right: 0; bottom: 0; width: 100%; height: 100vh; height: 100dvh; border-radius: 0; border-left: 0; border-right: 0; background: radial-gradient(110% 30% at 50% 0%, rgba(45, 212, 191, .13), transparent 70%), linear-gradient(165deg, rgba(15, 23, 42, .95), rgba(7, 13, 28, .97)); }
+  .evd-panel { right: 0; top: var(--evl-hdr, 81px); bottom: auto; width: 100%; height: calc(100vh - var(--evl-hdr, 81px)); height: calc(100dvh - var(--evl-hdr, 81px)); border-radius: 0; border-left: 0; border-right: 0; background: radial-gradient(110% 30% at 50% 0%, rgba(45, 212, 191, .13), transparent 70%), linear-gradient(165deg, rgba(15, 23, 42, .86), rgba(7, 13, 28, .92)); }
   /* JS (visualViewport) sets --evd-vh / --evd-vt while the panel is open, so the keyboard never covers the input */
   .evd-root.evd-vv .evd-panel { top: var(--evd-vt, 0px); bottom: auto; height: var(--evd-vh); }
   .evd-avatar { width: 56px; height: 56px; }
@@ -299,7 +299,7 @@
 }
 /* touch targets >= 40px on phones / touch screens */
 @media (max-width: 640px), (pointer: coarse) {
-  .evd-langbtn, .evd-lang, .evd-icon { height: 40px; min-width: 40px; font-size: 12px; }
+  .evd-langbtn, .evd-lang, .evd-icon { width: 40px; height: 40px; min-width: 40px; font-size: 12px; }
   .evd-ctrls { gap: 4px; }
   .evd-btn { width: 44px; height: 44px; }
   .evd-input input, .evd-field input, .evd-field select { height: 44px; }
@@ -309,7 +309,7 @@
 }
 /* narrow phones: slightly tighter header controls so the assistant name "EVA · …" stays readable */
 @media (max-width: 420px) {
-  .evd-langbtn, .evd-lang, .evd-icon { min-width: 36px; height: 38px; padding: 0 4px; }
+  .evd-langbtn, .evd-lang, .evd-icon { width: 40px; min-width: 40px; height: 40px; padding: 0; }
   .evd-langbtn { padding: 0 8px; }
   .evd-ctrls { gap: 3px; }
 }
@@ -357,7 +357,7 @@
 .evd-micbig:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .evd-micbig.rec { animation: evd-micrec 1.6s ease-in-out infinite; filter: saturate(1.15) brightness(1.05); }
 .evd-micbig.rec svg { animation: evd-micbeat 1.6s ease-in-out infinite; }
-.evd-ctahint { font-size: 13px; color: var(--evd-muted); }
+.evd-ctahint { font-size: 24px; font-weight: 800; line-height: 1.2; background: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 @keyframes evd-micpulse { 0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, .4), 0 8px 26px -4px rgba(45, 212, 191, .45); } 70%, 100% { box-shadow: 0 0 0 18px rgba(45, 212, 191, 0), 0 8px 26px -4px rgba(45, 212, 191, .45); } }
 @keyframes evd-micrec { 0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, .55), 0 0 0 0 rgba(56, 189, 248, .35), 0 8px 26px -4px rgba(45, 212, 191, .5); } 50% { box-shadow: 0 0 0 14px rgba(45, 212, 191, 0), 0 0 0 26px rgba(56, 189, 248, 0), 0 8px 30px -2px rgba(45, 212, 191, .7); } }
 @keyframes evd-micbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }

@@ -273,8 +273,8 @@
       /* кнопка заказа: фиксированная высота и выравнивание по переключателю */
       #siteHeader .evlab-cta{height:2.75rem;line-height:1;align-self:center}
       /* цельная градиентная рамка: контур идёт по всему периметру, без вложенных коробок */
-      .grad-frame{border:1px solid transparent;border-radius:16px;background:linear-gradient(#0f172a,#0f172a) padding-box,linear-gradient(135deg,#38bdf8,#34d399) border-box;transition:box-shadow .3s,background .3s}
-      .info-card.grad-frame:hover{background:linear-gradient(#0f172a,#0f172a) padding-box,linear-gradient(135deg,#7dd3fc,#6ee7b7) border-box;box-shadow:0 0 28px -4px rgba(45,212,191,.5)}
+      .grad-frame{border:1px solid transparent;border-radius:16px;background:linear-gradient(rgba(15,23,42,.55),rgba(15,23,42,.55)) padding-box,linear-gradient(135deg,#38bdf8,#34d399) border-box;-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);transition:box-shadow .3s,background .3s}
+      .info-card.grad-frame:hover{background:linear-gradient(rgba(15,23,42,.6),rgba(15,23,42,.6)) padding-box,linear-gradient(135deg,#7dd3fc,#6ee7b7) border-box;box-shadow:0 0 28px -4px rgba(45,212,191,.5)}
       /* кнопка заказа: тонкая градиентная рамка, яркий hover */
       #siteHeader .evlab-cta{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 4px 14px -4px rgba(56,189,248,.45)}
       #siteHeader .evlab-cta:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 0 24px -2px rgba(52,211,153,.65)}
@@ -1750,7 +1750,7 @@
             }
         });
     </script>
-<link rel="stylesheet" href="ev-droid/ev-droid.css?v=24">
+<link rel="stylesheet" href="ev-droid/ev-droid.css?v=25">
 <script src="evlab-consent.js?v=3" defer></script>
 <script>
         // шапка уезжает вверх при прокрутке вниз и возвращается при прокрутке вверх; EVA на телефоне скрывается при прокрутке вниз
@@ -1793,6 +1793,6 @@
         })();
     </script>
     <script src="evlab-i18n.js?v=8" defer></script>
-<script src="ev-droid/ev-droid.js?v=26" defer></script>
+<script src="ev-droid/ev-droid.js?v=27" defer></script>
 </body>
 </html>
