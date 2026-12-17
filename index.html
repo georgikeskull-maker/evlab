@@ -259,17 +259,18 @@
       .lang-switch.is-compact.is-open{position:absolute;top:calc(100% + 6px);right:0;flex-direction:column;align-items:stretch;background:#020617;border-color:#1e293b;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:60}
     </style>
     <style id="lang-round-css">
-      /* круглый медальон языка: градиентное кольцо, ровный круг; раскрытый список — столбик кружков */
-      #siteHeader .lang-switch.is-compact{width:2.75rem;height:2.75rem;padding:2px;border:0;border-radius:9999px;background:linear-gradient(135deg,#38bdf8,#34d399);display:inline-flex;align-items:center;justify-content:center;transition:box-shadow .3s}
-      #siteHeader .lang-switch.is-compact:hover{box-shadow:0 0 18px -2px rgba(52,211,153,.55)}
-      #siteHeader .lang-switch.is-compact button{width:100%;height:100%;border-radius:9999px;padding:0;display:flex;align-items:center;justify-content:center;background:#0b1222;color:#e0f2fe;font-size:11px;font-weight:800;letter-spacing:.03em}
-      #siteHeader .lang-switch.is-compact button[aria-pressed="true"]{background:#0b1222;color:#e0f2fe}
-      #siteHeader .lang-switch.is-compact button[aria-pressed="true"]::after{display:none}
+      /* языковой переключатель: каждый пункт — отдельный круглый медальон с градиентным кольцом; фиксированная высота 44 px */
+      #siteHeader .lang-switch.is-compact{position:relative;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:9999px;background:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;flex:none}
+      #siteHeader .lang-switch.is-compact button{width:2.75rem;height:2.75rem;flex:none;border-radius:9999px;padding:0;display:flex;align-items:center;justify-content:center;border:2px solid transparent;background:linear-gradient(#0b1222,#0b1222) padding-box,linear-gradient(135deg,#38bdf8,#34d399) border-box;color:#e0f2fe;font-size:11px;font-weight:800;letter-spacing:.03em;transition:box-shadow .3s,background .3s}
+      #siteHeader .lang-switch.is-compact button::after{display:none}
+      #siteHeader .lang-switch.is-compact button:hover{box-shadow:0 0 18px -2px rgba(52,211,153,.55)}
+      #siteHeader .lang-switch.is-compact button[aria-pressed="true"]{background:linear-gradient(135deg,#38bdf8,#34d399);color:#020617}
       #siteHeader .lang-switch.is-compact button:not([aria-pressed="true"]){display:none}
+      #siteHeader .lang-switch.is-compact.is-open{position:absolute;top:calc(100% + 8px);right:0;width:auto;height:auto;flex-direction:column;align-items:flex-end;gap:8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;z-index:60}
       #siteHeader .lang-switch.is-compact.is-open button{display:flex}
-      #siteHeader .lang-switch.is-compact.is-open{width:auto;height:auto;border-radius:1.4rem;flex-direction:column;align-items:stretch;gap:3px;padding:3px}
-      #siteHeader .lang-switch.is-compact.is-open button{width:2.75rem;height:2.75rem;flex:none}
-      #siteHeader .lang-switch.is-compact.is-open button[aria-pressed="true"]{background:linear-gradient(135deg,#38bdf8,#34d399);color:#020617}
+      #siteHeader .lang-switch.is-compact.is-open button[aria-pressed="false"]{background:linear-gradient(#0b1222,#0b1222) padding-box,linear-gradient(135deg,#38bdf8,#34d399) border-box}
+      /* кнопка заказа: фиксированная высота и выравнивание по переключателю */
+      #siteHeader .evlab-cta{height:2.75rem;line-height:1;align-self:center}
       /* цельная градиентная рамка: контур идёт по всему периметру, без вложенных коробок */
       .grad-frame{border:1px solid transparent;border-radius:16px;background:linear-gradient(#0f172a,#0f172a) padding-box,linear-gradient(135deg,#38bdf8,#34d399) border-box;transition:box-shadow .3s,background .3s}
       .info-card.grad-frame:hover{background:linear-gradient(#0f172a,#0f172a) padding-box,linear-gradient(135deg,#7dd3fc,#6ee7b7) border-box;box-shadow:0 0 28px -4px rgba(45,212,191,.5)}
@@ -311,18 +312,6 @@
             </div>
             </a>
 
-            <nav class="hidden min-[1440px]:flex items-center gap-5 text-xs font-semibold tracking-wide text-slate-300 whitespace-nowrap">
-                <a href="#teenused" class="hover:text-sky-400 transition-colors">Teenused</a>
-                <a href="#hinnad" class="hover:text-sky-400 transition-colors">Hinnad</a>
-                <a href="#kontroll" class="hover:text-sky-400 transition-colors flex items-center gap-1.5 text-emerald-400 font-semibold">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    Sertifikaadi kontroll
-                </a>
-                <a href="#eelised" class="hover:text-sky-400 transition-colors">Eelised</a>
-                <a href="#kontakt" class="hover:text-sky-400 transition-colors">Kontakt</a>
-            </nav>
 
             <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
                 <div class="relative">
