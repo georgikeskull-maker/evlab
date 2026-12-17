@@ -108,10 +108,11 @@
 .evd-bubble {
   position: absolute; top: 28%; right: calc(100% + 14px);
   white-space: nowrap; padding: 8px 14px; border-radius: 16px 16px 4px 16px;
-  background: rgba(15, 23, 42, .68); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border: 1px solid var(--evd-line); color: #fff;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: linear-gradient(rgba(15, 23, 42, .72), rgba(15, 23, 42, .72)) padding-box, linear-gradient(135deg, #38bdf8, #34d399) border-box;
+  border: 1.5px solid transparent; color: #e6fff8;
   font-size: 13px; font-weight: 700; letter-spacing: .01em; line-height: 1.2;
-  box-shadow: 0 0 18px -4px rgba(45, 212, 191, .35), 0 6px 18px rgba(0, 0, 0, .35);
+  box-shadow: 0 0 18px -4px rgba(52, 211, 153, .45), 0 6px 18px rgba(0, 0, 0, .35);
   cursor: pointer; animation: evd-bubble 4.4s ease-in-out infinite;
 }
 .evd-bubble.is-right { right: auto; left: calc(100% + 14px); border-radius: 16px 16px 16px 4px; }

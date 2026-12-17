@@ -272,6 +272,8 @@
       #siteHeader .lang-switch.is-compact.is-open button[aria-pressed="false"]{background:linear-gradient(#0b1222,#0b1222) padding-box,linear-gradient(135deg,#38bdf8,#34d399) border-box}
       /* кнопка заказа: фиксированная высота и выравнивание по переключателю */
       #siteHeader .evlab-cta{height:2.75rem;line-height:1;align-self:center}
+      /* нижние карточки: прозрачное матовое стекло с размытием фона */
+      .info-card.grad-frame{background:linear-gradient(rgba(15,23,42,.28),rgba(15,23,42,.28)) padding-box,linear-gradient(135deg,rgba(56,189,248,.75),rgba(52,211,153,.75)) border-box;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
       /* цельная градиентная рамка: контур идёт по всему периметру, без вложенных коробок */
       .grad-frame{border:1px solid transparent;border-radius:16px;background:linear-gradient(rgba(15,23,42,.55),rgba(15,23,42,.55)) padding-box,linear-gradient(135deg,#38bdf8,#34d399) border-box;-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);transition:box-shadow .3s,background .3s}
       .info-card.grad-frame:hover{background:linear-gradient(rgba(15,23,42,.6),rgba(15,23,42,.6)) padding-box,linear-gradient(135deg,#7dd3fc,#6ee7b7) border-box;box-shadow:0 0 28px -4px rgba(45,212,191,.5)}
@@ -284,6 +286,7 @@
       #siteHeader .cert-check{color:transparent;transition:filter .3s}
       #siteHeader .cert-check-text{font-size:1.375rem;line-height:1.2;font-weight:800;letter-spacing:.01em;background:linear-gradient(90deg,#38bdf8,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
       #siteHeader .cert-check-icon{transition:filter .3s,transform .3s}
+      @media (min-width:1280px){ #siteHeader .cert-check-text{font-size:2rem} #siteHeader .cert-check-icon{width:2.5rem;height:2.5rem} }
       #siteHeader .cert-check:hover{filter:drop-shadow(0 0 8px rgba(56,189,248,.55)) drop-shadow(0 0 14px rgba(52,211,153,.4))}
       #siteHeader .cert-check:hover .cert-check-icon{transform:scale(1.08)}
       #siteHeader .cert-check:focus-visible{outline:2px solid #38bdf8;outline-offset:6px;border-radius:8px}
@@ -1750,7 +1753,7 @@
             }
         });
     </script>
-<link rel="stylesheet" href="ev-droid/ev-droid.css?v=25">
+<link rel="stylesheet" href="ev-droid/ev-droid.css?v=26">
 <script src="evlab-consent.js?v=3" defer></script>
 <script>
         // шапка уезжает вверх при прокрутке вниз и возвращается при прокрутке вверх; EVA на телефоне скрывается при прокрутке вниз
@@ -1793,6 +1796,6 @@
         })();
     </script>
     <script src="evlab-i18n.js?v=8" defer></script>
-<script src="ev-droid/ev-droid.js?v=27" defer></script>
+<script src="ev-droid/ev-droid.js?v=28" defer></script>
 </body>
 </html>
