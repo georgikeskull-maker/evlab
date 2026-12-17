@@ -280,12 +280,13 @@
       #siteHeader .evlab-cta:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 0 24px -2px rgba(52,211,153,.65)}
     </style>
     <style id="cert-check-css">
-      /* ссылка «Проверка сертификата» в шапке: без рамки, плавное сине-зелёное свечение при наведении */
-      #siteHeader .cert-check{color:#f1f5f9;transition:color .3s,text-shadow .3s}
+      /* «Проверка сертификата» в шапке: крупный жирный текст и два щита в едином сине-зелёном градиенте; без рамки */
+      #siteHeader .cert-check{color:transparent;transition:filter .3s}
+      #siteHeader .cert-check-text{font-size:1.375rem;line-height:1.2;font-weight:800;letter-spacing:.01em;background:linear-gradient(90deg,#38bdf8,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
       #siteHeader .cert-check-icon{transition:filter .3s,transform .3s}
-      #siteHeader .cert-check:hover,#siteHeader .cert-check:focus-visible{color:#e0fdf4;text-shadow:0 0 12px rgba(56,189,248,.55),0 0 18px rgba(52,211,153,.35)}
-      #siteHeader .cert-check:hover .cert-check-icon{filter:drop-shadow(0 0 6px rgba(52,211,153,.8)) drop-shadow(0 0 10px rgba(56,189,248,.5));transform:scale(1.08)}
-      #siteHeader .cert-check:focus-visible{outline:2px solid #38bdf8;outline-offset:4px;border-radius:6px}
+      #siteHeader .cert-check:hover{filter:drop-shadow(0 0 8px rgba(56,189,248,.55)) drop-shadow(0 0 14px rgba(52,211,153,.4))}
+      #siteHeader .cert-check:hover .cert-check-icon{transform:scale(1.08)}
+      #siteHeader .cert-check:focus-visible{outline:2px solid #38bdf8;outline-offset:6px;border-radius:8px}
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white antialiased min-h-screen flex flex-col justify-between">
@@ -308,8 +309,8 @@
     </div>
 
     <header id="siteHeader" class="sticky top-0 z-40 w-full glass-panel border-b border-slate-800/80 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-28 flex items-center justify-between gap-3 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-            <a href="/" class="flex items-center gap-3 group shrink-0 md:justify-self-start">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-28 flex items-center justify-between gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+            <a href="/" class="flex items-center gap-3 group shrink-0 lg:justify-self-start">
                 <div class="flex items-center gap-3 select-none" aria-label="EVLAB — Battery Health">
                 <img src="evlab-emblem-header.png" width="480" height="487" alt="" class="block h-[3.6rem] sm:h-24 w-auto flex-shrink-0">
                 <div class="flex flex-col items-stretch sm:items-start">
@@ -322,17 +323,22 @@
             </a>
 
 
-            <a href="#kontroll" class="cert-check hidden md:inline-flex items-center gap-2.5 whitespace-nowrap justify-self-center" aria-label="Sertifikaadi kontroll · Проверка сертификата · Certificate verification">
-                <svg viewBox="0 0 24 24" fill="none" stroke="url(#evlShieldGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="cert-check-icon w-6 h-6 shrink-0" aria-hidden="true">
+            <a href="#kontroll" class="cert-check hidden lg:inline-flex items-center gap-3 whitespace-nowrap justify-self-center" aria-label="Sertifikaadi kontroll · Проверка сертификата · Certificate verification">
+                <svg viewBox="0 0 24 24" fill="none" stroke="url(#evlShieldGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="cert-check-icon w-8 h-8 shrink-0" aria-hidden="true">
                     <defs><linearGradient id="evlShieldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
                     <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/>
                     <path d="M9 12l2 2 4-4"/>
                 </svg>
-                <span data-lang-only="et" class="cert-check-text text-base font-medium text-slate-100">Sertifikaadi kontroll</span>
-                <span data-lang-only="ru" class="cert-check-text text-base font-medium text-slate-100">Проверка сертификата</span>
-                <span data-lang-only="en" class="cert-check-text text-base font-medium text-slate-100">Certificate verification</span>
+                <span data-lang-only="et" class="cert-check-text">Sertifikaadi kontroll</span>
+                <span data-lang-only="ru" class="cert-check-text">Проверка сертификата</span>
+                <span data-lang-only="en" class="cert-check-text">Certificate verification</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="url(#evlShieldGrad2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="cert-check-icon w-8 h-8 shrink-0" aria-hidden="true">
+                    <defs><linearGradient id="evlShieldGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+                    <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
             </a>
-            <div class="flex items-center gap-3 shrink-0 whitespace-nowrap md:justify-self-end">
+            <div class="flex items-center gap-3 shrink-0 whitespace-nowrap lg:justify-self-end">
                 <div class="relative h-11 w-11 shrink-0">
                     <div class="lang-switch is-compact" role="group" aria-label="Keel · Language · Язык">
                         <button type="button" data-lang-btn="et" aria-pressed="true">ET</button>
