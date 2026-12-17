@@ -1124,11 +1124,13 @@
                 const bxP = xP(mi), byP = yP(sm[mi]);
                 // справа от точки минимума со сдвигом вниз; зажат внутри поля: слева ≥6px, справа — ширина бейджа ≈162px
                 // сторона: справа от точки (если она в левой половине поля) или слева (в правой); зажато внутри поля
+                // отступ вдвое дальше прежнего (было 12/10 px → 24/20 px); бейдж стыкуется углом к точке:
+                // точка в правой половине — бейдж слева, его правый верхний угол у точки; иначе — левый верхний угол у точки
                 const badgeLeft = bxP > 50
-                    ? `clamp(6px, calc(${bxP.toFixed(2)}% - 164px), calc(100% - 162px))`
-                    : `clamp(6px, calc(${bxP.toFixed(2)}% + 12px), calc(100% - 162px))`;
-                // вертикаль: на 10px ниже точки, но не ниже низа поля (36px — высота бейджа с отступом)
-                const badgeTop = `min(calc(${byP.toFixed(2)}% + 10px), calc(100% - 36px))`;
+                    ? `clamp(6px, calc(${bxP.toFixed(2)}% - 24px - 162px), calc(100% - 162px))`
+                    : `clamp(6px, calc(${bxP.toFixed(2)}% + 24px), calc(100% - 162px))`;
+                // вертикаль: на 20px ниже точки, но не ниже низа поля (36px — высота бейджа с отступом)
+                const badgeTop = `min(calc(${byP.toFixed(2)}% + 20px), calc(100% - 36px))`;
                 const gl = (v, dash) => `<line x1="0" x2="1000" y1="${yP(v).toFixed(2)}" y2="${yP(v).toFixed(2)}" vector-effect="non-scaling-stroke" stroke="${dash ? '#475569' : '#1e293b'}" stroke-width="1"${dash ? ' stroke-dasharray="4 4"' : ''}/>`;
                 const lab = 'absolute text-xs text-slate-400 whitespace-nowrap';
                 const fmtAx = (v) => String(Number(v.toFixed(3)));   // 3.750 -> 3.75
