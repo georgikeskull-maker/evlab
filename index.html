@@ -300,6 +300,9 @@
       #siteHeader .cert-check:hover .cert-check-icon{transform:scale(1.08)}
       #siteHeader .cert-check:focus-visible{outline:2px solid #38bdf8;outline-offset:6px;border-radius:8px}
       /* hero: отступ сверху, чтобы заголовок начинался ниже плавающей EVA в правом верхнем углу (планшет и ландшафт телефона) */
+      /* первый кадр = видовой экран минус шапка: следующая секция не подтягивается в первый экран */
+      .hero-sec{min-height:calc(100svh - 81px)}
+      @media (min-width:640px){ .hero-sec{min-height:calc(100svh - 146px)} }
       @media (min-width:641px) and (max-width:1279px){ .hero-sec{padding-top:8.5rem!important} }
       @media (max-height:520px) and (orientation:landscape){ .hero-sec{padding-top:8rem!important} }
     </style>
