@@ -173,7 +173,7 @@
 .evd-wm { display: block; height: 34px; width: auto; max-width: none; overflow: visible; }
 /* ENGINEER: капс, как BATTERY HEALTH на логотипе — вес 800, белый, широкая разрядка */
 .evd-role {
-  display: block; font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: .65em; line-height: 10px; text-transform: uppercase; white-space: nowrap; color: #fff;
+  display: block; font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: .8em; line-height: 10px; margin-right: -.8em; text-transform: uppercase; white-space: nowrap; color: #fff;
 }
 .evd-ctrls { display: flex; gap: 6px; align-items: center; flex: none; }
 .evd-langbtn, .evd-lang, .evd-icon {
@@ -329,6 +329,7 @@
 @media (max-width: 420px) {
   .evd-avatar { width: 68px; height: 68px; margin: -18px 0 -18px 0; }  /* аватар x2 к прежнему 38 px; отрицательные отступы не раздувают шапку */
   .evd-head { gap: 6px; padding-left: 10px; padding-right: 8px; }
+  .evd-title { margin-left: 4px; }   /* зазор аватар → EVA ~ отступу аватара от края */
 }
 /* touch targets >= 40px on phones / touch screens */
 @media (max-width: 640px), (pointer: coarse) {
@@ -361,7 +362,7 @@
   .evd-avatar { width: 47px; height: 47px; margin: -2px 0; }
   .evd-wm { height: 27px; }
   .evd-name { height: 30px; }
-  .evd-role { font-size: 8px; letter-spacing: .77em; }
+  .evd-role { font-size: 8px; letter-spacing: .87em; margin-right: -.87em; }
   .evd-msgs { padding-top: 8px; padding-bottom: 12px; }
   .evd-input { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
   .evd-input textarea, .evd-input input { height: 40px; }
