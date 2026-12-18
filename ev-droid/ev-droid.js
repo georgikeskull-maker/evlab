@@ -619,7 +619,7 @@
     panel.innerHTML = `
 <div class="evd-head">
   <div class="evd-avatar"></div>
-  <div class="evd-title"><b id="evd-title" class="evd-name"><svg class="evd-wm" viewBox="0 0 161 63" role="img" aria-label="EVA" focusable="false"><defs><linearGradient id="evdWmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9f7ff"/><stop offset=".45" stop-color="#22d3ee"/><stop offset="1" stop-color="#0a6aa8"/></linearGradient></defs><g fill="#03305a" transform="translate(2.5 3)"><path d="M0,0H44V11H14V23H40V34H14V49H44V60H0Z"/><path d="M50,0H63L74,40L85,0H98L78,60H70Z"/><path fill-rule="evenodd" d="M104,60L121,0H139L156,60H142L138,45H122L118,60Z M126,33H134L130,15Z"/></g><g fill="url(#evdWmG)"><path d="M0,0H44V11H14V23H40V34H14V49H44V60H0Z"/><path d="M50,0H63L74,40L85,0H98L78,60H70Z"/><path fill-rule="evenodd" d="M104,60L121,0H139L156,60H142L138,45H122L118,60Z M126,33H134L130,15Z"/></g></svg></b><span id="evd-role" class="evd-role" data-t="role"></span></div>
+  <div class="evd-title"><b id="evd-title" class="evd-name"><img class="evd-wm" src="${ASSET("eva-wordmark.png")}" width="800" height="240" alt="EVA" decoding="async"></b><span id="evd-role" class="evd-role" data-t="role"></span></div>
   <div class="evd-ctrls">
     <button type="button" class="evd-icon evd-star" data-act="review" data-tt="review">★</button>
     <div class="evd-langbox">
