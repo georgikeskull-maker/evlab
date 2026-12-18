@@ -574,7 +574,7 @@
     setMeta('meta[name="twitter:description"]', m.ogdesc);
   }
   // заголовок героя: RU — отдельная формулировка (порядок слов иной, чем в ET); ET/EN — переводятся по узлам
-  var H1_RU = 'Независимый <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">аудит<br class="m-br"> и диагностика</span> тяговых<br class="m-br"> батарей <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">электромобилей и гибридов</span><br class="m-br"> с&nbsp;выездом на&nbsp;место';
+  var H1_RU = 'Независимый <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">аудит<br class="m-br"> и диагностика</span> тяговых<br class="m-br"> батарей <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">электромобилей<br class="m-br"> и гибридов</span> с&nbsp;выездом<span class="hide-m">&nbsp;на&nbsp;место</span>';
   var H1_EN = 'Independent HV battery<br class="m-br"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">audit and diagnostics</span><br class="m-br"> for <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">EVs and hybrids</span><br class="m-br"> on&nbsp;site';
   function apply(lang) {
     cur = lang;
