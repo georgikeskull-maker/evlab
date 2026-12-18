@@ -165,7 +165,7 @@
   border-bottom: 1px solid var(--evd-cyan-faint);
   background: linear-gradient(180deg, rgba(45, 212, 191, .10), rgba(15, 23, 42, 0));
 }
-.evd-avatar { position: relative; width: 64px; height: 64px; flex: none; margin: -6px -4px -6px 0; }
+.evd-avatar { position: relative; width: 58px; height: 58px; flex: none; margin: -5px -4px -5px 0; }
 .evd-head { position: relative; z-index: 5; }
 .evd-title { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }   /* роль — на второй строке под EVA */
 .evd-name {
@@ -321,12 +321,12 @@
   html.evd-lock, html.evd-lock body { overflow: hidden; overscroll-behavior: none; }
   /* запас снизу: последняя строка ответа и её кнопки не прячутся за панелью быстрых кнопок */
   .evd-msgs { padding-bottom: 24px; scroll-padding-bottom: 24px; }
-  .evd-avatar { width: 56px; height: 56px; }
+  .evd-avatar { width: 50px; height: 50px; }
   /* iOS Safari zooms the page on focus when the font is < 16px */
   .evd-input textarea, .evd-input input, .evd-field input, .evd-field select { font-size: 16px; }
 }
 @media (max-width: 420px) {
-  .evd-avatar { width: 76px; height: 76px; margin: -20px 0 -20px 0; }  /* аватар x2 к прежнему 38 px; отрицательные отступы не раздувают шапку */
+  .evd-avatar { width: 68px; height: 68px; margin: -18px 0 -18px 0; }  /* аватар x2 к прежнему 38 px; отрицательные отступы не раздувают шапку */
   .evd-head { gap: 6px; padding-left: 10px; padding-right: 8px; }
 }
 /* touch targets >= 40px on phones / touch screens */
@@ -345,7 +345,7 @@
   .evd-langbtn, .evd-lang, .evd-icon { width: 40px; min-width: 40px; height: 40px; padding: 0; }
   .evd-ctrls { gap: 6px; }
 }
-@media (max-width: 370px) { .evd-avatar { width: 56px; height: 56px; margin: -10px 0 -10px 0; } }   /* узкие экраны: логотип меньше, но виден */
+@media (max-width: 370px) { .evd-avatar { width: 50px; height: 50px; margin: -9px 0 -9px 0; } }   /* узкие экраны: логотип меньше, но виден */
 /* мобильная шапка: логотип + EVA + ENGINEER как один блок, кнопки справа не сжимаются */
 @media (max-width: 640px) {
   .evd-head { align-items: center; }
@@ -357,7 +357,7 @@
 /* ландшафт на телефоне: шапка, лента и поле компактнее, чат остаётся рабочим на всю высоту */
 @media (pointer: coarse) and (max-height: 540px) and (orientation: landscape) {
   .evd-head { padding-top: 6px; padding-bottom: 6px; }
-  .evd-avatar { width: 52px; height: 52px; margin: -4px 0; }
+  .evd-avatar { width: 47px; height: 47px; margin: -2px 0; }
   .evd-name { font-size: 26px; }
   .evd-role { font-size: 8px; }
   .evd-msgs { padding-top: 8px; padding-bottom: 12px; }
@@ -409,14 +409,6 @@
 .evd-micbig:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .evd-micbig.rec { animation: evd-micrec 1.6s ease-in-out infinite; filter: saturate(1.15) brightness(1.05); }
 .evd-micbig.rec svg { animation: evd-micbeat 1.6s ease-in-out infinite; }
-.evd-ctahint {
-  position: relative; isolation: isolate; margin-left: 0; padding: 7px 16px; border: 1px solid transparent; border-radius: 999px;
-  font: inherit; font-size: 18px; font-weight: 800; line-height: 1.2; color: #d8fff3; cursor: pointer;
-  background: rgba(8, 15, 30, .55); -webkit-backdrop-filter: blur(12px) saturate(130%); backdrop-filter: blur(12px) saturate(130%);
-}
-.evd-ctahint::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(135deg, rgba(56, 189, 248, .8), rgba(52, 211, 153, .8)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.evd-ctahint:hover { color: #fff; }
-.evd-ctahint:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .evd-role-em { font-size: 26px; font-weight: 900; letter-spacing: .02em; }
 @keyframes evd-micpulse { 0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, .4), 0 8px 26px -4px rgba(45, 212, 191, .45); } 70%, 100% { box-shadow: 0 0 0 18px rgba(45, 212, 191, 0), 0 8px 26px -4px rgba(45, 212, 191, .45); } }
 @keyframes evd-micrec { 0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, .55), 0 0 0 0 rgba(56, 189, 248, .35), 0 8px 26px -4px rgba(45, 212, 191, .5); } 50% { box-shadow: 0 0 0 14px rgba(45, 212, 191, 0), 0 0 0 26px rgba(56, 189, 248, 0), 0 8px 30px -2px rgba(45, 212, 191, .7); } }

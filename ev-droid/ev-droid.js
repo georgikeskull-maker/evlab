@@ -54,7 +54,7 @@
       reviewTitle: "Kas jäid konsultatsiooni või EVLAB teenusega rahule? Sinu 5★ tagasiside aitab meid väga!",
       review: "Jäta tagasiside",
       voiceNa: "Teie brauser ei toeta häälsisendit.",
-      mic: "Häälsisend", send: "Saada", micBig: "Räägi", orType: "või kirjuta allpool",
+      mic: "Häälsisend", send: "Saada", micBig: "Räägi",
       copy: "Kopeeri", copied: "Kopeeritud", speak: "Kuula vastust", stopSpeak: "Peata kuulamine",
       bTitle: "Broneeri aku kontroll", bSub: "Võtame ühendust 15 minuti jooksul (E–L 9–20).",
       bCar: "Sisesta auto reg-number või mark ja mudel", bCarPh: "Nt: 123 ABC või Hyundai Kona 2020",
@@ -89,7 +89,7 @@
       reviewTitle: "Понравилась консультация или работа EVLAB? Будем благодарны за оценку 5★!",
       review: "Оставить отзыв",
       voiceNa: "Ваш браузер не поддерживает голосовой ввод.",
-      mic: "Голосовой ввод", send: "Отправить", micBig: "Говорить", orType: "или напишите ниже",
+      mic: "Голосовой ввод", send: "Отправить", micBig: "Говорить",
       copy: "Копировать", copied: "Скопировано", speak: "Озвучить", stopSpeak: "Остановить",
       bTitle: "Запись на проверку батареи", bSub: "Перезвоним или напишем в течение 15 минут (Пн–Сб 9–20).",
       bCar: "Укажите госномер авто или марку и модель", bCarPh: "Напр.: 123 ABC или Tesla Model 3 2020",
@@ -124,7 +124,7 @@
       reviewTitle: "Found our advice or EVLAB service helpful? Your 5★ review means a lot to us!",
       review: "Leave a review",
       voiceNa: "Voice input is not supported in this browser.",
-      mic: "Voice input", send: "Send", micBig: "Tap to speak", orType: "or just type below",
+      mic: "Voice input", send: "Send", micBig: "Tap to speak",
       copy: "Copy", copied: "Copied", speak: "Read aloud", stopSpeak: "Stop",
       bTitle: "Book a battery check", bSub: "We'll get back to you within 15 minutes (Mon–Sat 9–20).",
       bCar: "Enter license plate or car make & model", bCarPh: "e.g. 123 ABC or Tesla Model 3 2020",
@@ -302,7 +302,7 @@
       const R0 = s * RING.r * (1 + 0.015 * pulse + 0.035 * E);
       const amp = s * (0.022 + 0.016 * E);                       // wave depth (px), grows when hovered / speaking
       const flow = 0.11 * (1 + 1.3 * E), wt = t * 1.15 * (1 + 0.9 * E);
-      const thead = t * 0.34 * (1 + 1.0 * E);                    // angle of the bright arc head
+      const thead = t * 0.17;                                    // angle of the bright arc head: постоянная скорость, без разгона при наведении/речи
       const mod = (v) => ((v % TAU) + TAU) % TAU;
       const tailAt = (ang) => {                                  // 1 at the head, fading behind it, short soft ramp ahead
         let u = mod(thead - ang); if (u > Math.PI) u -= TAU;
@@ -656,7 +656,7 @@
     chips = $(".evd-chips", panel);
     input = $(".evd-input textarea", panel);
     sheet = $(".evd-sheet", panel);
-    headScene = new Scene($(".evd-avatar", panel), { density: 0.45, size: 64 });
+    headScene = new Scene($(".evd-avatar", panel), { density: 0.45, size: 58 });
 
     panel.addEventListener("click", (e) => {
       const b = e.target.closest("button");
@@ -1067,10 +1067,7 @@
     const b = el("button", "evd-micbig");
     b.type = "button"; b.dataset.act = "mic"; b.dataset.tt = "mic";
     b.innerHTML = ICON.mic + '<span data-t="micBig"></span>';
-    const hint = el("button", "evd-ctahint"); hint.type = "button"; hint.dataset.t = "orType";
-    // подсказка кликабельна: фокус сразу в поле ввода (на телефоне открывается клавиатура)
-    hint.addEventListener("click", () => { const i = $(".evd-input textarea", panel); if (i) i.focus(); });
-    box.append(b, hint);
+    box.append(b);
     return box;
   }
   function addWelcome() {
