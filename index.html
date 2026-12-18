@@ -394,6 +394,9 @@
       #teenused{column-gap:2rem;row-gap:0}
       #teenused>.tarif{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}
       #teenused>.tarif>.contents{display:contents}
+      /* заголовки тарифов: одинаковые размер, вес и ширина градиента на обеих карточках; размер от ширины карточки, одна строка */
+      #teenused>.tarif{container-type:inline-size}
+      #teenused .tarif-h3{display:block;width:fit-content;max-width:100%;white-space:nowrap;font-size:1.5rem;font-size:min(calc(100cqi / 11.5),2.25rem);font-weight:900;line-height:1.15}
       .hero-sec{min-height:calc(100svh - 81px)}
       @media (min-width:640px){ .hero-sec{min-height:calc(100svh - 113px)} }
       @media (min-width:641px) and (max-width:1279px){ .hero-sec{padding-top:8.5rem!important} }
@@ -552,7 +555,7 @@
                 <div class="contents">
                     <div class="flex justify-between items-start">
                         <div>
-                            <h3 class="text-3xl sm:text-4xl font-black leading-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-emerald-300 mt-3">Ekspresstest</h3>
+                            <h3 class="tarif-h3 font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-emerald-300 mt-3">Ekspresstest</h3>
                             <p class="text-[13px] sm:text-sm text-slate-200 leading-relaxed mt-2">Kiire kontroll kohapeal BMS-i andmete põhjal — hea esmane hinnang.</p>
                         </div>
                     </div>
@@ -598,7 +601,7 @@
             <div class="tarif p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-400/20 relative shadow-2xl shadow-sky-500/10">
                 <div class="contents">
                     <div>
-                        <h3 class="text-3xl sm:text-4xl font-black leading-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-emerald-300 mt-3">Dünaamiline test</h3>
+                        <h3 class="tarif-h3 font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-emerald-300 mt-3">Dünaamiline test</h3>
                         <p class="text-[13px] sm:text-sm text-slate-200 leading-relaxed mt-2">Laiendatud sõit kiirenduse, rekuperatsiooni ja koormusanalüüsiga.</p>
                     </div>
 
