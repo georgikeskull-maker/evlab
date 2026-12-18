@@ -898,9 +898,9 @@
 <section id="markused" class="scroll-mt-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-0 mb-0 pt-8 pb-12 sm:pt-12 sm:pb-20">
     <h2 class="text-2xl sm:text-4xl font-extrabold text-white text-center mb-6 sm:mb-10">Mõisted ja piirangud</h2>
     <dl class="grad-frame overflow-hidden divide-y divide-slate-700/50 mt-2 sm:mt-0">
-        <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2 sm:gap-5 p-5 sm:p-6"><dt class="font-bold text-teal-300 text-sm">SOH</dt><dd class="text-slate-200 text-[13px] sm:text-sm leading-relaxed">Hinnang põhineb aku juhtimissüsteemi (BMS) andmetel. Diagnostikaskanner ei taga SOH-i ega aku füüsilist seisundit.</dd></div>
-        <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2 sm:gap-5 p-5 sm:p-6"><dt class="font-bold text-teal-300 text-sm">Pinged</dt><dd class="text-slate-200 text-[13px] sm:text-sm leading-relaxed">Paki kogupinget võrreldakse kõigi elementide pingete summaga. Väike erinevus on normaalne; suurem erinevus märgitakse protokollis.</dd></div>
-        <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2 sm:gap-5 p-5 sm:p-6"><dt class="font-bold text-teal-300 text-sm">ΔV (pingevahe)</dt><dd class="text-slate-200 text-[13px] sm:text-sm leading-relaxed">Kõrgeima ja madalaima elemendi pingevahe pakis. Norm ≤ 15 mV, lubatud ≤ 30 mV; suurem vahe viitab elementide tasakaalustamatusele või nõrgale elemendile.</dd></div>
+        <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2 sm:gap-5 p-5 sm:p-6"><dt class="font-bold text-teal-300 text-sm">SOH</dt><dd class="text-slate-200 text-[13px] sm:text-sm leading-relaxed">Hinnang põhineb BMS-i andmetel ja diagnostikamõõtmistel, mille alusel koostatakse EVLABi sertifikaat. Näitaja peegeldab aku arvestuslikku seisundit ega ole tehasegarantii.</dd></div>
+        <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2 sm:gap-5 p-5 sm:p-6"><dt class="font-bold text-teal-300 text-sm">Pinged</dt><dd class="text-slate-200 text-[13px] sm:text-sm leading-relaxed">Paki kogupinge võrdlemine elementide summaga aitab märgata tasakaalustuse või telemeetria vigu. Märgatavad erinevused kantakse protokolli.</dd></div>
+        <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2 sm:gap-5 p-5 sm:p-6"><dt class="font-bold text-teal-300 text-sm">ΔV (pingevahe)</dt><dd class="text-slate-200 text-[13px] sm:text-sm leading-relaxed">Erinevus paki kõrgeima ja madalaima elemendi pinge vahel. Lubatud piir sõltub mudelist ja akukeemiast; suurem hajuvus viitab tasakaalustamatusele või nõrgale elemendile.</dd></div>
         <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2 sm:gap-5 p-5 sm:p-6"><dt class="font-bold text-teal-300 text-sm">SAG (pingelang koormusel)</dt><dd class="text-slate-200 text-[13px] sm:text-sm leading-relaxed">Pingelang gaasi all ja rekuperatsioonil. Näitab elemente, mis puhkeolekus näevad välja normaalsed, kuid koormuse all vajuvad teistest kiiremini.</dd></div>
         <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2 sm:gap-5 p-5 sm:p-6"><dt class="font-bold text-teal-300 text-sm">BMS</dt><dd class="text-slate-200 text-[13px] sm:text-sm leading-relaxed">Aku juhtsüsteem: elektroonika, mis jälgib iga elemendi pinget, temperatuuri ja voolu. Telemeetria loetakse sealt; protokollis on näidatud see, mida auto BMS edastab.</dd></div>
         <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2 sm:gap-5 p-5 sm:p-6"><dt class="font-bold text-teal-300 text-sm">Andmed</dt><dd class="text-slate-200 text-[13px] sm:text-sm leading-relaxed">Energia ja sõidumaa võivad aruandes puududa. Nominaalne energia võetakse mudeli andmetest.</dd></div>
@@ -1910,7 +1910,7 @@
             }, true);
         })();
     </script>
-    <script src="evlab-i18n.js?v=12" defer></script>
+    <script src="evlab-i18n.js?v=13" defer></script>
 <script src="ev-droid/ev-droid.js?v=35" defer></script>
 </body>
 </html>
