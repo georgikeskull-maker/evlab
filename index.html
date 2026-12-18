@@ -322,6 +322,9 @@
       .tarif{background-image:none!important;background-color:rgba(10,20,42,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
       .tarif.shadow-2xl{box-shadow:0 12px 28px -18px rgba(0,0,0,.6)!important}
       .grad-frame.shadow-2xl{box-shadow:0 12px 30px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04)}
+      /* точечная доводка стекла: плотнее и матовее, тонкий верхний блик; рамки тарифов нейтральные (синяя обводка и свечение убраны) */
+      .grad-frame,.info-card.grad-frame,.tarif{background-color:rgba(10,20,42,.8)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 38%)!important;-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%)}
+      .tarif{border-width:1px!important;border-color:rgba(148,163,184,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 28px -18px rgba(0,0,0,.6)!important}
     </style>
     <style id="cert-check-css">
       /* «Проверка сертификата» в шапке: крупный жирный текст и два щита в едином сине-зелёном градиенте; без рамки */
@@ -449,8 +452,8 @@
         </div>
     </section>
     
-    <section id="kontroll" class="py-10 sm:py-14 bg-slate-900/90 border-y border-slate-800 relative scroll-mt-24">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="kontroll" class="pt-14 pb-10 sm:pt-24 sm:pb-14 bg-slate-900/90 border-y border-slate-800 relative scroll-mt-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
                 <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="evlEyebrowGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs></svg>
                 <div class="inline-flex items-center justify-center gap-3 sm:gap-4">
@@ -458,7 +461,7 @@
                     <span class="eyebrow-grad text-xl sm:text-2xl font-extrabold uppercase tracking-wider leading-none">Sertifikaatide register</span>
                     <svg class="eyebrow-shield w-7 h-7 sm:w-9 sm:h-9 shrink-0" fill="none" stroke="url(#evlEyebrowGrad)" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
                 </div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Sertifikaadi digitaalne verifitseerimine</h2>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-6 sm:mt-7">Sertifikaadi digitaalne verifitseerimine</h2>
                 <p class="text-slate-400 text-sm mt-2">Skanneeri PDF-dokumendi turvaline QR-kood — see avab sertifikaadi kohe. Numbri saab sisestada ka käsitsi.</p>
             </div>
 
@@ -492,7 +495,7 @@
         </div>
 
         <div id="teenused" class="scroll-mt-24 grid md:grid-cols-2 gap-8 w-full items-stretch">
-            <div class="tarif p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-sky-500/80 shadow-2xl shadow-sky-500/10 transition mb-8 md:mb-0">
+            <div class="tarif p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-400/20 shadow-2xl shadow-sky-500/10 transition mb-8 md:mb-0">
                 <div class="contents">
                     <div class="flex justify-between items-start">
                         <div>
@@ -539,7 +542,7 @@
                 </button>
             </div>
 
-            <div class="tarif p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-sky-500/80 relative shadow-2xl shadow-sky-500/10">
+            <div class="tarif p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-400/20 relative shadow-2xl shadow-sky-500/10">
                 <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-sky-500 to-blue-600 text-white text-[11px] font-bold uppercase tracking-wider py-1 px-3 rounded-full shadow-md">
                     Ostja lemmik / Soovitatud
                 </div>
