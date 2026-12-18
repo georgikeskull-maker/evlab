@@ -344,7 +344,10 @@
         /* размер H1 подстраивается под ширину экрана (без горизонтального скролла), строки по br */
         html[lang] #heroTitle{font-size:clamp(1.25rem,calc((100vw - 2.5rem) / 12.5),1.95rem)!important;line-height:1.16!important}
         /* языковые подстройки H1 на мобилке: ET — меньше, чтобы «hübriidsõidukitele kohapeal» шла одной строкой без висячего слова; EN — на шаг крупнее */
-        html[lang="et"] #heroTitle{font-size:clamp(1.1rem,calc((100vw - 2.5rem) / 15.5),1.5rem)!important}
+        html[lang="et"] #heroTitle{font-size:clamp(1.25rem,calc((100vw - 2.5rem) / 13),1.6rem)!important}
+        /* ET и EN: зазор описание → плашки чуть больше; плашки ниже к краю экрана (как у RU, без лишнего низа) */
+        html[lang="et"] div:has(> .info-card),html[lang="en"] div:has(> .info-card){margin-top:3rem!important}
+        html[lang="et"] section.hero-sec,html[lang="en"] section.hero-sec{padding-bottom:1rem!important}
         html[lang="en"] #heroTitle{font-size:clamp(1.25rem,calc((100vw - 2.5rem) / 12),1.95rem)!important}
         /* бейдж реестра на мобилке: один ряд (щит — текст — щит), без переноса; ET/EN длиннее RU — надпись чуть меньше */
         div:has(> .eyebrow-shield){flex-wrap:nowrap}
@@ -441,7 +444,7 @@
             
             <div class="text-center max-w-5xl mx-auto w-full mt-0 sm:mt-0 mb-3 sm:mb-6 pt-0 sm:pt-4 pb-0 sm:pb-2">
                 <h1 id="heroTitle" style="text-wrap:balance" class="text-[1.9rem] min-[381px]:text-[2.25rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[4.75rem] font-black tracking-tight text-white leading-[1.12] sm:leading-[1.08]">
-                    Sõltumatu veojõuakude<br class="m-br"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">audit</span> ja <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">diagnostika</span><br class="m-br"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">elektri-</span> ja<br class="m-br"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">hübriidsõidukitele</span> kohapeal
+                    Sõltumatu veojõuakude<br class="m-br"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">audit</span> ja <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">diagnostika</span><br class="m-br"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">elektri-</span> ja<br class="m-br"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">hübriidsõidukitele</span><br class="m-br"> kohapeal
                 </h1>
 
                 <p class="mt-4 sm:mt-8 text-[13px] sm:text-lg md:text-xl lg:text-2xl text-white font-bold leading-relaxed max-w-3xl mx-auto px-2" style="text-wrap:pretty">
