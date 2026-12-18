@@ -124,7 +124,7 @@
   50% { transform: translateY(-4px) scale(1.035); box-shadow: 0 0 26px -2px rgba(45, 212, 191, .6), 0 8px 20px rgba(0, 0, 0, .35); }
 }
 .evd-launcher:hover .evd-bubble { border-color: var(--evd-teal); }
-@media (max-width: 640px) { .evd-bubble { font-size: 12.5px; padding: 7px 12px; } }
+@media (max-width: 640px) { .evd-bubble { font-size: 12.5px; padding: 7px 12px; top: 2px; } }   /* подпись приподнята (~25% высоты аватара), ближе к диагонали у свечения */
 
 /* ------------------------------------------------------------ panel */
 .evd-panel {
