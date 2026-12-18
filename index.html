@@ -273,8 +273,8 @@
       /* кнопка заказа: фиксированная высота и выравнивание по переключателю */
       #siteHeader .evlab-cta{height:2.75rem;line-height:1;align-self:center}
       /* нижние карточки: прозрачное матовое стекло с размытием фона */
-      .info-card.grad-frame{position:relative;isolation:isolate;background:rgba(8,15,30,.5);border:1px solid transparent;-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-      .info-card.grad-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(56,189,248,.8),rgba(52,211,153,.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+      .info-card.grad-frame{position:relative;isolation:isolate;background:rgba(15,30,58,.42);border:1px solid transparent;-webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+      .info-card.grad-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(56,189,248,.5),rgba(52,211,153,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
       /* цельная градиентная рамка: контур идёт по всему периметру, без вложенных коробок */
       /* крестик модалки: «оживает» при наведении на себя; на карточку — деликатный отклик */
       .evl-x{transform-origin:50% 50%;filter:drop-shadow(0 0 6px rgba(52,211,153,.7));transition:transform .25s ease,filter .25s ease}
@@ -282,22 +282,22 @@
       .evl-x:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
       .grad-frame:hover > .evl-x{filter:drop-shadow(0 0 8px rgba(52,211,153,.9))}
       @media (prefers-reduced-motion: reduce){.evl-x{transition:none}.evl-x:hover{transform:none}}
-      .grad-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(56,189,248,.8),rgba(52,211,153,.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-      .grad-frame{position:relative;isolation:isolate;border:1px solid transparent;border-radius:16px;background:rgba(8,15,30,.55);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);transition:box-shadow .3s,background .3s}
-      .info-card.grad-frame:hover{background:rgba(8,15,30,.62);box-shadow:0 0 28px -4px rgba(45,212,191,.5)}
+      .grad-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(56,189,248,.5),rgba(52,211,153,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+      .grad-frame{position:relative;isolation:isolate;border:1px solid transparent;border-radius:16px;background:rgba(15,30,58,.42);-webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%);transition:box-shadow .3s,background .3s}
+      .info-card.grad-frame:hover{background:rgba(15,30,58,.5);box-shadow:0 0 22px -6px rgba(45,212,191,.28)}
       .info-card.grad-frame:hover::before{background:linear-gradient(135deg,#7dd3fc,#6ee7b7)}
-      .kontakt-band{position:relative;overflow:hidden;border-top:1px solid rgba(30,41,59,.8);background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(45,212,191,.10),transparent 70%),linear-gradient(180deg,rgba(15,23,42,.6) 0%,rgba(2,6,23,.9) 70%,rgba(2,6,23,.9) 100%)}
+      .kontakt-band{position:relative;overflow:hidden;border-top:1px solid rgba(148,163,184,.1);background:transparent}
       .grad-frame.kontakt-panel{border-radius:1.5rem}
       .grad-frame.kontakt-badge{border-radius:.5rem;padding:.3rem .65rem}
-      .footer-social{background:rgba(2,6,23,.9)}
+      .footer-social{background:transparent}
       .eyebrow-grad{background:linear-gradient(90deg,#38bdf8,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
       /* футер: верхняя линия под иконками — затухает в цвет фона; на десктопе шире текстовой колонки */
       /* верхняя линия: шире нижней; опущена к строке EVLAB (отступы сверху/снизу от строки ≈ 20px, как у нижней линии); fade в цвет фона */
-      .footer-social::after{content:"";position:absolute;left:max(6px,calc(50% - 660px));right:max(6px,calc(50% - 660px));bottom:-4px;z-index:1;height:1px;background:linear-gradient(90deg,#020617,rgba(51,65,85,.9) 22%,rgba(51,65,85,.9) 78%,#020617)}
+      .footer-social::after{content:"";position:absolute;left:max(6px,calc(50% - 660px));right:max(6px,calc(50% - 660px));bottom:-4px;z-index:1;height:1px;background:linear-gradient(90deg,transparent,rgba(51,65,85,.9) 22%,rgba(51,65,85,.9) 78%,transparent)}
       @media (min-width:640px){ .footer-social::after{bottom:-12px} }
       /* нижняя линия над «© 2026» — тот же fade, но уже верхней (лесенка) */
       .footer-rule{position:relative}
-      .footer-rule::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#020617,rgba(255,255,255,.12) 18%,rgba(255,255,255,.12) 82%,#020617)}
+      .footer-rule::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12) 18%,rgba(255,255,255,.12) 82%,transparent)}
       @media (min-width:1280px){ .footer-rule::before{left:-48px;right:-48px} }   /* нижняя линия на десктопе +10% в обе стороны */
       .social-badge{color:#2dd4bf;will-change:transform}
       .social-badge:not(.is-disabled):hover{transform:translateY(-2px);box-shadow:0 0 18px -4px rgba(45,212,191,.55);color:#5eead4}
@@ -307,6 +307,15 @@
       /* кнопка заказа: тонкая градиентная рамка, яркий hover */
       #siteHeader .evlab-cta{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 4px 14px -4px rgba(56,189,248,.45)}
       #siteHeader .evlab-cta:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 0 24px -2px rgba(52,211,153,.65)}
+      /* ЕДИНЫЙ ТЁМНО-СИНИЙ ФОН: один плавный градиент на уровне страницы; секции и футер прозрачные */
+      html{min-height:100%;background-color:#061226;background-image:radial-gradient(ellipse 80% 50% at 12% -8%,rgba(56,189,248,.13),transparent 60%),radial-gradient(ellipse 70% 40% at 100% 35%,rgba(45,212,191,.07),transparent 65%),linear-gradient(180deg,#0b1d3a 0%,#081630 42%,#061226 100%);background-repeat:no-repeat;background-size:100% 100%}
+      body{background-color:transparent!important;background-image:none!important}
+      #kontroll,#eelised{background-color:transparent;border-color:rgba(148,163,184,.1)}
+      footer{background-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+      /* тарифы: то же матовое стекло, что и у остальных карточек; тяжёлая внешняя тень приглушена */
+      .tarif{background-image:none!important;background-color:rgba(15,30,58,.42)!important;-webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%)}
+      .tarif.shadow-2xl{box-shadow:0 12px 28px -18px rgba(0,0,0,.6)!important}
+      .grad-frame.shadow-2xl{box-shadow:0 12px 30px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04)}
     </style>
     <style id="cert-check-css">
       /* «Проверка сертификата» в шапке: крупный жирный текст и два щита в едином сине-зелёном градиенте; без рамки */
