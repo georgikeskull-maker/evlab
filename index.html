@@ -352,7 +352,9 @@
         /* бейдж реестра на мобилке: один ряд (щит — текст — щит), без переноса; ET/EN длиннее RU — надпись чуть меньше */
         div:has(> .eyebrow-shield){flex-wrap:nowrap}
         #kontroll .eyebrow-grad{white-space:nowrap}
-        html[lang="et"] #kontroll .eyebrow-grad,html[lang="en"] #kontroll .eyebrow-grad{font-size:.9rem!important;letter-spacing:.04em!important}
+        html[lang="et"] #kontroll .eyebrow-grad,html[lang="en"] #kontroll .eyebrow-grad{font-size:1rem!important;letter-spacing:.04em!important}
+        /* заголовок реестра/проверки: ET и EN длиннее RU — чуть меньше кегль и плотнее строки, чтобы держать 2 строки */
+        html[lang="et"] #kontroll h2,html[lang="en"] #kontroll h2{font-size:1.75rem!important;line-height:1.2!important}
         /* 4 плашки hero: одинаковая высота в ряду и во всей сетке */
         div:has(> .info-card){grid-auto-rows:1fr}
         .info-card{display:flex;flex-direction:column;height:100%}
