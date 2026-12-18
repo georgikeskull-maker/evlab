@@ -354,7 +354,7 @@
 "Täielik protokoll ja ohutusreeglid:": "Полный протокол и правила безопасности:",
 "ohutus": "безопасность",
 "Mobiilne labor kohapeal": "Мобильная лаборатория на месте",
-"Kas olete valmis oma auto akut kontrollima juba täna?": "Готовы проверить ваш автомобиль уже сегодня?",
+"Kas olete valmis oma auto akut kontrollima juba täna?": "Готовы проверить свой автомобиль уже сегодня?",
 "Fikseerige aku tegelik seisukord enne ostu või müüki.": "Зафиксируйте реальное состояние батареи до покупки или продажи.",
 "Mobiilne diagnostika Tallinnas ja Harjumaal. Teenindame nii eraisikuid kui ka autoparke ja automüügiplatse.": "Мобильная диагностика в Таллине и Харьюмаа. Обслуживаем частных владельцев, автопарки и автосалоны.",
 "Telli tehnik": "Заказать мастера",
@@ -574,8 +574,8 @@
     setMeta('meta[name="twitter:description"]', m.ogdesc);
   }
   // заголовок героя: RU — отдельная формулировка (порядок слов иной, чем в ET); ET/EN — переводятся по узлам
-  var H1_RU = 'Независимый <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">аудит и диагностика</span> тяговых батарей <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">электромобилей и гибридов</span> с&nbsp;выездом на&nbsp;место';
-  var H1_EN = 'Independent HV battery <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">audit and diagnostics</span> for <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">EVs and hybrids</span> on&nbsp;site';
+  var H1_RU = 'Независимый <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">аудит<br class="m-br"> и диагностика</span> тяговых батарей<br class="m-br"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">электромобилей и гибридов</span><br class="m-br"> с&nbsp;выездом на&nbsp;место';
+  var H1_EN = 'Independent HV battery<br class="m-br"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">audit and diagnostics</span><br class="m-br"> for <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400" style="white-space:nowrap">EVs and hybrids</span><br class="m-br"> on&nbsp;site';
   function apply(lang) {
     cur = lang;
     document.documentElement.setAttribute('lang', lang);
