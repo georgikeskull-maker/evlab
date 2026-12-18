@@ -168,15 +168,12 @@
 .evd-avatar { position: relative; width: 58px; height: 58px; flex: none; margin: -5px -4px -5px 0; }
 .evd-head { position: relative; z-index: 5; }
 .evd-title { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }   /* роль — на второй строке под EVA */
-.evd-name {
-  display: block; font-size: 38px; font-weight: 900; letter-spacing: .08em; line-height: 1; text-transform: none; white-space: nowrap;
-  background: linear-gradient(90deg, #38bdf8, #34d399); /* как у кнопок сайта */
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  filter: drop-shadow(0 0 8px rgba(52, 211, 153, .35));
-}
-/* роль ENGINEER: мелкий разрядный капс, приглушённый белый — как подпись BATTERY HEALTH на логотипе */
+/* EVA: инлайн-SVG в стиле логотипа EVLAB (объёмные буквы, синий градиент) */
+.evd-name { display: block; line-height: 0; filter: drop-shadow(0 0 8px rgba(52, 211, 153, .35)); }
+.evd-wm { display: block; height: 38px; width: auto; overflow: visible; }
+/* ENGINEER: капс, как BATTERY HEALTH на логотипе — вес 800, белый, широкая разрядка */
 .evd-role {
-  display: block; font-family: inherit; font-size: 10px; font-weight: 700; letter-spacing: .45em; line-height: 1; text-transform: uppercase; white-space: nowrap; color: rgba(255, 255, 255, .72);
+  display: block; font-family: inherit; font-size: 10px; font-weight: 800; letter-spacing: .58em; line-height: 1; text-transform: uppercase; white-space: nowrap; color: #fff;
 }
 .evd-ctrls { display: flex; gap: 6px; align-items: center; flex: none; }
 .evd-langbtn, .evd-lang, .evd-icon {
@@ -362,7 +359,7 @@
 @media (pointer: coarse) and (max-height: 540px) and (orientation: landscape) {
   .evd-head { padding-top: 6px; padding-bottom: 6px; }
   .evd-avatar { width: 47px; height: 47px; margin: -2px 0; }
-  .evd-name { font-size: 26px; }
+  .evd-wm { height: 30px; }
   .evd-role { font-size: 8px; }
   .evd-msgs { padding-top: 8px; padding-bottom: 12px; }
   .evd-input { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
