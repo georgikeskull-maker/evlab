@@ -251,7 +251,7 @@
 .evd-chips::-webkit-scrollbar { display: none; }
 .evd-chip { flex: none; border: 1px solid var(--evd-cyan-dim); background: rgba(56, 189, 248, .07); border-radius: 999px; padding: 6px 12px; font-size: 12px; white-space: nowrap; transition: background .2s, border-color .2s; }
 .evd-chip:hover { background: rgba(56, 189, 248, .16); border-color: var(--evd-teal); }
-.evd-chip.primary { background: linear-gradient(135deg, var(--evd-cyan), var(--evd-teal)); color: #04161c; border-color: transparent; font-weight: 700; }
+.evd-chip.primary { background: rgba(56, 189, 248, .07); border-color: var(--evd-cyan-dim); font-weight: 600; box-shadow: none; }   /* «Записаться» — как соседние чипы, без заливки и свечения; первая позиция сохраняется классом */
 .evd-input { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--evd-cyan-faint); background: rgba(7, 13, 28, .55); }
 /* поле ввода: textarea в одну строку, растёт вниз при длинном вопросе (до прокрутки) */
 .evd-input textarea, .evd-input input {
