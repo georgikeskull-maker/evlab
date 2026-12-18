@@ -100,7 +100,7 @@
 /* узкий ландшафт (телефон лёжа): иконка меньше, подпись скрыта, не закрывает текст */
 @media (max-height: 520px) and (orientation: landscape) {
   .evd-launcher { width: 64px; height: 64px; right: calc(10px + env(safe-area-inset-right, 0px)); top: calc(var(--evl-hdr, 56px) + 6px); }
-  .evd-bubble { display: none; }
+  .evd-root .evd-bubble { font-size: 12.5px; padding: 7px 12px; top: 6px; }   /* ландшафт: та же подпись, что в портрете */
 }
 /* модалка заказа открыта: лаунчер и подпись EVA скрыты сразу (visibility не зависит от перехода opacity) */
 .evl-modal-open .evd-launcher, .evl-modal-open .evd-bubble { visibility: hidden !important; pointer-events: none !important; }   /* пока открыта модалка заказа */   /* плавно уходит, когда в экран заходит футер */
@@ -124,7 +124,7 @@
   50% { transform: translateY(-4px) scale(1.035); box-shadow: 0 0 26px -2px rgba(45, 212, 191, .6), 0 8px 20px rgba(0, 0, 0, .35); }
 }
 .evd-launcher:hover .evd-bubble { border-color: var(--evd-teal); }
-@media (max-width: 640px) { .evd-bubble { font-size: 12.5px; padding: 7px 12px; top: 0; } }   /* подпись над верхним краем аватара, зазор до шапки сайта ~4px */   /* подпись приподнята (~25% высоты аватара), ближе к диагонали у свечения */
+@media (max-width: 640px) { .evd-bubble { font-size: 12.5px; padding: 7px 12px; top: 6px; } }   /* подпись чуть ниже верхней шапки, без наезда на H1 */
 
 /* ------------------------------------------------------------ panel */
 .evd-panel {
