@@ -1544,7 +1544,10 @@
                     const a = document.createElement('a');
                     a.href = 'demo/evlab-demo-certificate.pdf'; a.target = '_blank'; a.rel = 'noopener';
                     a.className = 'flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 sm:h-11 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
-                    a.textContent = certText().demo;
+                    // Исходный текст всегда эстонский: переводчик evlab-i18n.js берёт его как оригинал и переводит
+                    // под текущий язык (ru/en — из словаря, et — как есть). Иначе при переключении языка оригиналом
+                    // становится уже переведённая строка, и она «застревает» (каскад).
+                    a.textContent = '📄 Ava PDF-näidis';
                     slot.appendChild(a);
                 }
             }
@@ -1554,8 +1557,8 @@
         // Кнопка «Скачать PDF»: ссылка берётся отдельным узким RPC (без контактов). Нет PDF / нет ответа — кнопки нет, ссылок-пустышек не бывает.
         function certText() {
             const l = (window.evlBanner && window.evlBanner.lang) || document.documentElement.lang || 'et';
-            return ({ ru: { valid: 'Действителен', pdf: '📄 Скачать PDF-сертификат', demo: '📄 Открыть PDF-пример' }, en: { valid: 'Valid', pdf: '📄 Download PDF Certificate', demo: '📄 Open PDF sample' } })[l]
-                || { valid: 'Kehtiv', pdf: '📄 Laadi alla PDF-sertifikaat', demo: '📄 Ava PDF-näidis' };
+            return ({ ru: { valid: 'Действителен', pdf: '📄 Скачать PDF-сертификат' }, en: { valid: 'Valid', pdf: '📄 Download PDF Certificate' } })[l]
+                || { valid: 'Kehtiv', pdf: '📄 Laadi alla PDF-sertifikaat' };
         }
         async function loadCertPdf(certId) {
             try {
