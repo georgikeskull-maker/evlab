@@ -125,6 +125,11 @@
 }
 .evd-launcher:hover .evd-bubble { border-color: var(--evd-teal); }
 @media (max-width: 640px) { .evd-bubble { font-size: 12.5px; padding: 7px 12px; top: 6px; } }   /* подпись чуть ниже верхней шапки, без наезда на H1 */
+/* десктоп (от 1280 px): лаунчер отодвинут от правого края и шапки (~12%), подпись приподнята над аватаром (~13%) */
+@media (min-width: 1280px) {
+  .evd-launcher { right: calc(40px + env(safe-area-inset-right, 0px)); top: calc(var(--evl-hdr, 113px) + 20px); }
+  .evd-bubble { top: 0; }   /* ниже не опускать: иначе наезд на первую строку H1 */
+}
 
 /* ------------------------------------------------------------ panel */
 .evd-panel {
