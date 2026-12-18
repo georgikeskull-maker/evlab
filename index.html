@@ -221,7 +221,7 @@
       }
       @media (min-width:1280px){ html[lang="ru"] #heroTitle{max-width:74rem;font-size:4.35rem!important} html[lang="et"] #heroTitle{max-width:72rem;font-size:4.9rem!important} html[lang="en"] #heroTitle{max-width:60rem;font-size:5.1rem!important} }
       #heroTitle{overflow-wrap:anywhere}
-      @media (max-width:639px){ html[lang="ru"] #heroTitle{font-size:1.6rem!important;line-height:1.14!important} html[lang="et"] #heroTitle{font-size:1.65rem!important;line-height:1.14!important} }
+      @media (max-width:639px){ html[lang="ru"] #heroTitle{font-size:1.6rem!important;line-height:1.14!important} }
       @media (min-width:640px) and (max-width:1023px){ html[lang="ru"] #heroTitle{font-size:3.25rem!important;line-height:1.1!important} }
       html[lang="et"] [data-lang-only]:not([data-lang-only="et"]),html[lang="ru"] [data-lang-only]:not([data-lang-only="ru"]),html[lang="en"] [data-lang-only]:not([data-lang-only="en"]){display:none}
     </style>
@@ -342,13 +342,12 @@
       @media (max-width:639px){
         br.m-br{display:inline}
         /* размер H1 подстраивается под ширину экрана (без горизонтального скролла), строки по br */
-        html[lang] #heroTitle{font-size:clamp(1.25rem,calc((100vw - 2.5rem) / 12.5),1.95rem)!important;line-height:1.16!important}
-        /* языковые подстройки H1 на мобилке: ET — меньше, чтобы «hübriidsõidukitele kohapeal» шла одной строкой без висячего слова; EN — на шаг крупнее */
-        html[lang="et"] #heroTitle{font-size:clamp(1.25rem,calc((100vw - 2.5rem) / 13),1.6rem)!important}
+        /* H1 на мобилке: ET и EN — один размер и одна посадка (EN — эталон); RU — свой чуть меньший кегль */
+        html[lang] #heroTitle{font-size:clamp(1.25rem,calc((100vw - 2.5rem) / 12),1.95rem)!important;line-height:1.16!important}
+        html[lang="ru"] #heroTitle{font-size:clamp(1.25rem,calc((100vw - 2.5rem) / 12.5),1.95rem)!important}
         /* ET и EN: зазор описание → плашки чуть больше; плашки ниже к краю экрана (как у RU, без лишнего низа) */
         html[lang="et"] div:has(> .info-card),html[lang="en"] div:has(> .info-card){margin-top:3rem!important}
         html[lang="et"] section.hero-sec,html[lang="en"] section.hero-sec{padding-bottom:1rem!important}
-        html[lang="en"] #heroTitle{font-size:clamp(1.25rem,calc((100vw - 2.5rem) / 12),1.95rem)!important}
         /* бейдж реестра на мобилке: один ряд (щит — текст — щит), без переноса; ET/EN длиннее RU — надпись чуть меньше */
         div:has(> .eyebrow-shield){flex-wrap:nowrap}
         #kontroll .eyebrow-grad{white-space:nowrap}
