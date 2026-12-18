@@ -292,11 +292,12 @@
       .footer-social{background:rgba(2,6,23,.9)}
       .eyebrow-grad{background:linear-gradient(90deg,#38bdf8,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
       /* футер: верхняя линия под иконками — затухает в цвет фона; на десктопе шире текстовой колонки */
-      .footer-social::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:1px;background:linear-gradient(90deg,#020617,rgba(51,65,85,.9) 22%,rgba(51,65,85,.9) 78%,#020617)}
-      @media (min-width:1024px){ .footer-social::after{left:4%;right:4%} }
+      /* верхняя линия: шире нижней (~ +20%); отступ от края экрана не меньше 10px, на телефоне не схлопывается */
+      .footer-social::after{content:"";position:absolute;left:max(10px,calc(50% - 633px));right:max(10px,calc(50% - 633px));bottom:0;height:1px;background:linear-gradient(90deg,#020617,rgba(51,65,85,.9) 22%,rgba(51,65,85,.9) 78%,#020617)}
       /* нижняя линия над «© 2026» — тот же fade, но уже верхней (лесенка) */
       .footer-rule{position:relative}
       .footer-rule::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#020617,rgba(255,255,255,.12) 18%,rgba(255,255,255,.12) 82%,#020617)}
+      @media (min-width:1280px){ .footer-rule::before{left:-48px;right:-48px} }   /* нижняя линия на десктопе +10% в обе стороны */
       .social-badge{color:#2dd4bf;will-change:transform}
       .social-badge:not(.is-disabled):hover{transform:translateY(-2px);box-shadow:0 0 18px -4px rgba(45,212,191,.55);color:#5eead4}
       .social-badge:not(.is-disabled):hover::before{background:linear-gradient(135deg,#7dd3fc,#6ee7b7)}
