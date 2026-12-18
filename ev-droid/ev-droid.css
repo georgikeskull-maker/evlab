@@ -172,16 +172,16 @@
 }
 .evd-avatar { position: relative; width: 58px; height: 58px; flex: none; margin: -5px -4px -5px 0; }
 .evd-head { position: relative; z-index: 5; }
-.evd-title { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }   /* роль — на второй строке под EVA */
+.evd-title { min-width: 0; flex: 0 1 auto; margin-right: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }   /* роль — на второй строке под EVA */
 /* EVA: картинка ev-droid/eva-wordmark.png (буквы с прозрачным фоном, в стиле логотипа EVLAB) */
 .evd-name { display: flex; align-items: center; height: 38px; line-height: 0; filter: drop-shadow(0 0 8px rgba(52, 211, 153, .35)); }   /* блок названия прежней высоты, картинка по центру */
 .evd-wm { display: block; height: 34px; width: auto; max-width: none; overflow: visible; }
-/* ENGINEER: капс, как BATTERY HEALTH на логотипе — вес 800, белый, широкая разрядка */
+/* подпись роли: ширина ровно под картинку EVA (как «BATTERY HEALTH» на логотипе сайта) — блок равен ширине имени, текст растянут по ширине, без сдвига вправо */
 .evd-role {
-  display: block; font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: .8em; line-height: 10px; margin-right: -.8em; text-transform: uppercase; white-space: nowrap; color: #fff;
+  display: block; font-family: inherit; font-size: 11px; font-weight: 800; line-height: 10px; margin: 0; color: #fff;
+  width: 100%; min-width: 100%; white-space: nowrap; overflow: hidden; text-transform: uppercase;
+  text-align: justify; text-align-last: justify; text-justify: inter-character; letter-spacing: .35em;
 }
-/* ENGINEER: сжат на 10% от левого края (scaleX), сдвиг на 10% ширины — правый край встаёт под букву A */
-.evd-role { transform: scaleX(.9); transform-origin: left center; margin-left: 11px; }
 .evd-ctrls { display: flex; gap: 6px; align-items: center; flex: none; }
 .evd-langbtn, .evd-lang, .evd-icon {
   border: 1.5px solid transparent; background: linear-gradient(#0b1222, #0b1222) padding-box, linear-gradient(135deg, #38bdf8, #34d399) border-box;
@@ -369,7 +369,7 @@
   .evd-avatar { width: 47px; height: 47px; margin: -2px 0; }
   .evd-wm { height: 27px; }
   .evd-name { height: 30px; }
-  .evd-role { font-size: 8px; letter-spacing: .87em; margin-right: -.87em; margin-left: 9px; }
+  .evd-role { font-size: 8px; letter-spacing: .35em; }
   .evd-msgs { padding-top: 8px; padding-bottom: 12px; }
   .evd-input { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
   .evd-input textarea, .evd-input input { height: 40px; }
