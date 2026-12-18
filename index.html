@@ -324,6 +324,9 @@
       .tarif.shadow-2xl{box-shadow:0 12px 28px -18px rgba(0,0,0,.6)!important}
       /* нижние плашки hero: та же тень и верхний блик, что у карточек тарифов (единое стекло на синем фоне) */
       .info-card.grad-frame{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 28px -18px rgba(0,0,0,.6)}
+      /* подвалы карточек SoH: разделитель — мягкий градиент, не доходит до краёв (как у сертификата) */
+      .card-foot{position:relative;border-top-color:transparent!important}
+      .card-foot::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(56,189,248,.6),rgba(45,212,191,.6),rgba(52,211,153,.6),transparent)}
       /* демо-сертификат на стеклянной подложке: читаемость внутри (только внутри .demo-cert) */
       .demo-cert .demo-head{border-bottom-color:transparent;position:relative}
       .demo-cert .demo-head::after{content:"";position:absolute;left:1.5rem;right:1.5rem;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(56,189,248,.75),rgba(45,212,191,.75),rgba(52,211,153,.75),transparent)}
@@ -666,7 +669,7 @@
                             Seisval autol võib armatuurlaud näidata SoH 91%, kuid koormuse all langeb üks element 3,2 V-ni ja auto lülitub avariirežiimi (Turtle Mode). Koormustest ja ΔV analüüs paljastavad sellise elemendi.
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-300 font-mono">
+                    <div class="card-foot mt-6 pt-4 border-t border-slate-800 text-xs text-slate-300 font-mono whitespace-nowrap">
                         Pingelang koormusel (SAG): ΔV analüüs
                     </div>
                 </div>
@@ -677,11 +680,11 @@
                         </div>
                         <h3 class="text-lg font-bold text-white whitespace-nowrap">Riski maandamine</h3>
                         <p class="text-[13px] sm:text-sm text-slate-200 leading-relaxed mt-2">
-                            Ligikaudne turuhinnang: elektriauto aku vahetus või suur remont esinduses maksab tavaliselt <strong>5 000 – 14 000 €</strong>, sõltuvalt mudelist ja aku seisundist. Audit aitab riske enne ostu kainelt hinnata ja annab argumente hinnaläbirääkimiseks.
+                            EVLABi akuaudit aitab riske enne ostu kainelt hinnata. Veojõuaku vahetus või suurem remont võib tähendada märkimisväärset osa auto hinnast — kohapealne kontroll annab otsuseks faktid.
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-300 font-mono">
-                        Sõltumatu ostueelne hinnang
+                    <div class="card-foot mt-6 pt-4 border-t border-slate-800 text-xs text-slate-300 font-mono whitespace-nowrap">
+                        Sõltumatu hinnang enne ostu
                     </div>
                 </div>
                 <div class="grad-frame p-6 sm:p-7 flex flex-col justify-between">
@@ -694,7 +697,7 @@
                             Dokumenteeritud hinnang aku seisundile UN GTR 22 / Euro 7 orientiiri järgi annab müüjale ja ostjale ühise faktilise aluse. See ei asenda tootja omologatsiooni ega garantiid, kuid aitab kuulutust kiiremini müüa ja hinnast ausalt rääkida.
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-300 font-mono">
+                    <div class="card-foot mt-6 pt-4 border-t border-slate-800 text-xs text-slate-300 font-mono whitespace-nowrap">
                         Otselink ja QR-kood kuulutuse juurde
                     </div>
                 </div>
