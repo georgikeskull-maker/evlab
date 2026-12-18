@@ -180,6 +180,8 @@
 .evd-role {
   display: block; font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: .8em; line-height: 10px; margin-right: -.8em; text-transform: uppercase; white-space: nowrap; color: #fff;
 }
+/* ENGINEER: сжат на 10% от левого края (scaleX), сдвиг на 10% ширины — правый край встаёт под букву A */
+.evd-role { transform: scaleX(.9); transform-origin: left center; margin-left: 11px; }
 .evd-ctrls { display: flex; gap: 6px; align-items: center; flex: none; }
 .evd-langbtn, .evd-lang, .evd-icon {
   border: 1.5px solid transparent; background: linear-gradient(#0b1222, #0b1222) padding-box, linear-gradient(135deg, #38bdf8, #34d399) border-box;
@@ -367,7 +369,7 @@
   .evd-avatar { width: 47px; height: 47px; margin: -2px 0; }
   .evd-wm { height: 27px; }
   .evd-name { height: 30px; }
-  .evd-role { font-size: 8px; letter-spacing: .87em; margin-right: -.87em; }
+  .evd-role { font-size: 8px; letter-spacing: .87em; margin-right: -.87em; margin-left: 9px; }
   .evd-msgs { padding-top: 8px; padding-bottom: 12px; }
   .evd-input { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
   .evd-input textarea, .evd-input input { height: 40px; }
