@@ -291,7 +291,12 @@
       .grad-frame.kontakt-badge{border-radius:.5rem;padding:.3rem .65rem}
       .footer-social{background:rgba(2,6,23,.9)}
       .eyebrow-grad{background:linear-gradient(90deg,#38bdf8,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
-      .footer-social::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(51,65,85,.9),transparent)}
+      /* футер: верхняя линия под иконками — затухает в цвет фона; на десктопе шире текстовой колонки */
+      .footer-social::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:1px;background:linear-gradient(90deg,#020617,rgba(51,65,85,.9) 22%,rgba(51,65,85,.9) 78%,#020617)}
+      @media (min-width:1024px){ .footer-social::after{left:4%;right:4%} }
+      /* нижняя линия над «© 2026» — тот же fade, но уже верхней (лесенка) */
+      .footer-rule{position:relative}
+      .footer-rule::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#020617,rgba(255,255,255,.12) 18%,rgba(255,255,255,.12) 82%,#020617)}
       .social-badge{color:#2dd4bf;will-change:transform}
       .social-badge:not(.is-disabled):hover{transform:translateY(-2px);box-shadow:0 0 18px -4px rgba(45,212,191,.55);color:#5eead4}
       .social-badge:not(.is-disabled):hover::before{background:linear-gradient(135deg,#7dd3fc,#6ee7b7)}
@@ -924,7 +929,7 @@
                     <span class="text-slate-300 font-semibold tracking-wide">GVKFORGE OÜ</span>
                 </div>
             </div>
-            <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap justify-center items-center gap-x-3 gap-y-1 text-center text-xs sm:text-sm">
+            <div class="footer-rule mt-5 pt-4 flex flex-wrap justify-center items-center gap-x-3 gap-y-1 text-center text-xs sm:text-sm">
                 <span class="text-slate-500">© 2026 EVLAB</span>
                 <span class="text-slate-600" aria-hidden="true">|</span>
                 <a href="/privaatsuspoliitika.html" class="hover:text-teal-300 underline decoration-slate-600 underline-offset-2" data-fl="privacy">Privaatsuspoliitika</a>
