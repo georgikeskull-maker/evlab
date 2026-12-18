@@ -1317,9 +1317,9 @@
             const sohTone = !sohOk ? 'text-slate-500' : (sohNum >= 80 ? 'text-emerald-400' : (sohNum >= 70 ? 'text-amber-400' : 'text-rose-400'));
             const sohFill = !sohOk ? 'bg-slate-700' : (sohNum >= 80 ? 'bg-emerald-500' : (sohNum >= 70 ? 'bg-amber-500' : 'bg-rose-500'));
             const dvTone = !dvOk ? 'text-slate-500' : (dvNum <= 15 ? 'text-emerald-400' : (dvNum <= 30 ? 'text-amber-400' : 'text-rose-400'));
-            const weak = data.kpi.weakest_cell ? String(data.kpi.weakest_cell) : '';
+            const weak = data.kpi.weakest_cell ? escHtml(String(data.kpi.weakest_cell)) : '';
             const tRange = temps ? `${Math.min(...temps).toFixed(1)} – ${Math.max(...temps).toFixed(1)} °C` : '—';
-            const scoreLine = (data.kpi.score != null) ? `<div class="text-[11px] text-slate-400 mt-1">Battery Score ${data.kpi.score} / 100 · ${data.kpi.score_status}</div>` : '';
+            const scoreLine = (data.kpi.score != null) ? `<div class="text-[11px] text-slate-400 mt-1">Battery Score ${escHtml(data.kpi.score)} / 100 · ${escHtml(data.kpi.score_status)}</div>` : '';
             const capNum = Number(data.kpi.capacity_kwh), packNum = Number(data.kpi.pack_voltage);
             const capOk = Number.isFinite(capNum) && capNum > 0, packOk = Number.isFinite(packNum) && packNum > 0;
             const nomKwh = capOk && sohOk && sohNum > 0 ? capNum / (sohNum / 100) : null;   // номинал = ёмкость / SOH
@@ -1361,7 +1361,7 @@
                                 <div class="text-4xl sm:text-5xl font-extrabold ${sohTone} leading-none mt-1">${sohOk ? sohNum.toFixed(1) + ' %' : '—'}</div>
                             </div>
                             <div class="text-left min-w-0">
-                                <div class="text-[11px] text-emerald-400 font-semibold">${data.kpi.soh_benchmark || ''}</div>
+                                <div class="text-[11px] text-emerald-400 font-semibold">${escHtml(data.kpi.soh_benchmark || '')}</div>
                                 ${scoreLine}
                             </div>
                         </div>
@@ -1493,33 +1493,33 @@
                             </div>
                             <div class="min-w-0 flex-1">
                                 <span class="flex w-fit flex-col sm:flex-row sm:items-center sm:whitespace-nowrap items-start max-w-full px-3 py-[3px] rounded-xl text-xs font-bold uppercase tracking-wide leading-snug border ${statusBadgeBg}">${statusText.split(' · ').map((t, i) => `${i > 0 ? '<span class="hidden sm:inline mx-2 text-base font-black leading-none">·</span>' : ''}<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-current shrink-0 sm:hidden"></span>${t}</span>`).join('')}</span>
-                                <h3 class="text-sm sm:text-lg font-bold text-white mt-2 sm:mt-1">Sertifikaat: <span class="font-mono text-sky-400 whitespace-nowrap">${data.cert_id}</span></h3>
+                                <h3 class="text-sm sm:text-lg font-bold text-white mt-2 sm:mt-1">Sertifikaat: <span class="font-mono text-sky-400 whitespace-nowrap">${escHtml(data.cert_id)}</span></h3>
                             </div>
                         </div>
 
                         <div class="text-left sm:text-right pl-[4.25rem] sm:pl-0 sm:shrink-0 min-w-0">
-                            <div class="text-[13px] sm:text-sm font-semibold text-sky-400 break-words leading-snug">${data.mode}</div>
+                            <div class="text-[13px] sm:text-sm font-semibold text-sky-400 break-words leading-snug">${escHtml(data.mode)}</div>
                             <div class="mt-2 text-xs text-slate-400">Testi kuupäev:</div>
-                            <div class="text-[13px] sm:text-sm font-semibold text-slate-200 whitespace-nowrap">${data.timestamp}</div>
+                            <div class="text-[13px] sm:text-sm font-semibold text-slate-200 whitespace-nowrap">${escHtml(data.timestamp)}</div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 p-4 pr-6 sm:pr-5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs">
                         <div>
                             <span class="text-slate-500 block">Sõiduk</span>
-                            <strong class="text-white text-sm">${data.vehicle.model}</strong>
+                            <strong class="text-white text-sm">${escHtml(data.vehicle.model)}</strong>
                         </div>
                         <div>
                             <span class="text-slate-500 block">Reg. märk</span>
-                            <strong class="text-white text-sm font-mono">${data.vehicle.plate}</strong>
+                            <strong class="text-white text-sm font-mono">${escHtml(data.vehicle.plate)}</strong>
                         </div>
                         <div>
                             <span class="text-slate-500 block">Läbisõit</span>
-                            <strong class="text-white text-sm">${data.vehicle.mileage}</strong>
+                            <strong class="text-white text-sm">${escHtml(data.vehicle.mileage)}</strong>
                         </div>
                         <div>
                             <span class="text-slate-500 block">VIN-kood</span>
-                            <strong class="text-white text-sm font-mono">${data.vehicle.vin}</strong>
+                            <strong class="text-white text-sm font-mono">${escHtml(data.vehicle.vin)}</strong>
                         </div>
                     </div>
 
@@ -1527,7 +1527,7 @@
                     ${cellsHtml}
                     <div class="p-4 rounded-xl ${viewHealthy ? 'bg-emerald-950/30 border border-emerald-800/40 text-emerald-200' : 'bg-amber-950/30 border border-amber-800/40 text-amber-200'} text-xs leading-relaxed">
                         <strong class="block text-white mb-1 uppercase tracking-wide text-[11px]">Eksperthinnang:</strong>
-                        ${data.verdict}
+                        ${escHtml(data.verdict)}
                     </div>
 
                     <div class="demo-foot mt-8 pt-5 pb-0 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
@@ -1535,7 +1535,7 @@
                             ${validBadge}
                             <div class="text-left min-w-0">
                                 <div class="text-slate-500 font-mono text-[10px]">KRÜPTOGRAAFILINE DIGIALLKIRI (HMAC-SHA256):</div>
-                                <div class="font-mono text-slate-400 text-[11px] break-all">${data.hash}</div>
+                                <div class="font-mono text-slate-400 text-[11px] break-all">${escHtml(data.hash)}</div>
                             </div>
                         </div>
                         <div id="certPdfSlot" class="empty:hidden sm:shrink-0"></div>
@@ -1907,7 +1907,7 @@
             }, true);
         })();
     </script>
-    <script src="evlab-i18n.js?v=19" defer></script>
+    <script src="evlab-i18n.js?v=20" defer></script>
 <script src="ev-droid/ev-droid.js?v=35" defer></script>
 </body>
 </html>

@@ -74,7 +74,6 @@
 "Miks armatuurlaua näidikust (SoH) ei piisa?": "Why is the dashboard SoH reading not enough?",
 "Müüjad saavad akukalibratsiooni ajutiselt nullida, kuid füüsilist koormustakistust ei saa peita.": "Sellers can temporarily reset the battery calibration, but a physical load limitation cannot be hidden.",
 "Peidetud moodulid": "Hidden modules",
-"Illustreeriv näide (mitte konkreetse auto mõõtetulemus): seisvas autos võib näidik rääkida SoH 91%, kuid täisgaasil või talvel võib üks element langeda kiiresti.": "Illustrative example (not a measurement of a specific car): a parked car's display may show SoH 91%, but at full throttle or in winter one cell can drop quickly.",
 "Pingelangus koormuse all (SAG)": "Voltage sag under load (SAG)",
 "Riski maandamine": "Lower risk",
 "Sõltumatu hinnang enne ostu": "Independent pre-buy check",
