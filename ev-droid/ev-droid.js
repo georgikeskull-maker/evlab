@@ -39,7 +39,7 @@
     et: {
       bubble: "EVLAB · insener · EVA",
       open: "Ava EVLAB AI-insener", close: "Sulge",
-      role: "insener",
+      role: "ENGINEER",
       placeholder: "Nt: Hyundai Kona 2020, 110 000 km...",
       welcome: "Tere! Mina olen EVA, sinu digitaalne insener. Räägin hea meelega, kuidas me elektriautode akusid kontrollime ja mis kuulub aruandesse, või aitan valida sobiva kontrolli. Küsi häälega või kirjuta!",
       chips: [
@@ -74,7 +74,7 @@
     ru: {
       bubble: "EVLAB · инженер · EVA",
       open: "Открыть AI-инженера EVLAB", close: "Закрыть",
-      role: "инженер",
+      role: "ENGINEER",
       placeholder: "Напр.: Tesla Model 3 2020, 130 000 км...",
       welcome: "Привет! Я Ева, ваш цифровой инженер. Могу рассказать, как мы проверяем батареи электромобилей, что входит в отчёт, или помочь выбрать подходящую проверку. Спрашивайте голосом или текстом!",
       chips: [
@@ -109,7 +109,7 @@
     en: {
       bubble: "EVLAB · engineer · EVA",
       open: "Open EVLAB AI engineer", close: "Close",
-      role: "engineer",
+      role: "ENGINEER",
       placeholder: "E.g.: VW ID.4 2021, 95 000 km...",
       welcome: "Hi! I’m EVA, your digital engineer. I’ll gladly explain how we test EV batteries, what’s included in the report, or help you pick the right inspection. Ask by voice or text!",
       chips: [
@@ -635,11 +635,11 @@
 </div>
 <div class="evd-msgs" aria-live="polite"></div>
 <div class="evd-chips"></div>
-<form class="evd-input" autocomplete="off">
+<div class="evd-input">
   <button type="button" class="evd-btn" data-act="mic" data-tt="mic">${ICON.mic}</button>
-  <input type="text" maxlength="600" enterkeyhint="send">
-  <button type="submit" class="evd-btn send" data-tt="send">${ICON.send}</button>
-</form>
+  <textarea rows="1" maxlength="600" name="eva-chat-message" autocomplete="off" enterkeyhint="send" autocapitalize="sentences"></textarea>
+  <button type="button" class="evd-btn send" data-tt="send">${ICON.send}</button>
+</div>
 <form class="evd-sheet" novalidate>
   <h3 data-t="bTitle"></h3><p data-t="bSub"></p>
   <label class="evd-field"><span data-t="bCar"></span><input name="car" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
@@ -654,7 +654,7 @@
     root.appendChild(panel);
     msgs = $(".evd-msgs", panel);
     chips = $(".evd-chips", panel);
-    input = $(".evd-input input", panel);
+    input = $(".evd-input textarea", panel);
     sheet = $(".evd-sheet", panel);
     headScene = new Scene($(".evd-avatar", panel), { density: 0.45, size: 64 });
 
@@ -676,7 +676,10 @@
     }, true);
     ["pointerenter", "pointerleave"].forEach((ev) => $(".evd-langbox", panel).addEventListener(ev, (e) => { if (e.pointerType === "mouse") $(".evd-langbox", panel).classList.remove("shut"); }));
     panel.addEventListener("pointerdown", (e) => { if (!e.target.closest(".evd-langbox")) langMenu(false); });
-    $(".evd-input", panel).addEventListener("submit", (e) => { e.preventDefault(); send(); });
+    $(".evd-input .send", panel).addEventListener("click", () => send());
+    const growInput = () => { input.style.height = "auto"; const min = parseFloat(getComputedStyle(input).minHeight) || 42; input.style.height = Math.max(min, Math.min(input.scrollHeight + 3, 120)) + "px"; };
+    input.addEventListener("input", growInput);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
     sheet.addEventListener("submit", submitLead);
     initCarLookup();
     $(".evd-cancel", sheet).addEventListener("click", () => openSheet(false));
@@ -769,16 +772,15 @@
   // Keep the panel inside the *visual* viewport: on iOS/Android the on-screen keyboard does not shrink 100dvh.
   const vv = window.visualViewport;
   function syncViewport() {
-    const mobile = window.matchMedia && matchMedia("(max-width: 640px)").matches;
+    const mobile = window.matchMedia && matchMedia("(max-width: 640px), (pointer: coarse) and (max-height: 540px)").matches;
     document.documentElement.classList.toggle("evd-lock", !!isOpen && !!mobile);   // фон сайта не скроллится под окном EVA
     if (!vv || !isOpen || !mobile) {
       root.classList.remove("evd-vv");
       root.style.removeProperty("--evd-vh"); root.style.removeProperty("--evd-vt");
       return;
     }
-    // окно не заходит на шапку: верх не выше её нижнего края (--evl-hdr), высота — до низа видимой области
-    const hh = parseFloat(getComputedStyle(root).getPropertyValue("--evl-hdr")) || 0;
-    const top = Math.max(vv.offsetTop, hh);
+    // чат на весь экран (поверх шапки сайта): верх — по видимой области, высота — до её низа
+    const top = vv.offsetTop;
     root.style.setProperty("--evd-vh", Math.max(0, Math.round(vv.offsetTop + vv.height - top)) + "px");
     root.style.setProperty("--evd-vt", Math.round(top) + "px");
     root.classList.add("evd-vv");
@@ -1067,7 +1069,7 @@
     b.innerHTML = ICON.mic + '<span data-t="micBig"></span>';
     const hint = el("button", "evd-ctahint"); hint.type = "button"; hint.dataset.t = "orType";
     // подсказка кликабельна: фокус сразу в поле ввода (на телефоне открывается клавиатура)
-    hint.addEventListener("click", () => { const i = $(".evd-input input", panel); if (i) i.focus(); });
+    hint.addEventListener("click", () => { const i = $(".evd-input textarea", panel); if (i) i.focus(); });
     box.append(b, hint);
     return box;
   }
