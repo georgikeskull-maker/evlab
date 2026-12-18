@@ -327,12 +327,22 @@
       .tarif{border-width:1px!important;border-color:transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 28px -18px rgba(0,0,0,.6)!important;position:relative;isolation:isolate}
       /* тарифы: тот же тонкий градиентный контур, что у .grad-frame / .info-card (стекло выше не меняется) */
       .tarif::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:0;background:linear-gradient(135deg,rgba(56,189,248,.5),rgba(52,211,153,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+      /* шапка на мобильном портрете: плотность как у ландшафта (меньше высота, логотип и подпись компактнее) */
+      @media (max-width:639px) and (orientation:portrait){
+        #siteHeader > div{height:3.75rem!important}
+        #siteHeader img[src="evlab-emblem-header.png"]{height:2.75rem!important}
+        #siteHeader picture{height:1.5rem!important}
+      }
       /* переносы H1 по строкам: br.m-br виден только на мобильной версии (десктоп без изменений) */
       br.m-br{display:none}
       /* мобильная типографика и ритм (десктоп не меняем): H1 крупнее и без nowrap; текст карточек, модалок и «Мõisted ja piirangud» на шаг крупнее */
       @media (max-width:639px){
         br.m-br{display:inline}
-        html[lang] #heroTitle{font-size:1.7rem!important;line-height:1.14!important}
+        html[lang] #heroTitle{font-size:1.25rem!important;line-height:1.2!important}
+        /* 4 плашки hero: одинаковая высота в ряду и во всей сетке */
+        div:has(> .info-card){grid-auto-rows:1fr}
+        .info-card{display:flex;flex-direction:column;height:100%}
+        .info-card > span{flex:1}
         #heroTitle > span{white-space:normal!important}
         .info-card{height:100%}
         .info-card span[class*="text-[10.5px]"]{font-size:11px!important;line-height:1.4!important}
