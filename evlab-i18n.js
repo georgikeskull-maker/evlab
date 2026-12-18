@@ -220,7 +220,8 @@
 "HEAS SEISUKORRAS": "IN GOOD CONDITION",
 "HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA": "WARNING: TEST DONE STATIONARY, NO DRIVING",
 "Elementide ja temperatuuride näitajad selles protokollis puuduvad.": "No cell or temperature data are included in this report.",
-"Ekspresstest kohapeal": "On-site express test",
+"Ekspresstest kohapeal": "Express test on site",
+"Dünaamiline test": "Dynamic test",
 "Telli dünaamiline test": "Book dynamic test",
 "Dynamic load test": "Dynamic load test",
 "Kiire kontroll kohapeal BMS-i andmete põhjal — hea esmane hinnang.": "Quick on-site check from BMS data — a good first estimate.",
@@ -442,6 +443,7 @@
 "HOIATUS: TEST TEHTUD PAIGAL, SÕITMATA": "ВНИМАНИЕ: ТЕСТ ПРОВЕДЁН НА МЕСТЕ, БЕЗ ДВИЖЕНИЯ",
 "Elementide ja temperatuuride näitajad selles protokollis puuduvad.": "В этом протоколе нет данных по элементам и температуре.",
 "Ekspresstest kohapeal": "Экспресс-тест на месте",
+"Dünaamiline test": "Динамический тест",
 "Telli dünaamiline test": "Заказать динамический тест",
 "Kiire kontroll kohapeal BMS-i andmete põhjal — hea esmane hinnang.": "Быстрая проверка на месте по данным BMS — хороший первичный ориентир.",
 "Helista +372 5551 6666": "Позвоните: +372 5551 6666"
