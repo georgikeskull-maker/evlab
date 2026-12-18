@@ -172,7 +172,7 @@
 }
 .evd-avatar { position: relative; width: 58px; height: 58px; flex: none; margin: -5px -4px -5px 0; }
 .evd-head { position: relative; z-index: 5; }
-.evd-title { min-width: 0; flex: 0 1 auto; margin-right: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }   /* роль — на второй строке под EVA */
+.evd-title { min-width: 0; flex: 0 1 auto; margin-left: -.7rem; margin-right: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }   /* роль — на второй строке под EVA */
 /* EVA: картинка ev-droid/eva-wordmark.png (буквы с прозрачным фоном, в стиле логотипа EVLAB) */
 .evd-name { display: flex; align-items: center; height: 38px; line-height: 0; filter: drop-shadow(0 0 8px rgba(52, 211, 153, .35)); }   /* блок названия прежней высоты, картинка по центру */
 .evd-wm { display: block; height: 34px; width: auto; max-width: none; overflow: visible; }
