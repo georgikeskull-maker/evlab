@@ -169,11 +169,11 @@
 .evd-head { position: relative; z-index: 5; }
 .evd-title { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }   /* роль — на второй строке под EVA */
 /* EVA: картинка ev-droid/eva-wordmark.png (буквы с прозрачным фоном, в стиле логотипа EVLAB) */
-.evd-name { display: block; line-height: 0; filter: drop-shadow(0 0 8px rgba(52, 211, 153, .35)); }
-.evd-wm { display: block; height: 38px; width: auto; max-width: none; overflow: visible; }
+.evd-name { display: flex; align-items: center; height: 38px; line-height: 0; filter: drop-shadow(0 0 8px rgba(52, 211, 153, .35)); }   /* блок названия прежней высоты, картинка по центру */
+.evd-wm { display: block; height: 34px; width: auto; max-width: none; overflow: visible; }
 /* ENGINEER: капс, как BATTERY HEALTH на логотипе — вес 800, белый, широкая разрядка */
 .evd-role {
-  display: block; font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: .8em; line-height: 10px; text-transform: uppercase; white-space: nowrap; color: #fff;
+  display: block; font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: .65em; line-height: 10px; text-transform: uppercase; white-space: nowrap; color: #fff;
 }
 .evd-ctrls { display: flex; gap: 6px; align-items: center; flex: none; }
 .evd-langbtn, .evd-lang, .evd-icon {
@@ -359,8 +359,9 @@
 @media (pointer: coarse) and (max-height: 540px) and (orientation: landscape) {
   .evd-head { padding-top: 6px; padding-bottom: 6px; }
   .evd-avatar { width: 47px; height: 47px; margin: -2px 0; }
-  .evd-wm { height: 30px; }
-  .evd-role { font-size: 8px; letter-spacing: .93em; }
+  .evd-wm { height: 27px; }
+  .evd-name { height: 30px; }
+  .evd-role { font-size: 8px; letter-spacing: .77em; }
   .evd-msgs { padding-top: 8px; padding-bottom: 12px; }
   .evd-input { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
   .evd-input textarea, .evd-input input { height: 40px; }
