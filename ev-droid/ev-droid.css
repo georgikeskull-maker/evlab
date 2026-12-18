@@ -191,13 +191,13 @@
 .evd-ctrls .evd-icon, .evd-ctrls .evd-langbtn { display: flex; align-items: center; justify-content: center; line-height: 1; padding: 0; box-sizing: border-box; }
 .evd-langbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0; border-radius: 50%; padding: 0; color: var(--evd-text); font-size: 10px; line-height: 1; text-align: center; }
 .evd-langbtn .evd-langcur { display: block; font-size: 13px; font-weight: 700; line-height: 1; }
-.evd-icon.evd-star { font-size: 22px; line-height: 1; }   /* звёздочка: ~2× прежнего размера */
+.evd-icon.evd-star { font-size: 26px; line-height: 1; padding: 0 0 2.6px 1px; }   /* звёздочка +~18%; отступы сдвигают глиф в центр круга (глиф был ниже ~1.3 px и левее ~0.5 px) */
 .evd-langbtn svg { transition: transform .2s; }
 .evd-langbox.open .evd-langbtn svg { transform: rotate(180deg); }
 .evd-langbtn:hover, .evd-lang:hover, .evd-icon:hover { color: var(--evd-text); border-color: var(--evd-cyan-dim); }
 /* отзывы: тёплое золото */
-.evd-icon.evd-star { color: #FFD700; border-color: rgba(255, 215, 0, .45); background: rgba(255, 215, 0, .08); box-shadow: 0 0 10px -2px rgba(255, 215, 0, .35); }
-.evd-icon.evd-star:hover { color: #FFD700; border-color: rgba(255, 215, 0, .8); box-shadow: 0 0 14px -1px rgba(255, 215, 0, .55); }
+.evd-icon.evd-star { color: #FFD700; border-color: rgba(255, 215, 0, .85); background: rgba(255, 215, 0, .10); box-shadow: 0 0 14px -2px rgba(255, 215, 0, .6); }
+.evd-icon.evd-star:hover { color: #FFD700; border-color: #FFD700; box-shadow: 0 0 18px -1px rgba(255, 215, 0, .8); }
 /* крестик EVA: зелёно-бирюзовый градиент и свечение */
 .evd-icon.evd-close .evd-x { font-size: 17px; font-weight: 700; line-height: 1; background: linear-gradient(135deg, #38bdf8, #34d399); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 0 6px rgba(52, 211, 153, .7)); }
 .evd-icon.evd-close { box-shadow: 0 0 12px -3px rgba(52, 211, 153, .55); transform-origin: 50% 50%; }
@@ -334,7 +334,7 @@
 @media (max-width: 420px) {
   .evd-avatar { width: 68px; height: 68px; margin: -18px 0 -18px 0; }  /* аватар x2 к прежнему 38 px; отрицательные отступы не раздувают шапку */
   .evd-head { gap: 6px; padding-left: 10px; padding-right: 8px; }
-  .evd-title { margin-left: 4px; }   /* зазор аватар → EVA ~ отступу аватара от края */
+  .evd-title { margin-left: 14px; }   /* зазор аватар → EVA: 6 + 14 = 20 px (было 10) */
 }
 /* touch targets >= 40px on phones / touch screens */
 @media (max-width: 640px), (pointer: coarse) {
