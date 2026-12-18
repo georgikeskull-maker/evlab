@@ -1282,16 +1282,40 @@
             }
         }
 
-        // бейдж минимума: строго ниже жёлтой точки с зазором 10 px; по горизонтали прижат к правому/левому краю поля (10 px) или по центру
+        // бейдж минимума и жёлтая точка считаются в одной системе координат: контейнер графика (position:relative).
+        // Координаты берём из измеренных размеров точки и бейджа, поэтому позиция совпадает с отрисовкой и не зависит от ширины экрана.
         function placeMinBadges(root) {
             if (!root) return;
             root.querySelectorAll('[data-minbadge]').forEach((b) => {
                 const f = b.parentElement, d = f && f.querySelector('[data-mindot]');
                 if (!d) return;
-                const fb = f.getBoundingClientRect(), db = d.getBoundingClientRect(), bh = b.getBoundingClientRect().height;
-                const H = fb.height, gap = 10, dotY = db.top + db.height / 2 - fb.top;
-                b.style.top = Math.max(4, Math.min(dotY + gap, H - bh - 2)) + 'px';
+                const fb = f.getBoundingClientRect(), db = d.getBoundingClientRect(), bb = b.getBoundingClientRect();
+                const W = fb.width, H = fb.height, bw = bb.width, bh = bb.height;
+                if (!W || !H || !bw || !bh) return;   // график скрыт: пересчитаем, когда появится (ResizeObserver)
+                const dx = db.left + db.width / 2 - fb.left, dy = db.top + db.height / 2 - fb.top;
+                const PAD = 8, GAP = 12;
+                // вертикаль: под точкой с зазором GAP; вверх — только если не влезает у нижнего края
+                let y = dy + GAP;
+                if (y + bh > H - PAD) y = dy - GAP - bh;
+                y = Math.max(PAD, Math.min(y, H - bh - PAD));
+                // горизонталь: центр по dotX; у правого края — влево от точки, у левого — вправо; затем clamp
+                let x = dx - bw / 2;
+                if (x + bw > W - PAD) x = dx - PAD - bw;
+                if (x < PAD) x = dx + PAD;
+                x = Math.max(PAD, Math.min(x, W - bw - PAD));
+                b.style.left = x.toFixed(1) + 'px';
+                b.style.right = 'auto';
+                b.style.top = y.toFixed(1) + 'px';
+                b.style.transform = 'none';
             });
+        }
+        // ResizeObserver: при изменении размера результата или графика бейдж пересчитывается
+        let _minRO = null;
+        function observeMinBadges(root) {
+            if (!root || !('ResizeObserver' in window)) return;
+            if (!_minRO) _minRO = new ResizeObserver(() => placeMinBadges(document.getElementById('verifyResult')));
+            _minRO.disconnect();
+            _minRO.observe(root);
         }
         window.addEventListener('resize', () => placeMinBadges(document.getElementById('verifyResult')));
 
@@ -1405,17 +1429,6 @@
                 }
                 const area = `${line} L1000,100 L0,100 Z`;
                 const mi = arr.indexOf(minV);
-                // бейдж минимума: под точкой и под линией; внутри поля по обеим осям
-                const bxP = xP(mi), byP = yP(sm[mi]);
-                // горизонталь бейджа — по стороне минимума, без зависимости от ширины бейджа:
-                // минимум справа (≥60 %) → бейдж прижат к правому краю поля (6 px);
-                // минимум слева (≤40 %) → прижат к левому краю поля (6 px);
-                // середина → бейдж центрирован под точкой, внутри поля (поле ≥ ширины бейджа на всех экранах)
-                const badgeX = bxP >= 60
-                    ? 'left:auto;right:10px'
-                    : (bxP <= 40 ? 'left:10px;right:auto' : `left:${bxP.toFixed(2)}%;right:auto;transform:translateX(-50%)`);
-                // вертикаль: на 20px ниже точки, но не ниже низа поля (36px — высота бейджа с отступом)
-                const badgeTop = `calc(${byP.toFixed(2)}% + 10px)`;
                 const gl = (v, dash) => `<line x1="0" x2="1000" y1="${yP(v).toFixed(2)}" y2="${yP(v).toFixed(2)}" vector-effect="non-scaling-stroke" stroke="${dash ? '#475569' : '#1e293b'}" stroke-width="1"${dash ? ' stroke-dasharray="4 4"' : ''}/>`;
                 const lab = 'absolute text-xs text-slate-400 whitespace-nowrap';
                 const fmtAx = (v) => String(Number(v.toFixed(3)));   // 3.750 -> 3.75
@@ -1432,7 +1445,7 @@
                         <span class="${lab}" style="left:50%;top:100%;margin-top:0.4rem;transform:translateX(-50%)">${Math.floor((n - 1) / 2) + 1}</span>
                         <span class="${lab}" style="left:100%;top:100%;margin-top:0.4rem;transform:translateX(-100%)">${n}</span>
                         <span data-mindot class="absolute w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950" style="left:${xP(mi).toFixed(2)}%;top:${yP(sm[mi]).toFixed(2)}%;transform:translate(-50%,-50%)"></span>
-                        <span data-minbadge class="absolute font-semibold text-amber-400 whitespace-nowrap text-lg sm:text-xl bg-slate-950/95 rounded-md px-1.5 py-0.5 ring-1 ring-amber-400/30" style="${badgeX};top:${badgeTop}"><span class="text-amber-400"><svg viewBox="0 0 14 24" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linejoin="round" style="width:.46em;height:.72em;display:inline-block;vertical-align:baseline;margin-right:.3em" aria-hidden="true"><rect x="1.6" y="4.2" width="10.8" height="19" rx="2.2"/><path d="M4.4 1.2h5.2" stroke-width="3.6" stroke-linecap="round"/></svg>${mi + 1} =</span> ${minV.toFixed(3)} V</span>
+                        <span data-minbadge class="absolute font-semibold text-amber-400 whitespace-nowrap text-lg sm:text-xl bg-slate-950/95 rounded-md px-1.5 py-0.5 ring-1 ring-amber-400/30" style="left:0;top:0"><span class="text-amber-400"><svg viewBox="0 0 14 24" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linejoin="round" style="width:.46em;height:.72em;display:inline-block;vertical-align:baseline;margin-right:.3em" aria-hidden="true"><rect x="1.6" y="4.2" width="10.8" height="19" rx="2.2"/><path d="M4.4 1.2h5.2" stroke-width="3.6" stroke-linecap="round"/></svg>${mi + 1} =</span> ${minV.toFixed(3)} V</span>
                     </div>
                 </div>`;
             };
@@ -1544,6 +1557,7 @@
                 <div id="certHistory" class="hidden mt-5"></div>
             `;
             placeMinBadges(resultBox);
+            observeMinBadges(resultBox);
             if (!isDemo) loadCertPdf(data.cert_id);   // у демо-примеров PDF нет
             if (isDemo) {   // демо: обезличенный PDF-пример с пометкой DEMO (синтетические данные), тот же стиль кнопки
                 const slot = document.getElementById('certPdfSlot');
