@@ -444,13 +444,18 @@
     <style id="tariff-btn-css">
       /* кнопки тарифов: темнее текст, плотнее шрифт, размер +15–20 % (clamp), одна строка на всех экранах */
       #teenused .tarif > button{color:#071426!important;font-weight:800!important;letter-spacing:-.01em!important;font-size:clamp(15px,.9rem + .35vw,17px)!important;line-height:1.2!important;white-space:nowrap}
+      /* кнопки «Kontrolli sertifikaati» и PDF-ссылки: тот же стиль, что у акцентных кнопок тарифов */
+      #kontroll button[type="submit"],.cta-pdf{color:#071426!important;font-weight:800!important;letter-spacing:-.01em!important}
+      /* CTA шапки: тёмный текст 800 для контраста на градиенте; на десктопе без стрелки */
+      #siteHeader .evlab-cta{color:#071426!important;font-weight:800!important;letter-spacing:-.01em!important}
+      @media (min-width:1024px){ #siteHeader .evlab-cta svg{display:none} }
     </style>
     <style id="cert-meta-css">
       /* карточка сертификата: на узких экранах и ландшафте планшета метаданные 2×2, VIN переносится без выхода за край */
       @media (max-width:1024px), (orientation:landscape) and (max-height:820px){
         .cert-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}
         .cert-meta > div{min-width:0}
-        .cert-meta > div:last-child strong{font-size:.8125rem!important;line-height:1.35;overflow-wrap:anywhere;word-break:break-all}
+        .cert-meta > div:last-child strong{font-size:.75rem!important;line-height:1.35;letter-spacing:-.02em;white-space:nowrap!important}
       }
       /* ширина секции сертификата = ширина шапки (max-w-7xl, те же отступы); без отступа справа под виджет EVA */
       @media (max-width:1024px), (orientation:landscape) and (max-height:820px){
@@ -1571,7 +1576,7 @@
                 if (slot) {
                     const a = document.createElement('a');
                     a.href = 'demo/evlab-demo-certificate.pdf'; a.target = '_blank'; a.rel = 'noopener';
-                    a.className = 'flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 sm:h-11 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
+                    a.className = 'cta-pdf flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 sm:h-11 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
                     // Исходный текст всегда эстонский: переводчик evlab-i18n.js берёт его как оригинал и переводит
                     // под текущий язык (ru/en — из словаря, et — как есть). Иначе при переключении языка оригиналом
                     // становится уже переведённая строка, и она «застревает» (каскад).
@@ -1596,7 +1601,7 @@
                 if (!slot || !url || !/^https:\/\/iemzkpzzbvamjajrmegn\.supabase\.co\/storage\//.test(url)) return;
                 const a = document.createElement('a');
                 a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('download', '');
-                a.className = 'flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 sm:h-11 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
+                a.className = 'cta-pdf flex w-full sm:w-auto sm:inline-flex items-center justify-center gap-2 px-6 sm:h-11 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition';
                 a.textContent = certText().pdf;
                 slot.appendChild(a);
             } catch (e) { console.warn('pdf link:', e); }
