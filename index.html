@@ -410,6 +410,8 @@
       @media (max-height:520px) and (orientation:landscape){ .hero-sec{padding-top:8rem!important} }
     </style>
     <style id="landscape-short-css">
+      /* десктоп: шапка чуть ниже (112 → 100 px), меньше воздуха над и под логотипом */
+      @media (min-width:1024px){ #siteHeader > div{height:6.25rem} }
       /* старые WebView без svh: высота секции через vh */
       @supports not (min-height:100svh){ .hero-sec{min-height:calc(100vh - 81px)} @media (min-width:640px){ .hero-sec{min-height:calc(100vh - 113px)} } }
       /* ландшафт с ограниченной высотой: заголовок и описание плотнее, чтобы первый экран и карточки влезали в кадр */
