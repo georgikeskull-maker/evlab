@@ -445,6 +445,18 @@
       /* кнопки тарифов: темнее текст, плотнее шрифт, размер +15–20 % (clamp), одна строка на всех экранах */
       #teenused .tarif > button{color:#071426!important;font-weight:800!important;letter-spacing:-.01em!important;font-size:clamp(15px,.9rem + .35vw,17px)!important;line-height:1.2!important;white-space:nowrap}
     </style>
+    <style id="cert-meta-css">
+      /* карточка сертификата: на узких экранах и ландшафте планшета метаданные 2×2, VIN переносится без выхода за край */
+      @media (max-width:1024px), (orientation:landscape) and (max-height:820px){
+        .cert-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+        .cert-meta > div{min-width:0}
+        .cert-meta > div:last-child strong{font-size:.8125rem!important;line-height:1.35;overflow-wrap:anywhere;word-break:break-all}
+      }
+      /* ландшафт планшета: справа оставляем место под плавающий виджет EVA, он не перекрывает карточку */
+      @media (orientation:landscape) and (max-height:820px){
+        #kontroll{padding-right:6.5rem}
+      }
+    </style>
 </head>
 <body class="bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white antialiased min-h-screen flex flex-col justify-between">
 
@@ -1107,7 +1119,6 @@
                     score: 88,
                     score_status: "HEA",
                     soh: 93.0,
-                    soh_benchmark: "+3.2% üle turu keskmise",
                     delta_mv: 24.0,
                     delta_status: "LUBATUD PIIRES",
                     weakest_cell: "#92 · 3,726 V",
@@ -1511,7 +1522,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 p-4 pr-6 sm:pr-5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs">
+                    <div class="cert-meta grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 p-4 pr-6 sm:pr-5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs">
                         <div>
                             <span class="text-slate-500 block">Sõiduk</span>
                             <strong class="text-white text-sm">${escHtml(data.vehicle.model)}</strong>
