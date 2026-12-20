@@ -452,10 +452,12 @@
         .cert-meta > div{min-width:0}
         .cert-meta > div:last-child strong{font-size:.8125rem!important;line-height:1.35;overflow-wrap:anywhere;word-break:break-all}
       }
-      /* ландшафт планшета: справа оставляем место под плавающий виджет EVA, он не перекрывает карточку */
-      @media (orientation:landscape) and (max-height:820px){
-        #kontroll{padding-right:6.5rem}
+      /* ширина секции сертификата = ширина шапки (max-w-7xl, те же отступы); без отступа справа под виджет EVA */
+      @media (max-width:1024px), (orientation:landscape) and (max-height:820px){
+        #kontroll > div:first-child{max-width:80rem!important}
       }
+      /* метаданные не обрезаются по высоте: строки 2×2 растут по содержимому */
+      .cert-meta{height:auto!important;overflow:visible!important;align-content:start}
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white antialiased min-h-screen flex flex-col justify-between">
