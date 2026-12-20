@@ -415,7 +415,9 @@
       /* старые WebView без svh: высота секции через vh */
       @supports not (min-height:100svh){ .hero-sec{min-height:calc(100vh - 81px)} @media (min-width:640px){ .hero-sec{min-height:calc(100vh - 113px)} } }
       /* ландшафт с ограниченной высотой: заголовок и описание плотнее, чтобы первый экран и карточки влезали в кадр */
-      @media (orientation:landscape) and (max-height:700px){
+      /* ландшафт, низкая высота (планшет Autel 1280×800 и ниже): hero чуть выше, заголовок плотнее; шапка не перекрывается */
+      @media (orientation:landscape) and (max-height:820px){
+        .hero-sec{padding-top:calc(var(--evl-hdr,112px) + 1rem)!important}
         .hero-sec h1{line-height:1.08!important}
         .hero-sec h1 + p{line-height:1.4!important;margin-top:.35rem!important}
       }
