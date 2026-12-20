@@ -427,3 +427,10 @@
 
 /* десктоп (от 1024 px): окно EVA — правый отступ 24 px, ширина не больше 420 px, высота не выше экрана минус 96 px */
 @media (min-width: 1024px) { .evd-panel { right: calc(24px + env(safe-area-inset-right, 0px)); max-width: 420px; max-height: calc(100vh - 96px); } }
+/* активный язык не дублируется в выпадающем списке (он уже показан на кнопке и подсвечен) */
+.evd-langmenu .evd-lang[aria-pressed="true"]{display:none}
+/* десктоп (от 1024 px): подпись EVA ENGINEER правее — ореол аватара не перекрывает; типографика языков как у кнопки в шапке */
+@media (min-width: 1024px) {
+  .evd-title { margin-left: .25rem; }
+  .evd-langmenu .evd-lang { font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+}
