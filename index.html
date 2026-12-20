@@ -421,6 +421,13 @@
         .hero-sec h1{line-height:1.08!important}
         .hero-sec h1 + p{line-height:1.4!important;margin-top:.35rem!important}
       }
+      /* 8-дюймовый планшет в ландшафте (до 820 px по высоте): hero выше, сетка плашек по центру, логотип +10 %, H1 +1 шаг */
+      @media (orientation:landscape) and (max-height:820px){
+        .hero-sec{padding-top:calc(var(--evl-hdr,112px) + .25rem)!important}
+        html[lang] div:has(> .info-card){margin-top:1.25rem!important;margin-inline:auto!important;width:min(100%,64rem)}
+        #siteHeader a[href="/"] > div{transform:scale(1.1);transform-origin:left center}
+        html[lang] #heroTitle{font-size:4.75rem!important}
+      }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white antialiased min-h-screen flex flex-col justify-between">
