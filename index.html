@@ -220,6 +220,8 @@
         html[lang="en"] #heroTitle{max-width:48rem;font-size:4.75rem!important}
       }
       @media (min-width:1280px){ html[lang="ru"] #heroTitle{max-width:74rem;font-size:4.35rem!important} html[lang="et"] #heroTitle{max-width:72rem;font-size:4.9rem!important} html[lang="en"] #heroTitle{max-width:60rem;font-size:5.1rem!important} }
+      /* десктоп: логотип чуть правее (10 % левой колонки шапки); мобильные брейкпоинты не затрагиваются */
+      @media (min-width:1024px){ #siteHeader > div > a:first-child{padding-left:10%} }
       #heroTitle{overflow-wrap:anywhere}
       @media (max-width:639px){ html[lang="ru"] #heroTitle{font-size:1.6rem!important;line-height:1.14!important} }
       @media (min-width:640px) and (max-width:1023px){ html[lang="ru"] #heroTitle{font-size:3.25rem!important;line-height:1.1!important} }
@@ -1882,7 +1884,7 @@
             }
         });
     </script>
-<link rel="stylesheet" href="ev-droid/ev-droid.css?v=39">
+<link rel="stylesheet" href="ev-droid/ev-droid.css?v=40">
 <script src="evlab-consent.js?v=3" defer></script>
 <script>
         // шапка уезжает вверх при прокрутке вниз и возвращается при прокрутке вверх; EVA на телефоне скрывается при прокрутке вниз

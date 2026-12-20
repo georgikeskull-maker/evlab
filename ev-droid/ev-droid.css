@@ -425,3 +425,5 @@
 @keyframes evd-micbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
 @media (prefers-reduced-motion: reduce) { .evd-micbig, .evd-micbig.rec, .evd-micbig.rec svg, .evd-btn.rec { animation: none; } }
 
+/* десктоп (от 1024 px): окно EVA — правый отступ 24 px, ширина не больше 420 px, высота не выше экрана минус 96 px */
+@media (min-width: 1024px) { .evd-panel { right: calc(24px + env(safe-area-inset-right, 0px)); max-width: 420px; max-height: calc(100vh - 96px); } }
