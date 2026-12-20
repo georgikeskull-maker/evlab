@@ -424,7 +424,7 @@
       /* 8-дюймовый планшет в ландшафте (до 820 px по высоте): hero выше, сетка плашек по центру, логотип +10 %, плашки компактнее */
       @media (orientation:landscape) and (max-height:820px){
         .hero-sec{padding-top:calc(var(--evl-hdr,112px) + .25rem)!important}
-        html[lang] div:has(> .info-card){margin-top:1.25rem!important;margin-inline:auto!important;width:min(100%,64rem)}
+        html[lang] div:has(> .info-card){margin-top:1.25rem!important;margin-inline:auto!important;width:min(100%,64rem);box-sizing:border-box;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
         /* заголовок остаётся в прежнем размере (без +1 шага): 2–3 строки на 1280×800 */
         .hero-sec p[class*="mt-4"]{margin-top:.75rem!important}
         /* плашки: меньше внутренние отступы и кегль, без раздутости */
