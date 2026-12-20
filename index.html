@@ -393,6 +393,8 @@
       #siteHeader .cert-check:hover{filter:drop-shadow(0 0 8px rgba(56,189,248,.55)) drop-shadow(0 0 14px rgba(52,211,153,.4))}
       #siteHeader .cert-check:hover .cert-check-icon{transform:scale(1.08)}
       #siteHeader .cert-check:focus-visible{outline:2px solid #38bdf8;outline-offset:6px;border-radius:8px}
+      @media (min-width:900px){ #siteHeader .cert-check{display:inline-flex} }
+      @media (min-width:900px) and (max-width:1023px){ #siteHeader .cert-check-text{font-size:1.125rem} }   /* планшет/ландшафт: текст уже, чтобы поместилась шапка */
       /* hero: отступ сверху, чтобы заголовок начинался ниже плавающей EVA в правом верхнем углу (планшет и ландшафт телефона) */
       /* первый кадр = видовой экран минус шапка: следующая секция не подтягивается в первый экран */
       /* тарифы: обе карточки делят общие строки (заголовок / цена / список / кнопка) — цены и кнопки на одной линии */
@@ -425,7 +427,7 @@
             </a>
 
 
-            <a href="#kontroll" class="cert-check hidden lg:inline-flex items-center gap-3 whitespace-nowrap justify-self-center" aria-label="Sertifikaadi kontroll · Проверка сертификата · Certificate verification">
+            <a href="#kontroll" class="cert-check hidden items-center gap-3 whitespace-nowrap justify-self-center" aria-label="Sertifikaadi kontroll · Проверка сертификата · Certificate verification">
                 <svg viewBox="0 0 24 24" fill="none" stroke="url(#evlShieldGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cert-check-icon w-8 h-8 shrink-0" aria-hidden="true">
                     <defs><linearGradient id="evlShieldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
                     <path d="M12 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016A11.955 11.955 0 0112 2.944z"/>
@@ -1887,7 +1889,7 @@
             }
         });
     </script>
-<link rel="stylesheet" href="ev-droid/ev-droid.css?v=42">
+<link rel="stylesheet" href="ev-droid/ev-droid.css?v=43">
 <script src="evlab-consent.js?v=3" defer></script>
 <script>
         // шапка уезжает вверх при прокрутке вниз и возвращается при прокрутке вверх; EVA на телефоне скрывается при прокрутке вниз
