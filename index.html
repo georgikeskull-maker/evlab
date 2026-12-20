@@ -409,6 +409,15 @@
       @media (min-width:641px) and (max-width:1279px){ .hero-sec{padding-top:8.5rem!important} }
       @media (max-height:520px) and (orientation:landscape){ .hero-sec{padding-top:8rem!important} }
     </style>
+    <style id="landscape-short-css">
+      /* старые WebView без svh: высота секции через vh */
+      @supports not (min-height:100svh){ .hero-sec{min-height:calc(100vh - 81px)} @media (min-width:640px){ .hero-sec{min-height:calc(100vh - 113px)} } }
+      /* ландшафт с ограниченной высотой: заголовок и описание плотнее, чтобы первый экран и карточки влезали в кадр */
+      @media (orientation:landscape) and (max-height:700px){
+        .hero-sec h1{line-height:1.08!important}
+        .hero-sec h1 + p{line-height:1.4!important;margin-top:.35rem!important}
+      }
+    </style>
 </head>
 <body class="bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white antialiased min-h-screen flex flex-col justify-between">
 
