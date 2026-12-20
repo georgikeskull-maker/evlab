@@ -432,5 +432,9 @@
 /* десктоп (от 1024 px): подпись EVA ENGINEER правее — ореол аватара не перекрывает; типографика языков как у кнопки в шапке */
 @media (min-width: 1024px) {
   .evd-title { margin-left: .25rem; }
-  .evd-langmenu .evd-lang { font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+  .evd-langbtn .evd-langcur { font-size: 15px; }
+  .evd-langmenu .evd-lang { font-size: 15px; font-weight: 700; letter-spacing: .06em; }
 }
+/* свечение: активная кнопка языка и пункты меню при наведении / фокусе (единый неоновый стиль) */
+.evd-langbtn[aria-expanded="true"], .evd-langbtn:hover, .evd-langbtn:focus-visible { box-shadow: 0 0 14px -2px rgba(45, 212, 191, .6); }
+.evd-langmenu .evd-lang:hover, .evd-langmenu .evd-lang:focus-visible { color: #e0f2fe; border-color: rgba(94, 234, 212, .9); box-shadow: 0 0 14px -2px rgba(52, 211, 153, .7), 0 0 6px rgba(56, 189, 248, .5); outline: none; }
