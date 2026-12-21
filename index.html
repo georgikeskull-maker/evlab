@@ -1132,7 +1132,9 @@
                     range_summer: 340,
                     range_winter: 265,
                     pack_voltage: 358.8,
-                    capacity_kwh: 74.4
+                    capacity_kwh: 74.4,
+                    range_est_km: 325.5,
+                    range_ref_km: 350
                 },
                 health: "HEALTHY",
                 verdict: "DEMO · Kõik näitajad ja VIN on demonstratiivsed; need ei ole kellegi sõiduki mõõtetulemus ega ole seotud reaalse autoga. Aku tervis (SoH 93,0 %) on UN GTR 22 orientiirist (80 %) kõrgemal. Elementide pingevahe 24 mV on lubatud piires (≤ 30 mV), nõrgim element #92. Temperatuuride vahemik 3,1–4,7 °C, veakoode ei tuvastatud.",
@@ -1394,12 +1396,12 @@
             // запас хода: явные range_est_km / range_ref_km; иначе WLTP-ориентир × SOH — только если wltp_ref_km передан
             const wltpRef = Number(data.kpi.wltp_ref_km);
             let rEst = Number(data.kpi.range_est_km), rRef = Number(data.kpi.range_ref_km);
-            let rLabel = 'Sõiduulatus';
-            if (!(rEst > 0 && rRef > 0) && wltpRef > 0 && sohOk) { rRef = wltpRef; rEst = Math.round(wltpRef * sohNum) / 100; rLabel = 'Sõiduulatus (WLTP × SOH)'; }
+            let rLabel = 'Uue auto sõiduulatus täislaadimisel (WLTP)';
+            if (!(rEst > 0 && rRef > 0) && wltpRef > 0 && sohOk) { rRef = wltpRef; rEst = Math.round(wltpRef * sohNum) / 100; rLabel = 'Uue auto sõiduulatus täislaadimisel (WLTP)'; }
             const autelRange = rEst > 0 && rRef > 0 ? { label: rLabel, e: rEst, r: rRef, d: 0, u: 'km' } : null;
             const labelHtml = (t) => (window.evlT ? evlT(t) : t).replace(/\s*\((.*)\)$/, ' <span class="font-normal text-slate-500">($1)</span>');
             const autelFmt = (v, d) => v.toFixed(d).replace('.', ',');
-            const autelVal = (row) => `<span class="text-emerald-400">${autelFmt(row.e, row.d)} ${row.u}</span> <span class="text-slate-500">|</span> <span class="text-slate-300">${autelFmt(row.r, row.d)} ${row.u}</span>`;
+            const autelVal = (row) => `<span class="text-emerald-400">${autelFmt(row.e, row.d)} ${row.u}</span> <span class="text-white inline-block -translate-y-px">|</span> <span class="text-slate-300">${autelFmt(row.r, row.d)} ${row.u}</span>`;
             // значение: над/под своей стрелкой; у правого края прижимается к краю
             const autelValPos = (p, top) => p >= 84 ? `top:${top}px;right:0` : `top:${top}px;left:${Math.max(p, 18).toFixed(1)}%;transform:translateX(-50%)`;
             const autelFill = autelEnergy ? autelPct(autelEnergy.e, autelEnergy.r) : autelPct(rEst, rRef);
@@ -1408,13 +1410,13 @@
                         <div class="relative w-full" style="height:56px">
                             ${autelEnergy ? `<div class="absolute left-0 text-xs font-bold text-slate-400" style="top:0">${labelHtml(autelEnergy.label)}</div>
                             <div class="absolute text-xs font-bold text-white whitespace-nowrap" style="${autelValPos(autelPct(autelEnergy.e, autelEnergy.r), 0)}">${autelVal(autelEnergy)}</div>
+                            <div class="absolute" style="top:18px;left:${autelPct(autelEnergy.e, autelEnergy.r).toFixed(1)}%;transform:translateX(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid #ffffff"></div>
                             ` : ''}
                             <div class="absolute left-0 right-0 rounded-sm overflow-hidden bg-slate-200" style="top:26px;height:12px">
                                 <div class="absolute inset-y-0 left-0 bg-emerald-500" style="width:${autelFill.toFixed(1)}%"></div>
                             </div>
-                            ${autelEnergy ? `<div class="absolute w-0.5 bg-white" style="top:22px;height:20px;left:${autelPct(autelEnergy.e, autelEnergy.r).toFixed(1)}%;transform:translateX(-50%)"></div>` : ''}
-                            ${autelRange ? `<div class="absolute w-0.5 bg-white" style="top:22px;height:20px;left:${autelPct(autelRange.e, autelRange.r).toFixed(1)}%;transform:translateX(-50%)"></div>` : ''}
-                            ${autelRange ? `<div class="absolute left-0 text-xs font-bold text-slate-400" style="top:48px">${labelHtml(autelRange.label)}</div>
+                            ${autelRange ? `<div class="absolute" style="top:40px;left:${autelPct(autelRange.e, autelRange.r).toFixed(1)}%;transform:translateX(-50%);width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:6px solid #ffffff"></div>
+                            <div class="absolute left-0 text-xs font-bold text-slate-400" style="top:48px">${labelHtml(autelRange.label)}</div>
                             <div class="absolute text-xs font-bold text-white whitespace-nowrap" style="${autelValPos(autelPct(autelRange.e, autelRange.r), 48)}">${autelVal(autelRange)}</div>` : ''}
                         </div>
                         <div class="border-t border-slate-700/60 mt-4"></div>
@@ -1440,7 +1442,7 @@
                             <div class="absolute inset-y-0 bg-amber-400" style="left:10%;width:30%"></div>
                             <div class="absolute inset-y-0 right-0 w-[60%] rounded-r-full bg-emerald-500"></div>
                             ${[10,40,70].map(t => `<div class="absolute top-0 bottom-0 w-px bg-slate-950/70" style="left:${t}%"></div>`).join('')}
-                            ${sohOk ? `<div class="absolute -top-1.5 -bottom-1.5 w-1 rounded-full bg-white shadow" style="left:${sohPos(sohNum).toFixed(1)}%;transform:translateX(-50%)"></div><div class="hidden sm:block absolute text-xs font-bold text-white whitespace-nowrap tabular-nums" style="left:${sohPos(sohNum).toFixed(1)}%;bottom:calc(100% + 12px);transform:translateX(calc(-1.5em + 0.08em))">${sohNum.toFixed(1)} %</div>` : ''}
+                            ${sohOk ? `<div class="absolute" style="left:${sohPos(sohNum).toFixed(1)}%;bottom:calc(100% + 3px);transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #ffffff"></div>` : ''}
                         </div>
                         <div class="relative h-5 mt-1 text-xs text-slate-300 font-semibold">
                             ${[[10,'70','0'],[40,'80','-50%'],[70,'90','-50%'],[100,'100','-100%']].map(([p,l,tx]) => `<span class="absolute" style="left:${p}%;transform:translateX(${tx})">${l}</span>`).join('')}
