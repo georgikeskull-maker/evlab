@@ -442,7 +442,8 @@
 
     // Same "power-up" for mouse hover (desktop) and finger hold (touch); press/click adds a burst.
     const boost = (on) => { launchScene.boostOn(on); launcher.classList.toggle("is-boost", on); };
-    launcher.addEventListener("pointerenter", () => { boost(true); ensureBuilt(); preloadWelcome(lang, true); });
+    // наведение: для ET — только готовый MP3 (без синтеза); RU/EN синтез — лишь по нажатию (pointerdown)
+    launcher.addEventListener("pointerenter", () => { boost(true); ensureBuilt(); if (lang === "et") preloadWelcome(lang, false); });
     launcher.addEventListener("pointerdown", () => { boost(true); launchScene.press(); ensureBuilt(); preloadWelcome(lang, true); });
     launcher.addEventListener("pointerleave", () => { if (!drag && !flyRaf) { boost(false); launchScene.hover(0, 0); } });
     launcher.addEventListener("pointercancel", () => boost(false));
