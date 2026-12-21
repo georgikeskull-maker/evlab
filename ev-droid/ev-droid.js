@@ -1097,7 +1097,7 @@
   function typeInto(node, text) {
     return new Promise((resolve) => {
       if (REDUCED) { node.textContent = text; msgs.scrollTop = msgs.scrollHeight; return resolve(); }
-      const step = Math.max(2, Math.ceil(text.length / 90));
+      const step = Math.max(3, Math.ceil(text.length / 36));   // ~0.6 с на ответ вместо ~1.5 с: ответ не ждёт анимации
       let i = 0;
       node.textContent = "";
       const tick = () => {
