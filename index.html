@@ -3,6 +3,7 @@
 <head>
 <!-- Анти-кликджекинг: GitHub Pages не даёт ставить HTTP-заголовки, поэтому: CSP frame-ancestors в meta игнорируется браузерами (оставлено как декларация), реальную защиту даёт скрипт ниже -->
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 <style id="fb-guard">html{display:none!important}</style>
     <script>try{var __q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();var __s=null;try{__s=localStorage.getItem("evlab_lang");}catch(e){}var __d=["et","ru","en"].indexOf(__q)>=0?__q:(["et","ru","en"].indexOf(__s)>=0?__s:"et");document.documentElement.lang=__d;}catch(e){document.documentElement.lang="et";}</script>
 <script>(function(){if(self===top){var s=document.getElementById("fb-guard");if(s)s.remove();}else{try{top.location.replace(self.location.href);}catch(e){}}})();</script>
