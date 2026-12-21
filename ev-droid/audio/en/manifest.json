@@ -1,0 +1,30 @@
+{
+ "voice": "Google Chirp3 HD Aoede (en-US)",
+ "speed": 1,
+ "lang": "en",
+ "generated": "2026-12-21",
+ "v": "google-aoede-20261221",
+ "items": {
+  "d85b957a": {
+   "file": "en-d85b957a.mp3",
+   "name": "welcome",
+   "text": "Hi! I’m EVA, your digital engineer. I’ll gladly explain how we test EV batteries, what’s included in the report, or help you pick the right inspection. Ask by voice or text!",
+   "spoken": "Hi! I’m EVA, your digital engineer. I’ll gladly explain how we test EV batteries, what’s included in the report, or help you pick the right inspection. Ask by voice or text!",
+   "bytes": 43104
+  },
+  "01510c7f": {
+   "file": "en-01510c7f.mp3",
+   "name": "error",
+   "text": "⚠️ Could not get an answer right now. Please ask again later or leave a request in the booking window — we will get back to you. Phone: +372 5551 6666.",
+   "spoken": "Could not get an answer right now. Please ask again later or leave a request in the booking window — we will get back to you. Phone: +372 5551 6666.",
+   "bytes": 55104
+  },
+  "a5330d0a": {
+   "file": "en-a5330d0a.mp3",
+   "name": "booked",
+   "text": "Thank you! Your request is confirmed — an engineer will contact you shortly. If you enjoyed chatting with me and our service, we’d really appreciate a quick rating and review on Google or Trustpilot!",
+   "spoken": "Thank you! Your request is confirmed — an engineer will contact you shortly. If you enjoyed chatting with me and our service, we’d really appreciate a quick rating and review on Google or Trustpilot!",
+   "bytes": 44544
+  }
+ }
+}

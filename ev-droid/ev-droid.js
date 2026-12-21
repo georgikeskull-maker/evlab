@@ -442,8 +442,8 @@
 
     // Same "power-up" for mouse hover (desktop) and finger hold (touch); press/click adds a burst.
     const boost = (on) => { launchScene.boostOn(on); launcher.classList.toggle("is-boost", on); };
-    // наведение: для ET — только готовый MP3 (без синтеза); RU/EN синтез — лишь по нажатию (pointerdown)
-    launcher.addEventListener("pointerenter", () => { boost(true); ensureBuilt(); if (lang === "et") preloadWelcome(lang, false); });
+    // наведение: только готовый MP3 (без синтеза); синтез приветствия — лишь по нажатию (pointerdown)
+    launcher.addEventListener("pointerenter", () => { boost(true); ensureBuilt(); preloadWelcome(lang, false); });
     launcher.addEventListener("pointerdown", () => { boost(true); launchScene.press(); ensureBuilt(); preloadWelcome(lang, true); });
     launcher.addEventListener("pointerleave", () => { if (!drag && !flyRaf) { boost(false); launchScene.hover(0, 0); } });
     launcher.addEventListener("pointercancel", () => boost(false));
@@ -733,7 +733,7 @@
     }
     renderTexts();
     const wm = addWelcome();
-    if (l === "et") { loadEtManifest(); preloadWelcome("et"); }
+    loadManifest(l); preloadWelcome(l, false);
     // переключение языка = жест пользователя: приветствие на новом языке сразу звучит тем же голосом EVA.
     // Фокус на поле ввода не ставится (на телефоне клавиатура не выпрыгивает).
     if (isOpen && CAN_SPEAK && wm && wm._text) {
@@ -762,7 +762,7 @@
       headScene.press();
       setTimeout(() => headScene.boostOn(false), 300);
       setMood("scan", 900);
-      if (lang === "et") loadEtManifest();
+      loadManifest(lang);
       if (typeof window.gtag === "function") window.gtag("event", "evd_open", { lang });
     } else {
       stopSpeak();
@@ -852,46 +852,45 @@
     for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 0x01000193) >>> 0;
     return ("00000000" + h.toString(16)).slice(-8);
   }
-  let etItems = null, etItemsP = null, etVer = "";
-  function loadEtManifest() {
-    if (!etItemsP) {
-      etItemsP = fetch(ASSET("audio/manifest.json?v=5"))
+  // Готовые реплики (Google Chirp 3 HD): audio/manifest.json (et), audio/ru/ и audio/en/ (ru, en)
+  const manifests = {};                              // lang -> { items, ver, p }
+  const MANIFEST_DIR = (l) => (l === "et" ? "audio/" : "audio/" + l + "/");
+  function loadManifest(l) {
+    if (!manifests[l]) {
+      const m = { items: null, ver: "", p: null };
+      m.p = fetch(ASSET(MANIFEST_DIR(l) + "manifest.json?v=5"))
         .then((r) => (r.ok ? r.json() : null))
-        .then((j) => { etItems = (j && j.items) || {}; etVer = (j && j.v) || ""; return etItems; })
-        .catch(() => { etItems = {}; return etItems; });
+        .then((j) => { m.items = (j && j.items) || {}; m.ver = (j && j.v) || ""; return m.items; })
+        .catch(() => { m.items = {}; return m.items; });
+      manifests[l] = m;
     }
-    return etItemsP;
+    return manifests[l].p;
   }
   async function staticAudioUrl(text, l) {
-    if (l !== "et") return null;
-    const items = etItems || (await loadEtManifest());
+    const items = await loadManifest(l);
     const it = items[fnv1a(plainText(text).replace(/\s+/g, " "))];
     if (!(it && it.file)) return null;
-    const url = ASSET("audio/" + it.file + (etVer ? "?v=" + etVer : ""));
-    return blobCache.get("static\n" + url) || url;        // уже предзагружен -> blob: старт без сети
+    const m = manifests[l];
+    const url = ASSET(MANIFEST_DIR(l) + it.file + (m.ver ? "?v=" + m.ver : ""));
+    return blobCache.get("static\n" + url) || url;     // уже предзагружен -> blob: старт без сети
   }
-  // Предзагрузка приветствия, чтобы тап по дроиду начинал звук мгновенно:
-  //  ET — готовый MP3 грузится сразу после загрузки страницы (blob в памяти);
-  //  RU/EN — живой /api/tts, поэтому грузим только по намерению (наведение/касание дроида), а не у каждого посетителя.
-  function preloadStatic(text) {
+  // Предзагрузка готовой реплики (без синтеза): приветствие — на любом языке при загрузке/наведении
+  function preloadStatic(text, l) {
     try {
-      return staticAudioUrl(text, "et").then((url) => {
+      return staticAudioUrl(text, l).then((url) => {
         if (!url || url.indexOf("blob:") === 0) return null;
         const key = "static\n" + url;
         return fetch(url).then((r) => (r.ok ? r.blob() : null)).then((b) => { if (b) blobCache.set(key, URL.createObjectURL(b)); }).catch(() => { /* ignore */ });
       }).catch(() => { /* ignore */ });
     } catch (_) { return null; }
   }
+  // Приветствие: готовый файл, а если его нет — синтез только по намерению (наведение/касание дроида)
   function preloadWelcome(l, intent) {
     try {
-      if (l === "et") {
-        return staticAudioUrl(T.et.welcome, "et").then((url) => {
-          if (!url || url.indexOf("blob:") === 0) return null;
-          const key = "static\n" + url;
-          return fetch(url).then((r) => (r.ok ? r.blob() : null)).then((b) => { if (b) blobCache.set(key, URL.createObjectURL(b)); }).catch(() => { /* ignore */ });
-        }).catch(() => { /* ignore */ });
-      }
-      if (intent && AUDIO) return fetchAudio(T[l].welcome.slice(0, 1500), l).catch(() => { /* ignore */ });
+      return staticAudioUrl(T[l].welcome, l).then((url) => {
+        if (!url) return (intent && AUDIO) ? fetchAudio(T[l].welcome.slice(0, 1500), l).catch(() => { /* ignore */ }) : null;
+        return preloadStatic(T[l].welcome, l);
+      }).catch(() => { /* ignore */ });
     } catch (_) { /* ignore */ }
     return null;
   }
@@ -1227,7 +1226,7 @@
     msg.textContent = ""; msg.className = "evd-formmsg";
     if (open) {
       setMood("happy");
-      if (lang === "et") preloadStatic(T.et.bOkChat);      // финальное «Aitäh!» готово к мгновенному старту
+      preloadStatic(T[lang].bOkChat, lang);      // финальное «Aitäh!» готово к мгновенному старту
       setTimeout(() => $('[name="car"]', sheet).focus({ preventScroll: true }), 300);
     }
   }
