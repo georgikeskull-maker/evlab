@@ -804,6 +804,8 @@
   const AUDIO = typeof window.Audio === "function";
   const CAN_SPEAK = TTS || AUDIO;
   const VOICE_LANG = { et: "et-EE", ru: "ru-RU", en: "en-US" };
+  // голос EVA — женский; браузерный резерв для эстонского без женского голоса не говорит (только текст)
+  const FEM_VOICE = /female|woman|zira|samantha|milena|irina|svetlana|katja|tuuli|mari|aria|jenny|libby|sonia|hedda|helena|heidi|google/i;
   let speakToken = 0, speakBtn = null;
 
   const plainText = (text) => String(text || "").replace(/[ \t]+\n/g, "\n").trim();
@@ -830,10 +832,9 @@
   function pickVoice(l) {
     let vs = [];
     try { vs = speechSynthesis.getVoices() || []; } catch (_) { /* ignore */ }
-    const FEM = /female|woman|zira|samantha|milena|irina|svetlana|katja|tuuli|mari|aria|jenny|libby|sonia|hedda|helena|google/i;   // голос EVA — женский
     const by = (p) => {
       const a = vs.filter((v) => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith(p));
-      return a.find((v) => FEM.test(v.name)) || a[0];
+      return a.find((v) => FEM_VOICE.test(v.name)) || a[0];
     };
     return by(VOICE_LANG[l].toLowerCase()) || by(l) || (l === "et" ? by("fi") : null) || null;
   }
@@ -951,6 +952,7 @@
       const parts = speechChunks(speechText(text, l));
       if (!parts.length) { done(); return; }
       const v = pickVoice(l);
+      if (l === "et" && !(v && FEM_VOICE.test(v.name))) { done(); return; }   // нет женского голоса — молча, текст уже в чате
       parts.forEach((p, i) => {
         const u = new SpeechSynthesisUtterance(p);
         u.lang = (v && v.lang) || VOICE_LANG[l];
