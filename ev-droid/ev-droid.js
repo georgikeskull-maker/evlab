@@ -855,7 +855,7 @@
   let etItems = null, etItemsP = null, etVer = "";
   function loadEtManifest() {
     if (!etItemsP) {
-      etItemsP = fetch(ASSET("audio/manifest.json?v=4"))
+      etItemsP = fetch(ASSET("audio/manifest.json?v=5"))
         .then((r) => (r.ok ? r.json() : null))
         .then((j) => { etItems = (j && j.items) || {}; etVer = (j && j.v) || ""; return etItems; })
         .catch(() => { etItems = {}; return etItems; });
