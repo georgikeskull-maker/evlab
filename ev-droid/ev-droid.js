@@ -800,44 +800,12 @@
   });
 
   // ------------------------------------------------------------------ message actions: copy / speak (TTS)
-  const TTS = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance !== "undefined";
   const AUDIO = typeof window.Audio === "function";
-  const CAN_SPEAK = TTS || AUDIO;
-  const VOICE_LANG = { et: "et-EE", ru: "ru-RU", en: "en-US" };
-  // голос EVA — женский; браузерный резерв для эстонского без женского голоса не говорит (только текст)
-  const FEM_VOICE = /female|woman|zira|samantha|milena|irina|svetlana|katja|tuuli|mari|aria|jenny|libby|sonia|hedda|helena|heidi|google/i;
+  // озвучка только аудио: /api/tts или готовые MP3; браузерный синтезатор (speechSynthesis) не используется
+  const CAN_SPEAK = AUDIO;
   let speakToken = 0, speakBtn = null;
 
   const plainText = (text) => String(text || "").replace(/[ \t]+\n/g, "\n").trim();
-  // Текст для синтезатора: «ΔV» -> «дельта В» / «delta V», без эмодзи и markdown-символов.
-  function speechText(text, l) {
-    return plainText(text)
-      .replace(/Δ\s*V/gi, l === "ru" ? "дельта В" : "delta V")
-      .replace(/Δ/g, l === "ru" ? "дельта " : "delta ")
-      .replace(/[*_`#>~]+/g, " ")
-      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u2B50]/gu, " ")
-      .replace(/\s+/g, " ").trim();
-  }
-  // Chrome обрывает длинные реплики (~15 с): режем по предложениям на куски до ~180 символов.
-  function speechChunks(text) {
-    const out = []; let cur = "";
-    (text.match(/[^.!?…]+[.!?…]*\s*/g) || [text]).forEach((s) => {
-      if (cur && (cur + s).length > 180) { out.push(cur.trim()); cur = ""; }
-      cur += s;
-    });
-    if (cur.trim()) out.push(cur.trim());
-    return out.flatMap((c) => (c.length > 260 ? c.match(/.{1,240}(?:\s|$)/g) || [c] : [c]));
-  }
-  // Голос: точное совпадение языка, затем по языку; для эстонского без голоса — близкий финский; иначе голос по умолчанию.
-  function pickVoice(l) {
-    let vs = [];
-    try { vs = speechSynthesis.getVoices() || []; } catch (_) { /* ignore */ }
-    const by = (p) => {
-      const a = vs.filter((v) => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith(p));
-      return a.find((v) => FEM_VOICE.test(v.name)) || a[0];
-    };
-    return by(VOICE_LANG[l].toLowerCase()) || by(l) || (l === "et" ? by("fi") : null) || null;
-  }
   function labelAct(b) {
     const k = b.dataset.k;
     b.title = T[lang][k];
@@ -872,13 +840,12 @@
     speakToken++;                                   // обнуляет колбэки прежних реплик
     if (ttsCtrl) { try { ttsCtrl.abort(); } catch (_) { /* ignore */ } ttsCtrl = null; }
     if (player) { try { player.onended = player.onerror = null; player.pause(); } catch (_) { /* ignore */ } }
-    if (TTS) { try { speechSynthesis.cancel(); } catch (_) { /* ignore */ } }
     if (speakBtn) { setSpeakState(speakBtn, "idle"); speakBtn = null; }
     speakPhase = "idle";
     setSpeaking(false);
   }
   // Готовые нейросетевые (TartuNLP) реплики для эстонского: audio/manifest.json, ключ = FNV-1a(32) нормализованного текста
-  // (тот же алгоритм в tools/gen_et_audio.py). Нет файла для текста — запрос к /api/tts, затем speechSynthesis.
+  // (тот же алгоритм в tools/gen_et_audio.py). Нет файла для текста — запрос к /api/tts; при сбое — тишина.
   function fnv1a(str) {
     let h = 0x811c9dc5;
     for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 0x01000193) >>> 0;
@@ -946,23 +913,6 @@
     if (dyn.length > 12) { URL.revokeObjectURL(blobCache.get(dyn[0])); blobCache.delete(dyn[0]); }
     return url;
   }
-  // Тихий резерв: браузерный синтезатор (без сообщений об ошибках)
-  function browserSpeak(token, text, l, done) {
-    try {
-      const parts = speechChunks(speechText(text, l));
-      if (!parts.length) { done(); return; }
-      const v = pickVoice(l);
-      if (l === "et" && !(v && FEM_VOICE.test(v.name))) { done(); return; }   // нет женского голоса — молча, текст уже в чате
-      parts.forEach((p, i) => {
-        const u = new SpeechSynthesisUtterance(p);
-        u.lang = (v && v.lang) || VOICE_LANG[l];
-        if (v) u.voice = v;
-        if (i === parts.length - 1) u.onend = done;
-        u.onerror = done;
-        speechSynthesis.speak(u);
-      });
-    } catch (_) { done(); }
-  }
   // btn может быть null (автоозвучка стартует раньше, чем появится строка действий); возвращает токен озвучки.
   function speak(btn, text) {
     if (!CAN_SPEAK) return 0;
@@ -978,13 +928,8 @@
       speakBtn = null; speakPhase = "idle";
       setSpeaking(false);
     };
-    const fallback = () => {
-      if (token !== speakToken) return;
-      if (!TTS) { finish(); return; }
-      setPhase("on"); setSpeaking(true);
-      browserSpeak(token, text, l, finish);
-    };
-    if (!AUDIO) { setPhase("on"); setSpeaking(true); browserSpeak(token, text, l, finish); return token; }
+    // сбой /api/tts или нет готового файла -> тишина, текст уже в чате (без системного синтезатора)
+    const fallback = () => { finish(); };
     setPhase("loading");
     primeAudio();
     ttsCtrl = typeof AbortController !== "undefined" ? new AbortController() : null;
