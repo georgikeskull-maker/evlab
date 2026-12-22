@@ -1406,23 +1406,25 @@
             // строка: подпись слева; факт (зелёный) прижат к левой стороне отсечки, номинал (белый) — к правой, оба с отступом 8 px.
             // Значения позиционируются от оси, а не от правого края. Узкий экран (<640px): шрифт цифр и подписи меньше.
             const autelAxisPct = autelAxis.toFixed(2);
-            const autelRowHtml = (row, top) => `<div class="absolute left-0 right-0 h-5 whitespace-nowrap" style="top:${top}px">
-                                <span class="absolute left-0 top-0 leading-5 text-[11px] sm:text-xs font-semibold text-white">${labelHtml(row.label)}</span>
-                                <span class="absolute top-0 leading-5 text-xs sm:text-sm font-bold tabular-nums" style="right:calc(${(100 - autelAxis).toFixed(2)}% + 8px);color:#10b981;font-variant-numeric:tabular-nums">${autelFmt(row.e, row.d)} ${row.u}</span>
-                                <span class="absolute top-0 leading-5 text-xs sm:text-sm font-bold tabular-nums" style="left:calc(${autelAxisPct}% + 8px);color:#FFFFFF;font-variant-numeric:tabular-nums">${autelFmt(row.r, row.d)} ${row.u}</span>
+            // на узком экране (<640px) у подписи скрыты скобки, чтобы «Energia» не наезжала на зелёное значение
+            const autelLabel = (row) => labelHtml(row.label).replace('<span class="font-normal', '<span class="hidden sm:inline font-normal');
+            const autelRowHtml = (row, top) => `<div class="absolute left-0 right-0 h-4 whitespace-nowrap" style="top:${top}px">
+                                <span class="absolute left-0 top-0 leading-4 text-xs sm:text-[15px] font-semibold text-white">${autelLabel(row)}</span>
+                                <span class="absolute top-0 leading-4 text-xs sm:text-sm font-bold tabular-nums" style="right:calc(${(100 - autelAxis).toFixed(2)}% + 8px);color:#10b981;font-variant-numeric:tabular-nums">${autelFmt(row.e, row.d)} ${row.u}</span>
+                                <span class="absolute top-0 leading-4 text-xs sm:text-sm font-bold tabular-nums" style="left:calc(${autelAxisPct}% + 8px);color:#FFFFFF;font-variant-numeric:tabular-nums">${autelFmt(row.r, row.d)} ${row.u}</span>
                             </div>`;
-            // одна белая линия 3 px по оси отсечки: сверху вниз через верхнюю строку, бар и нижнюю строку
-            const autelCut = `<div class="absolute w-[3px] bg-white" style="top:18px;height:72px;left:${autelAxisPct}%;transform:translateX(-50%)"></div>`;
+            // одна белая линия 3 px по оси отсечки: от верхней строки до нижней, через бар
+            const autelCut = `<div class="absolute w-[3px] bg-white" style="top:14px;height:60px;left:${autelAxisPct}%;transform:translateX(-50%)"></div>`;
             const autelHtml = (autelEnergy || autelRange) ? `<div class="mt-4 mb-6">
-                        <div class="rounded-2xl border border-white/10 bg-slate-900/50 backdrop-blur-sm shadow-inner px-4 pt-4 pb-4 sm:px-5 sm:pt-5 sm:pb-4">
-                        <div class="relative w-full" style="height:90px">
+                        <div class="rounded-2xl border border-white/10 bg-slate-900/50 backdrop-blur-sm shadow-inner px-4 pt-3 pb-3 sm:px-5 sm:pt-3 sm:pb-3">
+                        <div class="relative w-full" style="height:74px">
                         <div class="absolute top-0 bottom-0 left-0 right-0">
-                            ${autelEnergy ? autelRowHtml(autelEnergy, 18) : ''}
-                            <div class="absolute left-0 right-0 rounded-sm overflow-hidden bg-slate-200" style="top:48px;height:12px">
+                            ${autelEnergy ? autelRowHtml(autelEnergy, 14) : ''}
+                            <div class="absolute left-0 right-0 rounded-sm overflow-hidden bg-slate-200" style="top:38px;height:12px">
                                 <div class="absolute inset-y-0 left-0 bg-emerald-500" style="width:${autelAxis.toFixed(2)}%"></div>
                             </div>
                             ${autelCut}
-                            ${autelRange ? autelRowHtml(autelRange, 70) : ''}
+                            ${autelRange ? autelRowHtml(autelRange, 58) : ''}
                         </div>
                         </div>
                         <div class="border-t border-white/15 mt-2"></div>
