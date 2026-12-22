@@ -1407,14 +1407,22 @@
             // на узком экране (<640px) скобки в подписи скрыты, чтобы подпись не наезжала на зелёное значение
             const autelLabel = (row) => labelHtml(row.label).replace('<span class="font-normal', '<span class="hidden sm:inline font-normal');
             // ряд: подпись слева; факт (зелёный) — слева от отсечки с отступом 8 px, номинал (белый) — справа от неё
-            const autelRowHtml = (row) => `<div class="relative h-4">
+            const autelRowHtml = (row) => `<div class="autel-row relative h-4" style="--ax:${autelAxisPct}">
                         <span class="absolute left-0 top-0 leading-4 text-xs sm:text-[15px] font-semibold text-white whitespace-nowrap">${autelLabel(row)}</span>
-                        <span class="absolute top-0 leading-4 text-xs sm:text-sm font-bold whitespace-nowrap" style="right:calc(${(100 - autelAxis).toFixed(2)}% + 8px);color:#10b981;font-variant-numeric:tabular-nums">${autelFmt(row.e, row.d)} ${row.u}</span>
-                        <span class="absolute top-0 leading-4 text-xs sm:text-sm font-bold whitespace-nowrap" style="left:calc(${autelAxisPct}% + 8px);color:#FFFFFF;font-variant-numeric:tabular-nums">${autelFmt(row.r, row.d)} ${row.u}</span>
+                        <span class="autel-g absolute top-0 leading-4 text-xs sm:text-sm font-bold whitespace-nowrap" style="color:#10b981;font-variant-numeric:tabular-nums">${autelFmt(row.e, row.d)} ${row.u}</span>
+                        <span class="autel-w absolute top-0 leading-4 text-xs sm:text-sm font-bold whitespace-nowrap" style="color:#FFFFFF;font-variant-numeric:tabular-nums">${autelFmt(row.r, row.d)} ${row.u}</span>
                         <span class="absolute top-0.5 bottom-0.5 w-px bg-white/50" style="left:${autelAxisPct}%"></span>
                     </div>`;
             // зазоры задаёт сама структура: один flex-столбец с gap-3 (12 px) между рядом, баром и рядом
             const autelHtml = (autelEnergy || autelRange) ? `<div class="mt-4 mb-6">
+                        <style>
+                        .autel-row .autel-g{right:calc(100% - var(--ax) * 1% + 8px)}
+                        .autel-row .autel-w{left:calc(var(--ax) * 1% + 8px)}
+                        @media (max-width:639px){
+                            .autel-row .autel-g{right:calc(100% - max(4.5rem, var(--ax) * 1% - 5px));font-size:11px;letter-spacing:-0.02em}
+                            .autel-row .autel-w{left:min(calc(100% - 4.5rem), calc(var(--ax) * 1% + 5px));font-size:11px;letter-spacing:-0.02em}
+                        }
+                        </style>
                         <div class="rounded-2xl border border-white/10 bg-slate-900/50 backdrop-blur-sm shadow-inner px-4 pt-4 pb-3 sm:px-5 sm:pt-4 sm:pb-3">
                         <div class="relative flex flex-col gap-3">
                             ${autelEnergy ? autelRowHtml(autelEnergy) : ''}
