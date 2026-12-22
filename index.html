@@ -1409,18 +1409,25 @@
             // ряд: подпись слева; факт (зелёный) — слева от отсечки с отступом 8 px, номинал (белый) — справа от неё
             const autelRowHtml = (row) => `<div class="autel-row relative h-4" style="--ax:${autelAxisPct}">
                         <span class="absolute left-0 top-0 leading-4 text-xs sm:text-[15px] font-semibold text-white whitespace-nowrap">${autelLabel(row)}</span>
-                        <span class="autel-g absolute top-0 leading-4 text-xs sm:text-sm font-bold whitespace-nowrap" style="color:#10b981;font-variant-numeric:tabular-nums">${autelFmt(row.e, row.d)} ${row.u}</span>
+                        <span class="autel-vals">
+                            <span class="autel-g absolute top-0 leading-4 text-xs sm:text-sm font-bold whitespace-nowrap" style="color:#10b981;font-variant-numeric:tabular-nums">${autelFmt(row.e, row.d)} ${row.u}</span>
+                            <span class="autel-mdiv"></span>
                         <span class="autel-w absolute top-0 leading-4 text-xs sm:text-sm font-bold whitespace-nowrap" style="color:#FFFFFF;font-variant-numeric:tabular-nums">${autelFmt(row.r, row.d)} ${row.u}</span>
-                        <span class="absolute top-0.5 bottom-0.5 w-px bg-white/50" style="left:${autelAxisPct}%"></span>
+                        </span>
+                        <span class="autel-axdiv absolute top-0.5 bottom-0.5 w-px bg-white/50" style="left:${autelAxisPct}%"></span>
                     </div>`;
             // зазоры задаёт сама структура: один flex-столбец с gap-3 (12 px) между рядом, баром и рядом
             const autelHtml = (autelEnergy || autelRange) ? `<div class="mt-4 mb-6">
                         <style>
                         .autel-row .autel-g{right:calc(100% - var(--ax) * 1% + 8px)}
                         .autel-row .autel-w{left:calc(var(--ax) * 1% + 8px)}
+                        .autel-vals{display:contents}
+                        .autel-mdiv{display:none}
                         @media (max-width:639px){
-                            .autel-row .autel-g{right:calc(100% - max(4.5rem, var(--ax) * 1% - 5px));font-size:11px;letter-spacing:-0.02em}
-                            .autel-row .autel-w{left:min(calc(100% - 4.5rem), calc(var(--ax) * 1% + 5px));font-size:11px;letter-spacing:-0.02em}
+                            .autel-vals{position:absolute;right:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap}
+                            .autel-row .autel-g,.autel-row .autel-w{position:static;font-size:11px;letter-spacing:-0.02em}
+                            .autel-mdiv{display:block;width:1px;height:10px;background:rgba(255,255,255,0.5)}
+                            .autel-axdiv{display:none}
                         }
                         </style>
                         <div class="rounded-2xl border border-white/10 bg-slate-900/50 backdrop-blur-sm shadow-inner px-4 pt-4 pb-3 sm:px-5 sm:pt-4 sm:pb-3">
