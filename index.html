@@ -1419,16 +1419,10 @@
             // зазоры задаёт сама структура: один flex-столбец с gap-3 (12 px) между рядом, баром и рядом
             const autelHtml = (autelEnergy || autelRange) ? `<div class="mt-4 mb-6">
                         <style>
-                        .autel-row .autel-g{right:calc(100% - var(--ax) * 1% + 8px)}
-                        .autel-row .autel-w{left:calc(var(--ax) * 1% + 8px)}
-                        .autel-vals{display:contents}
-                        .autel-mdiv{display:none}
-                        @media (max-width:639px){
-                            .autel-vals{position:absolute;right:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap}
-                            .autel-row .autel-g,.autel-row .autel-w{position:static;font-size:11px;letter-spacing:-0.02em}
-                            .autel-mdiv{display:block;width:1px;height:10px;background:rgba(255,255,255,0.5)}
-                            .autel-axdiv{display:none}
-                        }
+                        .autel-vals{position:absolute;right:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap}
+                        .autel-row .autel-g,.autel-row .autel-w{position:static}
+                        .autel-mdiv{display:block;width:1px;height:10px;background:rgba(255,255,255,0.5)}
+                        .autel-axdiv{display:none}
                         </style>
                         <div class="rounded-2xl border border-white/10 bg-slate-900/50 backdrop-blur-sm shadow-inner px-4 pt-4 pb-3 sm:px-5 sm:pt-4 sm:pb-3">
                         <div class="relative flex flex-col gap-3">
