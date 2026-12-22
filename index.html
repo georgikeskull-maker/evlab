@@ -1403,25 +1403,26 @@
             const labelHtml = (t) => (window.evlT ? evlT(t) : t).replace(/\s*\((.*)\)$/, ' <span class="font-normal text-slate-500">($1)</span>');
             // одна вертикальная ось разделителей: край зелёной заливки (энергия; без энергии — запас хода)
             const autelAxis = autelEnergy ? autelPct(autelEnergy.e, autelEnergy.r) : (autelRange ? autelPct(autelRange.e, autelRange.r) : 0);
-            // строка «подпись слева / значения справа» на общей базовой линии: факт — бирюзово-зелёный, номинал/WLTP — белый
-            // строка «подпись слева / значения справа» на общей базовой линии: подпись — белая, скобки — серые;
-            // факт — бирюзово-зелёный, номинал/WLTP — белый; справа — отступ, чтобы цифры не липли к краю
-            const autelRowHtml = (row, top) => `<div class="absolute left-0 right-0 h-5 flex justify-between items-baseline gap-3 whitespace-nowrap" style="top:${top}px">
-                                <span class="text-xs font-semibold text-white">${labelHtml(row.label)}</span>
-                                <span class="mr-2 sm:mr-3 text-sm font-bold tabular-nums" style="font-variant-numeric:tabular-nums"><span style="color:#10b981">${autelFmt(row.e, row.d)} ${row.u}</span><span class="text-slate-500 mx-1.5">|</span><span style="color:#FFFFFF">${autelFmt(row.r, row.d)} ${row.u}</span></span>
+            // строка: подпись слева; факт (зелёный) прижат к левой стороне отсечки, номинал (белый) — к правой, оба с отступом 8 px.
+            // Значения позиционируются от оси, а не от правого края. Узкий экран (<640px): шрифт цифр и подписи меньше.
+            const autelAxisPct = autelAxis.toFixed(2);
+            const autelRowHtml = (row, top) => `<div class="absolute left-0 right-0 h-5 whitespace-nowrap" style="top:${top}px">
+                                <span class="absolute left-0 top-0 leading-5 text-[11px] sm:text-xs font-semibold text-white">${labelHtml(row.label)}</span>
+                                <span class="absolute top-0 leading-5 text-xs sm:text-sm font-bold tabular-nums" style="right:calc(${(100 - autelAxis).toFixed(2)}% + 8px);color:#10b981;font-variant-numeric:tabular-nums">${autelFmt(row.e, row.d)} ${row.u}</span>
+                                <span class="absolute top-0 leading-5 text-xs sm:text-sm font-bold tabular-nums" style="left:calc(${autelAxisPct}% + 8px);color:#FFFFFF;font-variant-numeric:tabular-nums">${autelFmt(row.r, row.d)} ${row.u}</span>
                             </div>`;
-            // одна цельная белая линия по оси отсечки: от строки Energia до строки Sõiduulatus, через бар
-            const autelCut = `<div class="absolute w-[2px] bg-white/80" style="top:22px;height:66px;left:${autelAxis.toFixed(2)}%;transform:translateX(-50%)"></div>`;
+            // одна белая линия 3 px по оси отсечки: сверху вниз через верхнюю строку, бар и нижнюю строку
+            const autelCut = `<div class="absolute w-[3px] bg-white" style="top:18px;height:72px;left:${autelAxisPct}%;transform:translateX(-50%)"></div>`;
             const autelHtml = (autelEnergy || autelRange) ? `<div class="mt-4 mb-6">
                         <div class="rounded-2xl border border-white/10 bg-slate-900/50 backdrop-blur-sm shadow-inner px-4 pt-4 pb-4 sm:px-5 sm:pt-5 sm:pb-4">
                         <div class="relative w-full" style="height:90px">
                         <div class="absolute top-0 bottom-0 left-0 right-0">
-                            ${autelEnergy ? autelRowHtml(autelEnergy, 22) : ''}
+                            ${autelEnergy ? autelRowHtml(autelEnergy, 18) : ''}
                             <div class="absolute left-0 right-0 rounded-sm overflow-hidden bg-slate-200" style="top:48px;height:12px">
                                 <div class="absolute inset-y-0 left-0 bg-emerald-500" style="width:${autelAxis.toFixed(2)}%"></div>
                             </div>
                             ${autelCut}
-                            ${autelRange ? autelRowHtml(autelRange, 66) : ''}
+                            ${autelRange ? autelRowHtml(autelRange, 70) : ''}
                         </div>
                         </div>
                         <div class="border-t border-white/15 mt-2"></div>
@@ -1442,7 +1443,7 @@
                             </div>
                         </div>
                         <div class="w-full">
-                        <div class="relative h-4 rounded-full overflow-visible mt-5">
+                        <div class="relative h-4 rounded-full overflow-visible mt-8">
                             <div class="absolute inset-0 rounded-full bg-slate-100"></div>
                             <div class="absolute inset-0 rounded-full overflow-hidden" style="clip-path:inset(0 ${sohOk ? (100 - sohPos(sohNum)).toFixed(1) : 0}% 0 0)">
                                 <div class="absolute inset-y-0 left-0 w-[10%] rounded-l-full bg-rose-500/80"></div>
@@ -1451,6 +1452,7 @@
                                 ${[10,40,70].map(t => `<div class="absolute top-0 bottom-0 w-px bg-slate-950/70" style="left:${t}%"></div>`).join('')}
                             </div>
                             ${sohOk ? `<div class="absolute inset-y-0 w-[2px] bg-slate-950/80" style="left:${sohPos(sohNum).toFixed(1)}%;transform:translateX(-50%)"></div>` : ''}
+                            ${sohOk ? `<div class="absolute text-xs font-bold text-white leading-none whitespace-nowrap" style="left:${sohPos(sohNum).toFixed(1)}%;bottom:calc(100% + 15px);transform:translateX(-50%)">${Math.round(sohNum)}%</div>` : ''}
                             ${sohOk ? `<div class="absolute" style="left:${sohPos(sohNum).toFixed(1)}%;bottom:calc(100% + 3px);transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid #ffffff"></div>` : ''}
                         </div>
                         <div class="relative h-5 mt-1 text-xs text-slate-300 font-semibold">
