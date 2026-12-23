@@ -1418,8 +1418,8 @@
                 return `<span>${row.label.slice(0, i)}</span> <span class="hidden sm:inline font-normal text-slate-500">${row.label.slice(i + 1)}</span>`;
             };
             // ряд: подпись слева; факт (зелёный) — слева от отсечки с отступом 8 px, номинал (белый) — справа от неё
-            const autelRowHtml = (row, extra = '') => `<div class="autel-row relative h-4 ${extra}" style="--ax:${autelAxisPct}">
-                        <span class="absolute left-0 top-0 leading-4 text-xs sm:text-[15px] font-semibold text-white whitespace-nowrap">${autelLabel(row)}</span>
+            const autelRowHtml = (row, extra = '') => `<div class="autel-row relative flex items-center h-4 ${extra}" style="--ax:${autelAxisPct}">
+                        <span class="flex-none leading-4 text-xs sm:text-[15px] font-semibold text-white whitespace-nowrap">${autelLabel(row)}</span>
                         <span class="autel-vals">
                             <span class="autel-g absolute top-0 leading-4 text-xs sm:text-sm font-bold whitespace-nowrap" style="color:#10b981;font-variant-numeric:tabular-nums">${autelFmt(row.e, row.d)} ${row.u}</span>
                             <span class="autel-mdiv"></span>
@@ -1430,7 +1430,7 @@
             // зазоры задаёт сама структура: один flex-столбец с gap-3 (12 px) между рядом, баром и рядом
             const autelHtml = (autelEnergy || autelRange) ? `<div class="mt-4 mb-6">
                         <style>
-                        .autel-vals{position:absolute;right:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap}
+                        .autel-vals{position:static;margin-left:auto;display:flex;align-items:center;gap:6px;white-space:nowrap}
                         .autel-row .autel-g,.autel-row .autel-w{position:static}
                         .autel-mdiv{display:block;width:1px;height:10px;background:rgba(255,255,255,0.5)}
                         .autel-axdiv{display:none}
@@ -1445,7 +1445,7 @@
                                 <div class="absolute w-0 h-0 border-l-4 border-r-4 border-l-transparent border-r-transparent border-t-[6px] border-t-white" style="bottom:calc(100% + 3px);left:${autelAxisPct}%;transform:translateX(-50%)"></div>
                                 <div class="absolute w-0 h-0 border-l-4 border-r-4 border-l-transparent border-r-transparent border-b-[6px] border-b-white" style="top:calc(100% + 3px);left:${autelAxisPct}%;transform:translateX(-50%)"></div>
                             </div>
-                            ${autelRange ? autelRowHtml(autelRange, '-mt-px') : ''}
+                            ${autelRange ? autelRowHtml(autelRange, '-mt-[3px]') : ''}
                         </div>
                         <div class="border-t border-white/15 mt-2.5"></div>
                         <div class="text-[11px] text-slate-400 leading-snug mt-1.5">Arvutuslik orientiir (WLTP × SOH) Autel-i ja BMS-i andmete põhjal. Ei garanteeri tegelikku läbisõitu ega asenda täismahus BMS-i koormusmõõtmist.</div>
