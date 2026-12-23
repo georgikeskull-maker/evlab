@@ -1392,7 +1392,11 @@
                         </div>`;
             // блок «Energia seisund»: заливка зелёным до маркера, остаток трека светлый; подписи значений — у своих стрелок
             const autelPct = (e, r) => Math.max(0, Math.min(100, e / r * 100));
-            const autelEnergy = capOk && nomKwh ? { label: 'Energia (SOH × nimimahtuvus)', e: capNum, r: nomKwh, d: 1, u: 'kWh' } : null;
+            // приоритет: пара энергии из экспорта (payload kpi.energy_est_kWh / energy_ref_kWh), иначе обратный расчёт SOH × номинал
+            const xEnergyE = Number(data.kpi.energy_est_kWh), xEnergyR = Number(data.kpi.energy_ref_kWh);
+            const autelEnergy = (xEnergyE > 0 && xEnergyR > 0)
+                ? { label: 'Energia (SOH × nimimahtuvus)', e: xEnergyE, r: xEnergyR, d: 1, u: 'kWh' }
+                : (capOk && nomKwh ? { label: 'Energia (SOH × nimimahtuvus)', e: capNum, r: nomKwh, d: 1, u: 'kWh' } : null);
             // запас хода: явные range_est_km / range_ref_km; иначе WLTP-ориентир × SOH — только если wltp_ref_km передан
             const wltpRef = Number(data.kpi.wltp_ref_km);
             let rEst = Number(data.kpi.range_est_km), rRef = Number(data.kpi.range_ref_km);
@@ -1417,6 +1421,13 @@
                         <span class="autel-axdiv absolute top-0.5 bottom-0.5 w-px bg-white/50" style="left:${autelAxisPct}%"></span>
                     </div>`;
             // зазоры задаёт сама структура: один flex-столбец с gap-3 (12 px) между рядом, баром и рядом
+            // сноска на трёх языках (ET основной); язык — по document.documentElement.lang, который ставит evlab-i18n
+            const autelNoteByLang = {
+                et: 'Arvutuslik orientiir (WLTP × SOH) Autel-i ja BMS-i andmete põhjal. Ei garanteeri tegelikku läbisõitu ega asenda täismahus BMS-i koormusmõõtmist.',
+                ru: 'Расчётный ориентир (WLTP × SOH) по данным Autel и BMS. Не гарантирует фактический пробег и не заменяет полноценный замер/телеметрию BMS под нагрузкой.',
+                en: 'Estimated reference (WLTP × SOH) based on Autel and BMS data. Does not guarantee actual range or replace a full BMS load measurement.'
+            };
+            const autelNote = autelNoteByLang[document.documentElement.lang] || autelNoteByLang.et;
             const autelHtml = (autelEnergy || autelRange) ? `<div class="mt-4 mb-6">
                         <style>
                         .autel-vals{position:absolute;right:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap}
@@ -1437,7 +1448,7 @@
                             ${autelRange ? autelRowHtml(autelRange) : ''}
                         </div>
                         <div class="border-t border-white/15 mt-2.5"></div>
-                        <div class="text-[11px] text-slate-400 leading-snug mt-1.5">Arvutuslik orientiir (WLTP × SOH) Autel-i ja BMS-i andmete põhjal. Ei ole garanteeritud tegelik läbisõit ega asenda BMS-mõõtmisi.</div>
+                        <div class="text-[11px] text-slate-400 leading-snug mt-1.5">${autelNote}</div>
                         </div>
                     </div>` : '';
             const kpiHtml = `
